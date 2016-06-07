@@ -1,4 +1,5 @@
 Install IntelliJ IDEA
+
 Install SBT 
 
 Fork the repository to your own namespace repository
