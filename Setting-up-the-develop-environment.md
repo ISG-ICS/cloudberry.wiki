@@ -19,7 +19,8 @@
       * push commit to your branch: _git push_
       * go to your repository and click on "New Pull Request" to ISG repository
 
-3.Add Remote Repository:
+3. Add Remote Repository:
+
     * _git remote add **name of your remote rep** https://github.com/ISG-ICS/cloudberry.git_
     * _git fetch **name of your remote rep**_
     * _git remote -v_
