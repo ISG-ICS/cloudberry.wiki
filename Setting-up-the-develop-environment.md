@@ -1,12 +1,29 @@
-Install IntelliJ IDEA
+1. Load Project: 
+       * Install IntelliJ IDEA
 
-Install SBT 
+       * Install SBT 
 
-Fork the repository to your own namespace repository
+       * Fork the repository to your own namespace repository
 
-Import the project from GitHub using your branch url
+       * Import the project from GitHub using your branch url
 
-Install Scala plugin on IntelliJ: File-> Settings -> Plugins -> Search for Scala then install it and restart IntelliJ
+       * Install Scala plugin on IntelliJ: File-> Settings -> Plugins -> Search for Scala then install it and restart IntelliJ
 
-Run from command line as instructed in the main page.
+       * Run from command line as instructed in the main page.
 
+2. Commit changes and pull request on GitHub
+      * Go to git command line
+      * check modified files: _git status_   
+      * Green files are ready to be committed
+      * commit added files: _git commit -m "your commit message"_
+      * push commit to your branch: _git push_
+      * go to your repository and click on "New Pull Request" to ISG repository
+
+3.Add Remote Repository:
+    *  _git remote add **name of your remote rep** https://github.com/ISG-ICS/cloudberry.git_
+    *  _git fetch **name of your remote rep**_
+    * _git remote -v_
+    * update you local with ISG master branch: _git pull **name of your remote rep** master_
+    * get changes from ISG master branch: _git pull **name of your remote rep** master_
+    * update you local branch: _git push_ 
+         
