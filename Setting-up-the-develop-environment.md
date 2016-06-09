@@ -20,8 +20,8 @@
       * go to your repository and click on "New Pull Request" to ISG repository
 
 3.Add Remote Repository:
-    *  _git remote add **name of your remote rep** https://github.com/ISG-ICS/cloudberry.git_
-    *  _git fetch **name of your remote rep**_
+    * _git remote add **name of your remote rep** https://github.com/ISG-ICS/cloudberry.git_
+    * _git fetch **name of your remote rep**_
     * _git remote -v_
     * update you local with ISG master branch: _git pull **name of your remote rep** master_
     * get changes from ISG master branch: _git pull **name of your remote rep** master_
