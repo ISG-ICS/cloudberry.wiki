@@ -8,6 +8,7 @@
        * Import the project from GitHub using your branch url
 
        * Install Scala plugin on IntelliJ: File-> Settings -> Plugins -> Search for Scala then install it and restart IntelliJ
+       * Open SBT toolwindow (on the right side of IDE) and press refresh button to force reload sbt.
 
        * Run from command line as instructed in the main page.
 
