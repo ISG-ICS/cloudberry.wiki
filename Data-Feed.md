@@ -1,5 +1,5 @@
 
-### [Link to data feed pipeline diagram](https://docs.google.com/document/d/10XG9CKm7W1kOy8LjZwDr1AnT9fvPRx-w5xNKtbtw1dg/edit)
+### ![DataFlow](https://docs.google.com/drawings/d/14QdqlOAkhEyfM6-n3aFrQzvOVkGw51w7Wg6DgluAniE/pub?w=960&h=720)
 
 To use AsterixDB’s data feed, we need to open a socket using AQL to listen to connections. Example AQL, see cloudberry/noah/src/main/resources/aql/feed.aql. 
 Then create a socketAdapterClient to connect to AsterixDB’s socket and send records to AsterixDB through the socket. 
