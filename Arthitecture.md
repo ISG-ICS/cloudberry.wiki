@@ -1,5 +1,7 @@
 # Overview
-![System Architecture](https://www.lucidchart.com/publicSegments/view/a70372e3-b439-4168-a9e9-b887ed38eec8/image.png)
+![System Architecture](https://www.lucidchart.com/publicSegments/view/a280eb4a-ec8a-4a30-8f70-8ffc8b685688/image.png)
+
+***
 
 # Implementation
 The system is implemented by [Angular JS](angular.io) and [Play! Framework](playframework.com) following the [Actor model](http://doc.akka.io/docs/akka/current/scala/actors.html) design principle. The front-end and the back-end logic mainly implemented in the `neo` and `zion` module. We give a brief introduction about different modules.
