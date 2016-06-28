@@ -12,7 +12,7 @@
        * Install Scala plugin on IntelliJ: File-> Settings -> Plugins -> Search for Scala then install it and restart IntelliJ
        * If you do not have SBT toolwindow, click on build.sbt file 
 
-       *Open SBT toolwindow (on the right side of IDE) and press refresh button to force reload sbt.
+       * Open SBT toolwindow (on the right side of IDE) and press refresh button to force reload sbt.
 
        * Run from command line as instructed in the main page.
 
