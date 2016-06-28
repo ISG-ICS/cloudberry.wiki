@@ -22,6 +22,7 @@
       * Green files are ready to be committed
       * commit added files: _git commit -m "your commit message"_
       * push commit to your branch: _git push_
+      * push from ISG master to update your branch.  
       * go to your repository and click on "New Pull Request" to ISG repository
 
 3. Add Remote Repository:
