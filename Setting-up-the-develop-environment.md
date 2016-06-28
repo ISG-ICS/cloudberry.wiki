@@ -16,16 +16,7 @@
 
        * Run from command line as instructed in the main page.
 
-2. Commit changes and pull request on GitHub
-      * Go to git command line
-      * check modified files: _git status_   
-      * Green files are ready to be committed
-      * commit added files: _git commit -m "your commit message"_
-      * push commit to your branch: _git push_
-      * push from ISG master to update your branch.  
-      * go to your repository and click on "New Pull Request" to ISG repository
-
-3. Add Remote Repository:
+2. Add Remote Repository:
 
     * _git remote add *name_of_your_remote_rep* https://github.com/ISG-ICS/cloudberry.git_
     * _git fetch *name_of_your_remote_rep*_
@@ -34,3 +25,12 @@
     * get changes from ISG master branch: _git pull *name_of_your_remote_rep* master_
     * update you local branch: _git push_ 
          
+3. Commit changes and pull request on GitHub
+      * Go to git command line
+      * check modified files: _git status_   
+      * Green files are ready to be committed
+      * commit added files: _git commit -m "your commit message"_
+      * push commit to your branch: _git push_
+      * push from ISG master to update your branch.  
+      * go to your repository and click on "New Pull Request" to ISG repository
+
