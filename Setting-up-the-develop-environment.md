@@ -30,7 +30,7 @@
       * check modified files: _git status_   
       * Green files are ready to be committed
       * commit added files: _git commit -m "your commit message"_
-      * push commit to your branch: _git push_
-      * push from ISG master to update your branch.  
+      * pull from ISG master to update your branch: _git push *name_of_ISG_repo (step 2)* master_
+      * push commit to your branch: _git push origin *branch_name*_     
       * go to your repository and click on "New Pull Request" to ISG repository
 
