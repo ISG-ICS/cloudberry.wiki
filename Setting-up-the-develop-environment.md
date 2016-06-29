@@ -21,6 +21,7 @@
     * _git remote add *name_of_your_remote_rep* https://github.com/ISG-ICS/cloudberry.git_
     * _git fetch *name_of_your_remote_rep*_
     * _git remote -v_
+    * if your remote rep and the origin rep are the same, use _git remote set-url origin *name_of_your_remote_rep*
     * update you local with ISG master branch: _git pull *name_of_your_remote_rep* master_
     * get changes from ISG master branch: _git pull *name_of_your_remote_rep* master_
     * update you local branch: _git push_ 
