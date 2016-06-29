@@ -22,8 +22,7 @@
     * _git fetch *name_of_your_remote_rep*_
     * _git remote -v_
     * if your remote rep and the origin rep are the same, use _git remote set-url origin *your_SSH*_
-    * update you local with ISG master branch: _git pull *name_of_your_remote_rep* master_
-    * get changes from ISG master branch: _git pull *name_of_your_remote_rep* master_
+    * update you local with ISG master branch or get changes from ISG master branch: _git pull *name_of_your_remote_rep* master_
     * update you local branch: _git push_ 
          
 3. Commit changes and pull request on GitHub
