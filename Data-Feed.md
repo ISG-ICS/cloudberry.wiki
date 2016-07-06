@@ -25,3 +25,6 @@ The procedure is:
 * Call FeedSocketAdapterClient.ingest to send the record to AsterixDB.
 
 To use TwitterFeedStreamDriver, modify and run streamFeed.sh
+
+
+Twitter driver documentation: https://docs.google.com/document/d/1j2vXRL8WeSoqzUKb2Kv4sebKHA0rQIvJZviUSH5cAo4/edit
