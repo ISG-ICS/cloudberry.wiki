@@ -1,6 +1,4 @@
-Author @monimoledo
-
- Twitter Driver Documentation: https://docs.google.com/document/d/1j2vXRL8WeSoqzUKb2Kv4sebKHA0rQIvJZviUSH5cAo4/edit
+Twitter Driver Documentation: https://docs.google.com/document/d/1j2vXRL8WeSoqzUKb2Kv4sebKHA0rQIvJZviUSH5cAo4/edit
 
 Statistics:
 * Rate: 15 tweets per second
