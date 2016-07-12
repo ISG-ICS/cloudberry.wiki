@@ -1,5 +1,5 @@
 # Overview
-![System Architecture](https://www.lucidchart.com/publicSegments/view/a280eb4a-ec8a-4a30-8f70-8ffc8b685688/image.png)
+![System Architecture](https://www.lucidchart.com/publicSegments/view/98a47816-09f6-4258-aa99-b1bdce9253d6/image.png)
 
 ***
 
