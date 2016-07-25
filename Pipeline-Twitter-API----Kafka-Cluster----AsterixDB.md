@@ -1,5 +1,8 @@
 Author @MoniMoledo
-#Twitter API-> Kafka Cluster -> AsterixDB 
+
+#Twitter API-> Kafka Cluster -> AsterixDB
+
+Architecture: https://docs.google.com/drawings/d/1ZWYP3MzfXRumfybSx4sSmpD84B5WnYUncYhpiMgVCRU/edit?usp=sharing
 
 ## Build
 
