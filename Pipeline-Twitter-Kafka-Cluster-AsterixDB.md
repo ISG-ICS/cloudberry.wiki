@@ -44,6 +44,7 @@ list of keywords separated by comma
 -kaf
 -ks
 kafka 'hostname:port'  eg.: "localhost:9092"
+"
 ```
 
 ### Get data from Kafka and insert into AsterixDB
@@ -57,6 +58,7 @@ kafka 'hostname:port'  eg.: "localhost:9092"
 an id to identify who is consuming the data eg.: "test1"
 -axs
  "server:port" for AsterixDB requests
+"
 ```
 
 You can replace the `TwitterFeedStreamDriver` to other Twitter Driver on the project, but make sure to also run the related Consumer
