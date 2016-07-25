@@ -56,7 +56,7 @@ kafka 'hostname:port'  eg.: "localhost:9092"
 -kid 
 an id to identify who is consuming the data eg.: "test1"
 -axs
- "server:port/aql" for AsterixDB requests
+ "server:port" for AsterixDB requests
 ```
 
-You can replace the `TwitterFeedStreamDriver` to other Twitter Driver on the project, but make sure to also run the related Consumer and set related options
+You can replace the `TwitterFeedStreamDriver` to other Twitter Driver on the project, but make sure to also run the related Consumer
