@@ -6,7 +6,7 @@ Statistics:
 * Rate: 15 tweets per second
 * 7 million tweets collected
 * Running on kiwi.ics.uci.edu
-* Searching for 71 Keywords: "healthandsafety","dangerous","pest","fearing","prevent","panic","virusresearch","epidemic","injure","experimental","birth","brazilian","arbovirus","freak","died","emergencies","transmission","populations","women","symptoms","prevention","flooding","biotech","epmads","scared","fertility","tough","treatment","unborn","biosecurity","pathogenposse","flavivirus","pregnant","shocking","care","medical","fear","vaccine","depression","effects","lethal","bug","insect","effectiveness","creeping","cleaning","fears","mosquitos","bats","case","reported","risk","spreading","infection","mosquitoes","cases","warns","doctor","emergency","zikavirus","rio","blood","soap","repellent","olympics","health","brazil","outbreak","mosquito","virus","zika", "zikafever", "microcephaly";
+* Searching for 73 Keywords: "healthandsafety","dangerous","pest","fearing","prevent","panic","virusresearch","epidemic","injure","experimental","birth","brazilian","arbovirus","freak","died","emergencies","transmission","populations","women","symptoms","prevention","flooding","biotech","epmads","scared","fertility","tough","treatment","unborn","biosecurity","pathogenposse","flavivirus","pregnant","shocking","care","medical","fear","vaccine","depression","effects","lethal","bug","insect","effectiveness","creeping","cleaning","fears","mosquitos","bats","case","reported","risk","spreading","infection","mosquitoes","cases","warns","doctor","emergency","zikavirus","rio","blood","soap","repellent","olympics","health","brazil","outbreak","mosquito","virus","zika", "zikafever", "microcephaly";
 * Sample tweets:
  {
    "created_at":"Fri Jun 10 22:10:55 +0000 2016",
