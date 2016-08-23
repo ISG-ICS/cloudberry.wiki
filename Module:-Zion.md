@@ -18,7 +18,7 @@ It is composed for the following packages:
 
   * schema: Schema model: Query, Schema, Functions types. [Reference 2](#references-)
 
-+ test: Reference 4
++ test: [Reference 4](#references-)
 + resources: JSON AQL examples
 
 ### References: <br/>
