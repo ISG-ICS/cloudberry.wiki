@@ -14,7 +14,7 @@
 
        * Open SBT toolwindow (on the right side of IDE) and press refresh button to force reload sbt.
 
-       * Run from command line as instructed in the main page.
+       * Run from command line as instructed in the main page OR Run from IntelliJ and if it requires arguments, you can click on the class next to "Run button" -> "Edit configurations" -> "Program Arguments"
 
 2. Add Remote Repository:
 
