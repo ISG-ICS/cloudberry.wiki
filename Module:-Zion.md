@@ -23,7 +23,7 @@ It is composed for the following packages:
     <br/><br/>
     -`TwitterDataStore`: Twitter Schema information. <br/><br/>
 
-  * schema: Schema model: Query, Schema, Functions types. [[Reference 2|### References]] 
+  * schema: Schema model: Query, Schema, Functions types. [[Reference 2|###References]] 
 
 + test: Reference 4
 + resources: JSON AQL examples
