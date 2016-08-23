@@ -15,7 +15,6 @@ It is composed for the following packages:
    -`AQLGenerator`: It parses Query into AQL queries and views, with some syntax validation.<br/><br/>
    -`DataSetInfo`: It models dataset metadata and parses it from and to a JSONRecord. So it can be stored and be used in order to keep track of the created and uptaded views, then knowing which views were created they can be revisited even if the system was shut down.<br/><br/>
    -`JSONParser`: It parses a query from and to a JSON record so it can be stored and recovered from Asterix.<br/><br/>
-   -`QueryPlanner`: <br/><br/>
    -`TwitterDataStore`: Twitter Schema information. <br/><br/>
 
   * schema: Schema model: Query, Schema, Functions types
