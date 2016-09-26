@@ -1,9 +1,11 @@
+0. Prerequisites:
+       * Install [IntelliJ IDEA](https://www.jetbrains.com/idea/)
+
+       * Install [SBT](http://www.scala-sbt.org/0.13/docs/Setup.html)
+
+       * Install [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) if you do not have it, add the address of SDK bin to IntelliJ Project Settings-> Modules-> Dependencies-> New-> JDK
+
 1. Load Project: 
-       * Install IntelliJ IDEA
-
-       * Install SBT 
-
-       * Download Java SDK if you do not have it, add the address of SDK bin to IntelliJ Project Settings-> Modules-> Dependencies-> New-> JDK
 
        * Fork the repository to your own namespace repository
 
