@@ -2,7 +2,10 @@ Author @MoniMoledo
 
 #Twitter API-> Kafka Cluster -> AsterixDB
 
-Architecture: https://docs.google.com/drawings/d/1ZWYP3MzfXRumfybSx4sSmpD84B5WnYUncYhpiMgVCRU/edit?usp=sharing
+Architecture: 
+![](https://docs.google.com/drawings/d/1yZvZtRayXHJwMUvFeEpp8dNO2H4t79_RGbeNQSAe-mI/pub?w=1241&h=617)
+
+([edit it](https://docs.google.com/drawings/d/1ZWYP3MzfXRumfybSx4sSmpD84B5WnYUncYhpiMgVCRU/edit?usp=sharing))
 
 ## Build
 
