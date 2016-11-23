@@ -2,7 +2,7 @@
 #Twitter API-> Kafka Cluster -> AsterixDB
 
 Architecture: 
-![](https://www.lucidchart.com/publicSegments/view/839df449-0e51-43c0-9181-714879b29679/image.png)
+![](https://www.lucidchart.com/publicSegments/view/b649ae94-0a84-445b-bf59-6769e07083df/image.png)
 
 ([edit it](https://www.lucidchart.com/documents/edit/be58c356-e643-46ef-8f8b-40fb40616b05?driveId=0B423M7wGZj9dTEN2d1RKYTQ2OEE#))
 
