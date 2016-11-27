@@ -30,6 +30,9 @@ num.partitions=3                #can't exceed the total number of brokers
 Run ./run.sh
 
 ## Run KafkaProducer
+Change script/kafkaProducer.sh accordingly.
+Run script/kafkaProducer.sh
+Note: Topic will be create automatically if it doesn't exist
 
 ### Get data from Kafka and insert into AsterixDB
 
