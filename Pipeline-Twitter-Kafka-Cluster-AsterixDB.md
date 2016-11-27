@@ -6,48 +6,30 @@ Architecture:
 
 ([edit it](https://www.lucidchart.com/documents/edit/be58c356-e643-46ef-8f8b-40fb40616b05?driveId=0B423M7wGZj9dTEN2d1RKYTQ2OEE#))
 
-## Build
+## Setup Kafka Cluster
+1 Start one zookeeper
+```
+./cloudberry/noah/src/main/resources/kafka-docker/zookeeper/run.sh
+```
+2 Start kafka node
 
-Prerequisites: scala, sbt, zookeper, apache kafka
+For each node,
+```
+cd cloudberry/noah/src/main/resources/kafka-docker/kafka
+``` 
+Modify config/server.properties:
+```
+broker.id=0                     #assign a unique broker id to your broker
+advertised.listeners=PLAINTEXT://your.host.name:9092     #change your.host.name to your host name
+zookeeper.connect=kiwi.ics.uci.edu:2181                  #change your zookeeper's host name
 
-### To instal and run automatically Zookeper Server
+# Change the following two if you have less than 3 brokers
+default.replication.factor=2    #set the default replication factor
+num.partitions=3                #can't exceed the total number of brokers
 ```
-sudo apt-get install zookeeperd
-```
+Run ./run.sh
 
-### To run kafka server on background
-```
-nohup ~/kafka/bin/kafka-server-start.sh ~/kafka/config/server.properties > ~/kafka/kafka.log 2>&1 &
-```
-
-### Run Twitter Driver and enable kafka producer
-
-```
-sbt "project noah" "run-main edu.uci.ics.cloudberry.noah.feed.TwitterFeedStreamDriver \
--ck
-consumer key
--cs
-consumer secret key
--tk
-token
--ts
-token secret
--tu
-list of keywords separated by comma
--fo
--u
-127.0.0.1
--p
-10001
--w
-0
--b
-50
--kaf
--ks
-kafka 'hostname:port'  eg.: "localhost:9092"
-"
-```
+## Run KafkaProducer
 
 ### Get data from Kafka and insert into AsterixDB
 
