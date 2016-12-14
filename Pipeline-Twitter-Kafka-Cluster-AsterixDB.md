@@ -7,25 +7,21 @@ Architecture:
 ([edit it](https://www.lucidchart.com/documents/edit/be58c356-e643-46ef-8f8b-40fb40616b05?driveId=0B423M7wGZj9dTEN2d1RKYTQ2OEE#))
 
 ## Setup Kafka Cluster
-1 Start one zookeeper
+(1) Start one zookeeper
 ```
 ./cloudberry/noah/src/main/resources/kafka-docker/zookeeper/run.sh
 ```
-2 Start kafka node
+(2) Start kafka node
 
 For each node,
 ```
 cd cloudberry/noah/src/main/resources/kafka-docker/kafka
 ``` 
-Modify config/server.properties:
+Modify run.sh:
 ```
-broker.id=0                     #assign a unique broker id to your broker
-advertised.listeners=PLAINTEXT://your.host.name:9092     #change your.host.name to your host name
-zookeeper.connect=kiwi.ics.uci.edu:2181                  #change your zookeeper's host name
-
-# Change the following two if you have less than 3 brokers
-default.replication.factor=2    #set the default replication factor
-num.partitions=3                #can't exceed the total number of brokers
+KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://your.host.name:9092    #change your.host.name to your host name
+KAFKA_BROKER_ID=1                                             #assign a unique broker id to your broker
+KAFKA_ZOOKEEPER_CONNECT=zookeeper.host.name:2181              #change your zookeeper's host name
 ```
 Run ./run.sh
 
