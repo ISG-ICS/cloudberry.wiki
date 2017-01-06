@@ -1,4 +1,4 @@
-Welcome on board, dear developer 😄. Before diving into specific tasks, this page shares some general suggestions to get familiar with the project.
+Welcome on board, dear developers 😄. Before diving into specific tasks, this page shares some general suggestions to get familiar with the project.
 
 1. Follow the ["Quick Start"](http://cloudberry.ics.uci.edu/documentation/) to set up the TwitterMap demo on your local machine.
 2. Read the rest of the documentation to try some queries. `To be polished`
