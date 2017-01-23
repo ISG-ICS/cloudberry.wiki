@@ -45,9 +45,9 @@
       
 * Commit added files: _git commit -m "your commit message"_.
       
-* Pull from ISG master to update your branch: _git pull * name_of_ISG_repo (step 2) * master_.
+* Pull from ISG master to update your branch: _git pull *name_of_ISG_repo (step 2)* master_.
       
-* Push commit to your branch: _git push origin * branch_name *_. 
+* Push commit to your branch: _git push origin *branch_name*_. 
       
 * Go to your repository and click on "New Pull Request" to ISG repository.
 
