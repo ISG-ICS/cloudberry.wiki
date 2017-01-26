@@ -14,6 +14,7 @@
 
 * Install Scala plugin on IntelliJ. **Preference** -> **Plugins** -> **Install JetBrain Plugins** -> **Install** -> **Restart IntelliJ** <p align = "center"><img width="800" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22185280/778bd92c-e097-11e6-89fe-a54d74b46d11.png"></p>
 <p align = "center"><img width="800" height = "550" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22185281/779bc580-e097-11e6-9640-1f73437fd6c2.png"></p>
+_please make sure the plugin version is on or above 2016.3.8_
 
 * If you do not have SBT toolwindow, click on build.sbt file. If SBT tool window does not appear automatically, check **View** -> **Tool Windows** -> **SBT**. <p align = "center"><img width="800" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22186219/05488cc4-e0a7-11e6-9152-f7324777b0e1.png"></p>
 
