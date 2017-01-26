@@ -1,4 +1,4 @@
-- [Overview](https://github.com/ISG-ICS/cloudberry/wiki/Architecture)
+- [Overview](https://github.com/ISG-ICS/cloudberry/wiki/overview)
 - [Setup Dev Environment](https://github.com/ISG-ICS/cloudberry/wiki/Welcome-on-board,-developers)
 - [Software docs](https://github.com/ISG-ICS/cloudberry/wiki/Software-Documentation)
 - [Researches] (https://github.com/ISG-ICS/cloudberry/wiki/Comparison-between-AsterixDB-and-Druid)
