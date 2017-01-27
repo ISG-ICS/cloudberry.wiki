@@ -4,7 +4,7 @@ Based on the `Play Framework` requirement, the HTML source is located in the `ne
 
 The javascript codes located in `neo/public/javascripts/` folder. The `app.js` is the entrance of the js. Each front-end component is implemented as an [Angular Directive](https://docs.angularjs.org/guide/directive). The meaning of each folder is introduced in below.
 
-## common
+## `common`
 The `common` module defines an Angular service that communicates with the back-end server by using JSON request via web socket connection.
 
 It defines 
@@ -23,7 +23,7 @@ The directive to control the search box.
 ## `timeserials`
 The directive to show the time serial chart that is implemented using dc.js.
 
-## sidebar
+## `sidebar`
 It controls the hashtag and the sample tweets parts.
 
 # More future front-ends
