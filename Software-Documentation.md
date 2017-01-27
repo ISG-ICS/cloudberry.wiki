@@ -6,13 +6,7 @@
 The system is heavily designed and implemented by the [Actor model](http://doc.akka.io/docs/akka/current/scala/actors.html). 
 The server wrapper is using [Play! Framework](playframework.com). 
 The current TwitterMap demo is implemented by [Angular JS](angular.io).
-The main logics are in the `neo` and `zion` modules. We give a brief introduction about different modules.
 
-## [Front-end](https://github.com/ISG-ICS/cloudberry/wiki/Frontend)
-
-## [Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Middleware)
-
-## [Data Collection](https://github.com/ISG-ICS/cloudberry/wiki/Data-Collection)
 
 ## `neo`
 The `neo` module is a `Play` Application that is the entrance of the system. It is a `Play` application that contains both front-end codes and the minimum server configurations to start the application. 
@@ -30,3 +24,8 @@ The `noah` module is responsible for data cleaning and ingesting to the database
 
 ## `gnosis`
 The `gnosis` module stores the hierarchical knowledge used in other modules. E.g., it can answer the question that which geolocation belongs to which city, which day belongs to which week, etc.
+
+The more detailed documentation can be found here:
+* [Front-end](https://github.com/ISG-ICS/cloudberry/wiki/Frontend)
+* [Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Middleware)
+* [Data Collection](https://github.com/ISG-ICS/cloudberry/wiki/Data-Collection)
