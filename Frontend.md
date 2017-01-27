@@ -1,6 +1,8 @@
 # TwitterMap
 
-The codes located in `neo/public/javascripts/` folder. The `app.js` is the entrance of the js. Each front-end component is implemented as an [Angular Directive](https://docs.angularjs.org/guide/directive). The meaning of each folder is introduced in below.
+Based on the `Play Framework` requirement, the HTML source is located in the `neo/app/views/index.scala.html`. It is a scripted HTML (`.scala.html`) which will be rendered by the framework. Since we are using Angular to control the main logic, we don't put too many scripts here. The main logic is implemented in the javascript.
+
+The javascript codes located in `neo/public/javascripts/` folder. The `app.js` is the entrance of the js. Each front-end component is implemented as an [Angular Directive](https://docs.angularjs.org/guide/directive). The meaning of each folder is introduced in below.
 
 ## common
 The `common` module defines an Angular service that communicates with the back-end server by using JSON request via web socket connection.
