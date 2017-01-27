@@ -8,4 +8,4 @@ The wiki is mainly used for developers to sharing the code knowledge. Users are 
   - [Frontend](https://github.com/ISG-ICS/cloudberry/wiki/Frontend)
   - [Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Middleware)
   - [Data Collection](https://github.com/ISG-ICS/cloudberry/wiki/Data-Collection)
-- [Researches] (https://github.com/ISG-ICS/cloudberry/wiki/Comparison-between-AsterixDB-and-Druid)
+- [Researches] (https://github.com/ISG-ICS/cloudberry/wiki/researches)
