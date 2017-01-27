@@ -1,6 +1,6 @@
 # Welcome to the Cloudberry wiki!
 
-The wiki is mainly used for developers to sharing the code knowledge. Users are welcome to visit the [official website](http://cloudberry.ics.uci.edu) to check out how to use the system.
+The wiki is used for developers to sharing the code knowledge. Users are welcome to visit the [official website](http://cloudberry.ics.uci.edu) to check out how to use the system.
 
 - [Overview](https://github.com/ISG-ICS/cloudberry/wiki/overview)
 - [Setup Dev Environment](https://github.com/ISG-ICS/cloudberry/wiki/Welcome-on-board,-developers)
