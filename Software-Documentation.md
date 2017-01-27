@@ -8,8 +8,11 @@ The server wrapper is using [Play! Framework](playframework.com).
 The current TwitterMap demo is implemented by [Angular JS](angular.io).
 The main logics are in the `neo` and `zion` modules. We give a brief introduction about different modules.
 
-## Front-end
-The front-end codes located in `neo/app/assets/` folder. The `app.js` is the entrance of the js. Each front-end component is implemented as a [Angular Directive](https://docs.angularjs.org/guide/directive), namely `searchbar`,`map`,`timeseries`, `sidebar`, `common`. The Angular service module in `common` is communicating with the back-end server by JSON request and response through web socket connection.
+## [Front-end](https://github.com/ISG-ICS/cloudberry/wiki/Frontend)
+
+## [Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Middleware)
+
+## [Data Collection](https://github.com/ISG-ICS/cloudberry/wiki/Data-Collection)
 
 ## `neo`
 The `neo` module is a `Play` Application that is the entrance of the system. It is a `Play` application that contains both front-end codes and the minimum server configurations to start the application. 
