@@ -1,5 +1,6 @@
 # Noah
 
+
 # AsterixDB Feed
 
 
@@ -32,3 +33,6 @@ To use TwitterFeedStreamDriver, modify and run streamFeed.sh
 
 
 Twitter driver documentation: https://docs.google.com/document/d/1j2vXRL8WeSoqzUKb2Kv4sebKHA0rQIvJZviUSH5cAo4/edit
+
+# Use Kafka to ingest to AsterixDB 
+ See this [page](https://github.com/ISG-ICS/cloudberry/wiki/Pipeline-Twitter-Kafka-Cluster-AsterixDB)
