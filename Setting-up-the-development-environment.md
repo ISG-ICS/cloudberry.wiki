@@ -1,13 +1,17 @@
 # Prerequisites:
       
- * Install [IntelliJ IDEA](https://www.jetbrains.com/idea/)
+ * Install [IntelliJ IDEA](https://www.jetbrains.com/idea/) or [Eclipse](https://www.eclipse.org/downloads/)
 
  * Install [SBT](http://www.scala-sbt.org/0.13/docs/Setup.html)
 
- * Install [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). If you do not have it, add the address of SDK bin to IntelliJ. **File** -> **Project Structure** -> **Project Settings** -> **Project** -> **Project SDK**. You could refer to [official guideline](https://www.jetbrains.com/help/idea/2016.3/configuring-intellij-platform-plugin-sdk.html) for more details. <p align = "center"><img width="800" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22186386/c455b342-e0a9-11e6-8e9c-144f35b60e03.png"></p>
+ * Install [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+#Setup the Development Environment
+This section introduces how to setup cloudberry in IntelliJ IDEA or Eclipse. You can choose one of them as your development environment.
+##Setup IntelliJ IDEA
+###Setup JDK
+If you do not have JDK 8 installed, add the address of SDK bin to IntelliJ. **File** -> **Project Structure** -> **Project Settings** -> **Project** -> **Project SDK**. You could refer to [official guideline](https://www.jetbrains.com/help/idea/2016.3/configuring-intellij-platform-plugin-sdk.html) for more details. <p align = "center"><img width="800" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22186386/c455b342-e0a9-11e6-8e9c-144f35b60e03.png"></p>
 
-# Load Project: 
-
+### Load Project: 
 * Fork the repository to **your own namespace repository**.
 
 * Import the project from GitHub using **your branch url**.
@@ -21,6 +25,17 @@ _please make sure the plugin version is on or above 2016.3.8_
 * Open SBT toolwindow (on the right side of IDE) and press refresh button (left-up corner) to force reload sbt. <p align = "center"><img height = "300" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22186260/b83b083e-e0a7-11e6-8ff6-9834a6fbe116.png"></p>
 
 * Run the project from command line by using `sbt "project neo" "run"`.
+
+##Setup Eclipse
+* Install Scala-IDE plugin (http://scala-ide.org/download/current.html). Make sure the version you download supports scala 2.11 (currently the latest version of the plugin is 4.5.0).
+
+* Generate eclipse project files by running command line `sbt eclipse`.
+
+* Go to eclipse and load projects. **File**->**Import**->**Existing Projects into Workspace**, and then set the root directory as the Cloudberry directory, and load the projects listed.
+<p align = "center"><img height = "500" alt="load projects" src="https://cloud.githubusercontent.com/assets/2597546/22432886/536c8322-e6cb-11e6-9aaf-c7b0244ef15b.png"></p>
+
+
+* Now wait eclipse to finish the building process. If error happens, try to refresh the project and clean/rebuild.
 
 # Add Remote Repository:
 
