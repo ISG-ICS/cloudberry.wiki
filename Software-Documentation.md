@@ -1,4 +1,4 @@
-# Overview of TwitterMap Demo
+# Overview of code base
 ![software architecture](https://docs.google.com/drawings/d/1nTrEvJbfmy9NObda2cojzxSnnSDwYCePBflJVZFElqI/pub?w=960&h=720)
 [edit](https://docs.google.com/drawings/d/1nTrEvJbfmy9NObda2cojzxSnnSDwYCePBflJVZFElqI/edit)
 
@@ -25,7 +25,3 @@ The `noah` module is responsible for data cleaning and ingesting to the database
 ## `gnosis`
 The `gnosis` module stores the hierarchical knowledge used in other modules. E.g., it can answer the question that which geolocation belongs to which city, which day belongs to which week, etc.
 
-# Detailed documentations
-* [Front-end](https://github.com/ISG-ICS/cloudberry/wiki/Frontend)
-* [Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Middleware)
-* [Data Collection](https://github.com/ISG-ICS/cloudberry/wiki/Data-Collection)
