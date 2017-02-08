@@ -73,3 +73,6 @@ _please make sure the plugin version is on or above 2016.3.8_
 # Good suggestions about writing a good PR:
 https://github.com/blog/1943-how-to-write-the-perfect-pull-request
 
+# Misc
+* Install the [`Codecoverage Chrome Plugins`](https://chrome.google.com/webstore/detail/codecov-extension/keefkhehidemnokodkdkejapdgfjmijf?hl=en-US) to identify which lines haven't been tested.
+
