@@ -13,6 +13,7 @@ This project is written in [Scala](http://www.scala-lang.org/) and employs the f
 Some good reference:
 
 * A good online book: [Programming in Scala](http://www.artima.com/pins1ed/index.html#TOC)
+* [Effective Scala](https://twitter.github.io/effectivescala/)
 * A good blog (`strongly recommend`): [The Neophyte's Guide to Scala](http://danielwestheide.com/scala/neophytes.html)
 * [Official Documentation of Scala](http://docs.scala-lang.org/)
 * [Official Documentation of Akka](http://akka.io/)
