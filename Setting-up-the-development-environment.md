@@ -56,7 +56,9 @@ _please make sure the plugin version is on or above 2016.3.8_
 
 * More information is available [Here](https://help.github.com/articles/adding-a-remote/)
 
-# Commit changes and pull request on GitHub
+# GitHub workflow
+
+## Commit changes and pull request on GitHub
      
 * Go to git command line
       
@@ -69,6 +71,24 @@ _please make sure the plugin version is on or above 2016.3.8_
 * Push commit to your branch: _git push origin *branch_name*_. 
       
 * Go to your repository and click on "New Pull Request" to ISG repository.
+
+## Handle the conflicts
+Conflicts are totally normal. It means someone's previous work touched the same place as you did. Then you will need to understand their logic and decide how to accommodate the new changes.
+
+On your local machine, you should use `git pull isg master` to merge with the most recent ISG master. (assume `isg` is the name of the `ISG/Cloudberry` remote reop).
+Then in Intellj, you can use the tool `VCS -> git -> resolve conflicts` to watch the difference and pick the correct one or rewrite the local code.
+
+This [post](https://www.jetbrains.com/help/idea/2016.3/resolving-conflicts.html) shows an example.
+And [this one](https://www.git-tower.com/learn/git/ebook/en/command-line/advanced-topics/merge-conflicts).
+
+## Start a new feature branch
+Once the PR get closed, the feature branch that you were working on should never be used. To work on a new feature branch, you should checkout a new branch from the **most recent** master by the following commands.
+
+```
+git checkout master 
+git pull isg master  // assume isg is the upstream repo name
+git checkcout -b fix-for-issue-x // choose a good branch name.
+```
 
 # Good suggestions about writing a good PR:
 https://github.com/blog/1943-how-to-write-the-perfect-pull-request
