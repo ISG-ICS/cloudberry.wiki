@@ -9,7 +9,7 @@
  * Install [`git lsf`](https://help.github.com/articles/installing-git-large-file-storage/) to transfer the large files on github 
 
 #Setup the Development Environment
-This section introduces how to setup cloudberry in IntelliJ IDEA or Eclipse. You can choose one of them as your development environment.
+This section introduces how to set up cloudberry in IntelliJ IDEA or Eclipse. You can choose one of them as your development environment.
 
 ##Setup IntelliJ IDEA
 
@@ -40,7 +40,7 @@ _please make sure the plugin version is on or above 2016.3.8_
 <p align = "center"><img height = "500" alt="load projects" src="https://cloud.githubusercontent.com/assets/2597546/22432886/536c8322-e6cb-11e6-9aaf-c7b0244ef15b.png"></p>
 
 
-* Now wait eclipse to finish the building process. If error happens, try to refresh the project and clean/rebuild.
+* Now wait eclipse to finish the building process. If errors happens, try to refresh the project and clean/rebuild.
 
 # Add Remote Repository:
 
@@ -59,6 +59,11 @@ _please make sure the plugin version is on or above 2016.3.8_
 * More information is available [Here](https://help.github.com/articles/adding-a-remote/)
 
 # GitHub workflow
+
+## Fetch the large files from GitHub
+```
+git lfs pull
+```
 
 ## Commit changes and pull request on GitHub
      
