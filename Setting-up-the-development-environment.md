@@ -5,6 +5,8 @@
  * Install [SBT](http://www.scala-sbt.org/0.13/docs/Setup.html)
 
  * Install [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+ 
+ * Install [`git lsf`](https://help.github.com/articles/installing-git-large-file-storage/) to transfer the large files on github 
 
 #Setup the Development Environment
 This section introduces how to setup cloudberry in IntelliJ IDEA or Eclipse. You can choose one of them as your development environment.
