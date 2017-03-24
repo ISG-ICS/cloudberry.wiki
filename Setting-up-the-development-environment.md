@@ -8,12 +8,12 @@
  
  * Install [`git lsf`](https://help.github.com/articles/installing-git-large-file-storage/) to transfer the large files on github 
 
-#Setup the Development Environment
+# Setup the Development Environment
 This section introduces how to set up cloudberry in IntelliJ IDEA or Eclipse. You can choose one of them as your development environment.
 
-##Setup IntelliJ IDEA
+## Setup IntelliJ IDEA
 
-###Setup JDK
+### Setup JDK
 If you do not have JDK 8 installed, add the address of SDK bin to IntelliJ. **File** -> **Project Structure** -> **Project Settings** -> **Project** -> **Project SDK**. You could refer to [official guideline](https://www.jetbrains.com/help/idea/2016.3/configuring-intellij-platform-plugin-sdk.html) for more details. <p align = "center"><img width="800" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22186386/c455b342-e0a9-11e6-8e9c-144f35b60e03.png"></p>
 
 ### Load Project: 
@@ -31,7 +31,7 @@ _please make sure the plugin version is on or above 2016.3.8_
 
 * Run the project from command line by using `sbt "project neo" "run"`.
 
-##Setup Eclipse
+## Setup Eclipse
 * Install Scala-IDE plugin (http://scala-ide.org/download/current.html). Make sure the version you download supports scala 2.11 (currently the latest version of the plugin is 4.5.0).
 
 * Generate eclipse project files by running command line `sbt eclipse`.
