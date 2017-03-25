@@ -3,4 +3,4 @@
 - [Software docs](https://github.com/ISG-ICS/cloudberry/wiki/Software-Documentation)
   - [Cloudberry Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Cloudberry-Middleware)
   - [TwitterMap documentation](https://github.com/ISG-ICS/cloudberry/wiki/TwitterMap-documentation)
-- [Research] (https://github.com/ISG-ICS/cloudberry/wiki/researches)
+- [Research](https://github.com/ISG-ICS/cloudberry/wiki/researches)
