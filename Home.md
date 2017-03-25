@@ -7,4 +7,4 @@ The wiki is used for developers to sharing the code knowledge. Users are welcome
 - [Software docs](https://github.com/ISG-ICS/cloudberry/wiki/Software-Documentation)
   - [Cloudberry Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Cloudberry-Middleware)
   - [TwitterMap documentation](https://github.com/ISG-ICS/cloudberry/wiki/TwitterMap-documentation)
-- [Researches] (https://github.com/ISG-ICS/cloudberry/wiki/researches)
+- [Research](https://github.com/ISG-ICS/cloudberry/wiki/research)
