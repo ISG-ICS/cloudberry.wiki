@@ -11,6 +11,192 @@ It defines
 * a `query` function that can be called to send the JSON requests to the `Neo` server;
 * a `ws.onmessage` function that receives the JSON messages from the `Neo` server and updates the corresponding global values;
 
+The examples below show real JSON requests to the `Neo` server.
+#### The `count` JSON request, requests the total counts of tweets every second.
+```
+{
+  dataset: "twitter.ds_tweet",
+  global: {
+    globalAggregate: {
+      field: "*",
+      apply: {
+        name: "count"
+      },
+      as: "count"
+    }
+  },
+  estimable : true,
+  transform: {
+    wrap: {
+      key: "totalCount"
+    }
+  }
+}
+```
+#### The `sample` JSON request, requests the most recent 10 tweets satisfying the filter condition.
+```
+{
+  dataset: "twitter.ds_tweet",
+  filter: [
+    {
+      field: "geo_tag.stateID",
+      relation: "in",
+      values: [37,51,24,11,10,34,42,9,44,48,35,4,40,6,20,32,8,49,12,22,28,1,13,45,5,47,21,29,54,17,18,39,19,55,26,27,31, 
+               56,41,46,16,30,53,38,25,36,50,33,23,2]
+    }, {
+      field: "create_at",
+      relation: "inRange",
+      values: ["2016-01-01T00:00:00.000Z", "2016-12-31T00:00:00.000Z"]
+    }, {
+      field: "text",
+      relation: "contains",
+      values: ["zika", "virus"]
+    }
+  ],
+  select: {
+    order: ["-create_at"],
+    limit: 10,
+    offset: 0,
+    field: ["create_at", "id", "user.id"]
+  },
+  transform: {
+    wrap: {
+      key: "sample"
+    }
+  }
+}
+```
+#### The `batch` JSON request, requests for the data group by geo, by time and by hashtag.
+```
+{
+  batch: [
+    {
+      dataset: "twitter.ds_tweet",
+      filter: [
+        {
+          field: "geo_tag.stateID",
+          relation: "in",
+          values: [37,51,24,11,10,34,42,9,44,48,35,4,40,6,20,32,8,49,12,22,28,1,13,45,5,47,21,29,54,17,18,39,19,55,26,27,31, 
+               56,41,46,16,30,53,38,25,36,50,33,23,2]
+        }, {
+          field: "create_at",
+          relation: "inRange",
+          values: ["2016-01-01T00:00:00.000Z", "2016-12-31T00:00:00.000Z"]
+        }, {
+          field: "text",
+          relation: "contains",
+          values: ["zika", "virus"]
+        }
+      ],
+      group: {
+        by: [{
+          field: "create_at",
+          apply: {
+            name: "interval",
+            args: {
+              unit: "day"
+            }
+          },
+          as: "day"
+        }],
+        aggregate: [{
+          field: "*",
+          apply: {
+            name: "count"
+          },
+          as: "count"
+        }]
+      }
+    },
+    {
+      dataset: "twitter.ds_tweet",
+      filter: [
+        {
+          field: "geo_tag.stateID",
+          relation: "in",
+          values: [37,51,24,11,10,34,42,9,44,48,35,4,40,6,20,32,8,49,12,22,28,1,13,45,5,47,21,29,54,17,18,39,19,55,26,27,31, 
+               56,41,46,16,30,53,38,25,36,50,33,23,2]
+        }, {
+          field: "create_at",
+          relation: "inRange",
+          values: ["2016-01-01T00:00:00.000Z", "2016-12-31T00:00:00.000Z"]
+        }, {
+          field: "text",
+          relation: "contains",
+          values: ["zika", "virus"]
+        }
+      ],
+      group: {
+        by: [{
+          field: "geo",
+          apply: {
+            name: "level",
+            args: {
+              level: "stateID"
+            }
+          },
+          as: "stateID"
+        }],
+        aggregate: [{
+          field: "*",
+          apply: {
+            name: "count"
+          },
+          as: "count"
+        }]
+      }
+    }, 
+    {
+      dataset: "twitter.ds_tweet",
+      filter: [
+        {
+          field: "geo_tag.stateID",
+          relation: "in",
+          values: [37,51,24,11,10,34,42,9,44,48,35,4,40,6,20,32,8,49,12,22,28,1,13,45,5,47,21,29,54,17,18,39,19,55,26,27,31, 
+               56,41,46,16,30,53,38,25,36,50,33,23,2]
+        }, {
+          field: "create_at",
+          relation: "inRange",
+          values: ["2016-01-01T00:00:00.000Z", "2016-12-31T00:00:00.000Z"]
+        }, {
+          field: "text",
+          relation: "contains",
+          values: ["zika", "virus"]
+        }
+      ],
+      unnest: [{
+        hashtags: "tag"
+      }],
+      group: {
+        by: [{
+          field: "tag"
+        }],
+        aggregate: [{
+          field: "*",
+          apply: {
+            name: "count"
+          },
+          as: "count"
+        }]
+      },
+      select: {
+        order: ["-count"],
+        limit: 50,
+        offset: 0
+      }
+    }
+  ],
+  option: {
+    sliceMillis: 2000
+  },
+  transform: {
+    wrap: {
+      key: "batch"
+    }
+  }
+}
+```
+
 It also defines several global values (e.g. `mapResults`, `timeResults`, etc) to store the results. The dependent modules UI can be bound to specific values by using Angular [watch](https://docs.angularjs.org/api/ng/type/$rootScope.Scope) function
 
 ## `map`
