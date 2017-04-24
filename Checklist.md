@@ -1,6 +1,6 @@
 This page records some mistakes or problems we encountered during the development. 
 
-## Try *NOT* to use `Mutable` object
+## Be very careful when using `Mutable` object
 
 Consider the example below.
 ```
