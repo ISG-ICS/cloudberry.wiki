@@ -1,8 +1,8 @@
 # TwitterMap
 
-Based on the `Play Framework` requirement, the HTML source is located in the `neo/app/views/index.scala.html`. It is a scripted HTML (`.scala.html`) which will be rendered by the framework. Since we are using Angular to control the main logic, we don't put too many scripts here. The main logic is implemented in the javascript.
+Based on the `Play Framework` requirement, the HTML source is located in the `twittermap/app/views/index.scala.html`. It is a scripted HTML (`.scala.html`) which will be rendered by the framework. Since we are using Angular to control the main logic, we don't put too many scripts here. The main logic is implemented in the javascript.
 
-The javascript codes located in `neo/public/javascripts/` folder. The `app.js` is the entrance of the js. Each front-end component is implemented as an [Angular Directive](https://docs.angularjs.org/guide/directive). The meaning of each folder is introduced in below.
+The javascript codes located in `twittermap/public/javascripts/` folder. The `app.js` is the entrance of the js. Each front-end component is implemented as an [Angular Directive](https://docs.angularjs.org/guide/directive). The meaning of each folder is introduced in below.
 
 ## `common`
 The `common` module defines an Angular service that communicates with the back-end server by using JSON request via web socket connection.
@@ -212,6 +212,13 @@ The directive to show the time serial chart that is implemented using dc.js.
 ## `sidebar`
 It controls the hashtag and the sample tweets parts.
 
+## `cache`
+cache is a angular-service that renders cityPolygon data to `map` directive .It caches city polygons requested by users.Next time ,when user requests data that is already in `cache` ,the response is provided by `cache` rather than sending a `http` request to middleware. If the user requested data is not there in cache ,cache requests data  for the user requested area along with some extra region (`pre-fetching`) from middleware and stores in cache. So the next time if user has requested a nearby region,it will be in cache .
+
+This helps us to reduce number of requests to middleware and faster rendering of data when user's requests are concentrated on a particular area.
+
+The data structure to store the geo JSON data is rTree .When the cache becomes full we completely empty the cache and start over .For cache replacement ,we consider both temporal and spatial data before removing the region.
+ 
 # More future front-ends
 
 ## dashboard
