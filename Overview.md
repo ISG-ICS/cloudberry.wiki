@@ -1,5 +1,5 @@
 # Architecture
-![System Architecture](https://www.lucidchart.com/publicSegments/view/af055e98-5902-46ba-9d4b-56cfec73c63b/image.png)
+![System Architecture](http://cloudberry.ics.uci.edu/img/architecture.png)
 edit link is [here](https://www.lucidchart.com/documents/edit/ef8ca10b-4d3d-4157-95cf-8e4c1da4a659/8)
 ***
 
