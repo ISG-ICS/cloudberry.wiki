@@ -19,13 +19,13 @@ change
 in config.AsterixLang match
 
 ## 2. How to test it?
-first `compile: sbt "project neo" "run"`
-Then open `localhost:9000` in browser
-`curl -H "Content-Type: application/json"   -XPOST -d @TestJsonFilePath http://localhost:9000/berry`
+first `compile: sbt "project neo" "run"`＜/br＞ 
+Then open `localhost:9000` in browser＜/br＞ 
+`curl -H "Content-Type: application/json"   -XPOST -d @TestJsonFilePath http://localhost:9000/berry`＜/br＞ 
 
 _Just be careful that Sparksql's table name does not support name with dot('.') inside the name._
 
 
 # How to ingest TwitterData?
-Currently, sparksql does not support dynamical ingest new data into the original data set. To add the dataset into sparksql, just add the path of json data.
+Currently, sparksql does not support dynamical ingest new data into the original data set. To add the dataset into sparksql, just add the path of json data.＜/br＞ 
 `val testDF = spark.read.schema(schema).json(path)`
