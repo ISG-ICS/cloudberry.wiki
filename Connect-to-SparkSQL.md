@@ -33,3 +33,7 @@ _Just be careful that Sparksql's table name does not support name with dot('.') 
 Currently, sparksql does not support dynamical ingest new data into the original data set. To add the dataset into sparksql, just add the path of json data.
 
 `val testDF = spark.read.schema(schema).json(path)`
+
+If you data format is parquet, 
+
+`val testDF = spark.read.parquet(path)`
