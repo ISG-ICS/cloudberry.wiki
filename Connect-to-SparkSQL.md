@@ -20,7 +20,7 @@ in config.AsterixLang match
 
 ## 2. How to test it?
 first `compile: sbt "project neo" "run"`
-Then open localhost:9000 in browser
+Then open `localhost:9000` in browser
 `curl -H "Content-Type: application/json"   -XPOST -d @TestJsonFilePath http://localhost:9000/berry`
 
 _Just be careful that Sparksql's table name does not support name with dot('.') inside the name._
