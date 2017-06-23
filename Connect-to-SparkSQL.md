@@ -1,7 +1,7 @@
 @sicong
 # How to start sparksql?
-## 1. Necessary Changes
-change neo/conf/application.conf
+## 1. To check if these changes have been made or not
+change neo/conf/application.conf 
 `asterixdb.lang = sparksql`
 
 change project/commons.scala
@@ -13,7 +13,7 @@ change project/dependencies.scala
     `"org.apache.spark" % "spark-sql_2.11" % "2.1.0",`
 in zionDependencies
 
-change 
+change neo/app/controller/Cloudberry.scala
 
 **add** `case "sparksql" => (new SparkConn(url = "local[4]"), SparkSQLGenerator)`
 in config.AsterixLang match
