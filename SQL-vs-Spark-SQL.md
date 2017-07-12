@@ -69,17 +69,17 @@ PRIMARY KEY (`id`)
 
   e.g. calling sec() on `create_at` (type datetime) differs:
 
-  - SQL: second(t.\`create_at`)
+  - SQL: <strong>second(t.\`create_at`)</strong>
   - Spark SQL: \`sec\`(t.\`create_at`) , with quotations on functions name.
 
-- Function of **lateral view explode('field')**：
+- Function of <strong>lateral view explode('field')</strong>：
 
   - SQL: Not allowed, have to create another table 'hashtag' and join them.
   - Spark SQL: lateral view explode(t.`hashtags`) tab as `hashtag`
 
 - Calling nested data structure:
 
-  - SQL: fieldName -> "$.subFieldName".
+  - SQL: <strong>fieldName -> "$.subFieldName"</strong>.
   - Spark SQL: fieldName.subFieldName.
 
 - Insert / Create option:
