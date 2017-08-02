@@ -19,7 +19,12 @@ If you do not have JDK 8 installed, add the address of SDK bin to IntelliJ. **Fi
 ### Load Project: 
 * Fork the repository to **your own namespace repository**.
 
-* Import the project from GitHub using **your branch url**.
+* Clone your own repository into your local disk. <br>
+   `git clone https://github.com/YOURACCOUNT/cloudberry.git`
+
+* Import the cloudberry directory by **Import Project** -> `cloudberry/cloudberry`. Choose **Import project from external model** and select **SBT**. Click **Next** and **finish** to import the cloudberry project.
+
+* Import the twittermap directory by **File** -> **New** -> **Module from Existing Sources** -> `cloudberry/examples/twittermap`. Choose **Import module from external model** and select **SBT**. Click **Next** and **finish** to import the twittermap module.
 
 * Install Scala plugin on IntelliJ. **Preference** -> **Plugins** -> **Install JetBrain Plugins** -> **Install** -> **Restart IntelliJ** <p align = "center"><img width="800" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22185280/778bd92c-e097-11e6-89fe-a54d74b46d11.png"></p>
 <p align = "center"><img width="800" height = "550" alt="screen shot 2017-01-22 at 10 58 30 am" src="https://cloud.githubusercontent.com/assets/19794264/22185281/779bc580-e097-11e6-9640-1f73437fd6c2.png"></p>
@@ -102,4 +107,3 @@ https://github.com/blog/1943-how-to-write-the-perfect-pull-request
 
 # Misc
 * Install the [`Codecoverage Chrome Plugins`](https://chrome.google.com/webstore/detail/codecov-extension/keefkhehidemnokodkdkejapdgfjmijf?hl=en-US) to identify which lines haven't been tested.
-
