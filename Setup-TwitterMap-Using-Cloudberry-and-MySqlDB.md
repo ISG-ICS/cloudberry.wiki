@@ -2,17 +2,15 @@
 
 **Step 1:** Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install `sbt`.
 
-**Step 2:** Follow the instructions on this  [`page`](http://php.net/manual/en/install.php) to install `php`.
-
-**Step 3**: Clone the Cloudberry codebase from github.
+**Step 2**: (currently) Clone the Cloudberry codebase from Haohan's github.
 
 ```
-~> git clone https://github.com/ISG-ICS/cloudberry.git
+~> git clone -b mysql-QuickStart https://github.com/hh1680651/cloudberry.git
 ```
 
 Suppose the repostory is cloned to the folder `~/cloudberry`.
 
-**Step 4:** Ingest sample tweets (about 47K) data into MySqlDb.
+**Step 3:** Ingest sample tweets (about 47K) data into MySqlDb.
 
 ​	1. Install [Docker](https://www.docker.com/products/docker) (version at least 1.10) on the local machine;
 
@@ -20,7 +18,7 @@ Suppose the repostory is cloned to the folder `~/cloudberry`.
 
 ```
 ~/cloudberry> cd cloudberry/examples/twittermap/
-~/twittermap> ./script/ingestMySqlTwitterToLocalCluster.sh
+~/twittermap> ./script/dockerRunMySqlDB.sh
 ```
 
 The second command will download and run a prebuilt MySQL docker container.
@@ -37,7 +35,7 @@ If you want to shutdown the docker container later, you can use the following co
 ~> docker stop mysql-container
 ```
 
-**Step 5**: Compile and run the Cloudberry server.
+**Step 4**: Compile and run the Cloudberry server.
 
 ```
 ~/twittermap> sbt "project web" "run 9001"
@@ -46,4 +44,4 @@ If you want to shutdown the docker container later, you can use the following co
 ~/cloudberry> sbt "project neo" "run"
 ```
 
-**Step 6**: Open a browser to access [http://localhost:9001/mysqlTwittermap](http://localhost:9001/mysqlTwittermap) to see the TwitterMap frontend with MySqlDB. 
+**Step 5**: Open a browser to access [http://localhost:9001/mysqlTwittermap](http://localhost:9001/) to see the TwitterMap front end with MySqlDB. 
