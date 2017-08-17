@@ -44,4 +44,4 @@ If you want to shutdown the docker container later, you can use the following co
 ~/cloudberry> sbt "project neo" "run"
 ```
 
-**Step 5**: Open a browser to access [http://localhost:9001/mysqlTwittermap](http://localhost:9001/) to see the TwitterMap front end with MySqlDB. 
+**Step 5**: Open a browser to access [http://localhost:9001](http://localhost:9001/) to see the TwitterMap front end with MySqlDB. 
