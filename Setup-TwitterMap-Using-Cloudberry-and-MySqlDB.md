@@ -19,9 +19,14 @@ Suppose the repostory is cloned to the folder `~/cloudberry`.
 ```
 ~/cloudberry> cd cloudberry/examples/twittermap/
 ~/twittermap> ./script/dockerRunMySqlDB.sh
+~/twittermap> sed -i -e 's/# isMySql = true/isMySql = true/g' web/conf/application.conf
+~/twittermap> sed -i -e 's/asterixdb.lang = SQLPP/##asterixdb.lang = SQLPP/g' ../../cloudberry/neo/conf/application.conf
+~/twittermap> sed -i -e 's/#asterixdb.lang = SQL/asterixdb.lang = SQL/g' ../../cloudberry/neo/conf/application.conf
 ```
 
 The second command will download and run a prebuilt MySQL docker container.
+
+The 3rd-5th command will edit the configuration files of cloudberry, change the backend DB into MySqlDB.
 
 After you have installed the docker container for the first time, you can restart it using the following command in case the docker is shutdown:
 
@@ -34,6 +39,7 @@ If you want to shutdown the docker container later, you can use the following co
 ```
 ~> docker stop mysql-container
 ```
+
 
 **Step 4**: Compile and run the Cloudberry server.
 
