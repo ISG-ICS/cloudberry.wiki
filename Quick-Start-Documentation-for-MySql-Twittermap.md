@@ -92,7 +92,14 @@ We've flattened the hierarchy records, and use their name to demonstrate their o
 
 **File:** cloudberry/examples/twittermap/web/conf/application.conf:
 
-Change `# sqlDB = MySQL`	 into `sqlDB = MySQL`
+Change 
+```
+# sqlDB = MySQL
+```	 
+into 
+```
+sqlDB = MySQL
+```
 
 And make sure the above line `# sqlDB = PostgreSQL`  is commented.
 
@@ -100,8 +107,22 @@ This would change the Twittermap's regestration schema into `MySqlMigration_2017
 
 **File:** cloudberry/cloudberry/neo/conf/application.conf:
 
-- Change `asterixdb.lang = SQLPP` into `#asterixdb.lang = SQLPP`,
-- Change `#asterixdb.lang = mysql` into `asterixdb.lang = mysql`.
+Change 
+```
+asterixdb.lang = SQLPP
+``` 
+into 
+```
+#asterixdb.lang = SQLPP
+```
+Change 
+```
+#asterixdb.lang = mysql
+``` 
+into 
+```
+asterixdb.lang = mysql
+```
 
 This would change Cloudberry's back-end Database into MySqlDB. 
 
