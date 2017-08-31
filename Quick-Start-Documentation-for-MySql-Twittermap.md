@@ -1,14 +1,14 @@
-# Setup TwitterMap Using Cloudberry and MySqlDB
+## Setup TwitterMap Using Cloudberry and MySqlDB
 
-**Step 1:** Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install `sbt`.
+**Step 1:** Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
 
-**Step 2**: (currently) Clone the Cloudberry codebase from github.
+**Step 2**: Clone Cloudberry codebase from github.
 
 ```
 ~> git clone https://github.com/ISG-ICS/cloudberry.git
 ```
 
-Suppose the repostory is cloned to the folder `~/cloudberry`.
+Suppose the repository is cloned to the folder `~/cloudberry`.
 
 **Step 3:** Ingest sample tweets (about 47K) data into MySqlDb.
 
@@ -19,14 +19,14 @@ Suppose the repostory is cloned to the folder `~/cloudberry`.
 ```
 ~/cloudberry> cd cloudberry/examples/twittermap/
 ~/twittermap> ./script/dockerRunMySqlDB.sh
-~/twittermap> sed -i -e 's/# isMySql = true/isMySql = true/g' web/conf/application.conf
+~/twittermap> sed -i -e 's/# sqlDB = MySQL/sqlDB = MySQL/g' web/conf/application.conf
 ~/twittermap> sed -i -e 's/asterixdb.lang = SQLPP/##asterixdb.lang = SQLPP/g' ../../cloudberry/neo/conf/application.conf
-~/twittermap> sed -i -e 's/#asterixdb.lang = SQL/asterixdb.lang = SQL/g' ../../cloudberry/neo/conf/application.conf
+~/twittermap> sed -i -e 's/#asterixdb.lang = mysql/asterixdb.lang = mysql/g' ../../cloudberry/neo/conf/application.conf
 ```
 
-The second command will download and run a prebuilt MySQL docker container. This process might take 3-5 minutes.
+The second command will download and run a prebuilt MySQL docker container. The process will take 2-4 minutes.
 
-The 3rd-5th command will edit the configuration files of cloudberry, change the backend DB into MySqlDB.
+The 3rd-5th command will edit the configuration files of cloudberry and twittermap, change the front-end query into mysql's corresponding query, and change the backend DB into MySqlDB.
 
 After you have installed the docker container for the first time, you can restart it using the following command in case the docker is shutdown:
 
@@ -41,7 +41,7 @@ If you want to shutdown the docker container later, you can use the following co
 ```
 
 
-**Step 4**: Compile and run the Cloudberry server.
+**Step 4**: Compile and run the Twittermap application and Cloudberry server.
 
 ```
 ~/twittermap> sbt "project web" "run 9001"
