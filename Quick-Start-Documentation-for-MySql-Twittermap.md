@@ -26,7 +26,7 @@ Suppose the repository is cloned to the folder `~/cloudberry`.
 The second command will download and run a prebuilt MySQL docker container. The process will take 2-5 minutes or even longer, depending on your network speed. After it finishes, you should see the messages as shown in the following screenshot: 
 ![https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png](https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png)
 
-**The json file:** We changed the original sample data `sample.adm.gz` into its json format: `mysqlSample.json` to read each record.
+**The json file:** We changed the original sample data `sample.adm.gz` into its json format: `mysqlSample.json` to read each record via php.
 
 **Docker containers:** In file `./script/dockerRunMySqlDB.sh`, we use `mysql` docker container for setting up MySQL database, and use `spittet/php-mysql` docker container to inject records from `./script/mysqlSample.json` into mysql's container via php. And published the container `mysql-container` to port 6603.
 
@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 
 We've flattened the hierarchy records, and use their name to demonstrate their original hierarchy relation. Like "user.id" denoted the id for user.
 
-**Leave out array columns:** Since the format of `array` is not supported in MySqlDB, we left out column `hashtags` and  `user_mentions`  from MySqlDB. Hence the Twittermap's query would also exclude the `HashtagQuery`.
+**Leave out array columns:** Since the format of `array` is not supported in MySqlDB, we left out column `hashtags` and  `user_mentions`  from MySqlDB. Hence the Twittermap's query would also exclude the `HashtagRequest`.
 
 #### **Step 4:** Change configuration files in Twittermap and Cloudberry Middleware
 
