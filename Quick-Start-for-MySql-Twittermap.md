@@ -2,10 +2,10 @@
 
 **Step 1:** Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install `sbt`.
 
-**Step 2**: (currently) Clone the Cloudberry codebase from Haohan's github.
+**Step 2**: (currently) Clone the Cloudberry codebase from github.
 
 ```
-~> git clone -b mysql-QuickStart https://github.com/hh1680651/cloudberry.git
+~> git clone https://github.com/ISG-ICS/cloudberry.git
 ```
 
 Suppose the repostory is cloned to the folder `~/cloudberry`.
@@ -24,7 +24,7 @@ Suppose the repostory is cloned to the folder `~/cloudberry`.
 ~/twittermap> sed -i -e 's/#asterixdb.lang = SQL/asterixdb.lang = SQL/g' ../../cloudberry/neo/conf/application.conf
 ```
 
-The second command will download and run a prebuilt MySQL docker container.
+The second command will download and run a prebuilt MySQL docker container. This process might take 3-5 minutes.
 
 The 3rd-5th command will edit the configuration files of cloudberry, change the backend DB into MySqlDB.
 
