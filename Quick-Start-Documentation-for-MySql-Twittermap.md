@@ -114,4 +114,8 @@ This would change Cloudberry's back-end Database into MySqlDB.
 ~/cloudberry> sbt "project neo" "run"
 ```
 
-#### **Step 6**: Open a browser to access [http://localhost:9001](http://localhost:9001/) to see the TwitterMap front end with MySqlDB.
+#### **Step 6**: Start your Twittermap!
+After the front-end and back-end server is started:
+![https://github.com/hh1680651/cloudberry/blob/new-master/server-start.png](https://github.com/hh1680651/cloudberry/blob/new-master/server-start.png)
+Open a browser to access [http://localhost:9001](http://localhost:9001/) to see the TwitterMap front end with MySqlDB:
+![https://github.com/hh1680651/cloudberry/blob/new-master/demo-mysql.png](https://github.com/hh1680651/cloudberry/blob/new-master/demo-mysql.png)
