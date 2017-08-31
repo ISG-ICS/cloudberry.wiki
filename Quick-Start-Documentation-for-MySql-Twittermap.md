@@ -127,13 +127,14 @@ Open a browser to access [http://localhost:9001](http://localhost:9001/) to se
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
 ## Setup TwitterMap Using Cloudberry and MySqlDB
-####Step 1-2: as MySQL.
-####Step 3:Ingest sample tweets (about 47K) data into PostgreSqlDB.
+![https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png)
+#### Step 1-2: as MySQL.
+#### Step 3:Ingest sample tweets (about 47K) data into PostgreSqlDB.
 Change MySQL Quick Start's 3rd step's 2nd command line as:
 ```
 ~/twittermap> ./script/dockerRunPostgreSqlDB.sh
 ```
-####Step 4:Change configuration files in Twittermap and Cloudberry Middleware
+#### Step 4:Change configuration files in Twittermap and Cloudberry Middleware
 **File:** cloudberry/examples/twittermap/web/conf/application.conf:
 
 Change 
@@ -154,4 +155,4 @@ This would change the Twittermap's regestration schema into `PostgreSqlMigration
 Copy cloudberry/example/twittermap/web/conf/application-postgresqldb.conf 's content into cloudberry/cloudberry/neo/conf/application.conf and cover the original file.
 
 This would change Cloudberry's back-end Database into PostgreSqlDB.
-####Step 5-6: as MySQL.
+#### Step 5-6: as MySQL.
