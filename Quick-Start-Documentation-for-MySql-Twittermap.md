@@ -125,3 +125,33 @@ After the front-end and back-end server is started:
 ![https://github.com/hh1680651/cloudberry/blob/new-master/server-start.png](https://github.com/hh1680651/cloudberry/blob/new-master/server-start.png)
 Open a browser to access [http://localhost:9001](http://localhost:9001/) to see the TwitterMap front end with MySqlDB:
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
+
+## Setup TwitterMap Using Cloudberry and MySqlDB
+####Step 1-2: as MySQL.
+####Step 3:Ingest sample tweets (about 47K) data into PostgreSqlDB.
+Change MySQL Quick Start's 3rd step's 2nd command line as:
+```
+~/twittermap> ./script/dockerRunPostgreSqlDB.sh
+```
+####Step 4:Change configuration files in Twittermap and Cloudberry Middleware
+**File:** cloudberry/examples/twittermap/web/conf/application.conf:
+
+Change 
+```
+# sqlDB = PostgreSQL
+```	 
+into 
+```
+sqlDB = PostgreSQL
+```
+
+And make sure the next line `# sqlDB = MySQL`  is commented.
+
+This would change the Twittermap's regestration schema into `PostgreSqlMigration_20170810.TwitterDsTweet`. And would make the  js file which send queries to Middleware change into  `common/services-postgresql.js`.
+
+**File:** cloudberry/cloudberry/neo/conf/application.conf:
+
+Copy cloudberry/example/twittermap/web/conf/application-postgresqldb.conf 's content into cloudberry/cloudberry/neo/conf/application.conf and cover the original file.
+
+This would change Cloudberry's back-end Database into PostgreSqlDB.
+####Step 5-6: as MySQL.
