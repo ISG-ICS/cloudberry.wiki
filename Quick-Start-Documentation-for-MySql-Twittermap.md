@@ -24,7 +24,7 @@ Suppose the repository is cloned to the folder `~/cloudberry`.
 ~/twittermap> sed -i -e 's/#asterixdb.lang = mysql/asterixdb.lang = mysql/g' ../../cloudberry/neo/conf/application.conf
 ```
 
-The second command will download and run a prebuilt MySQL docker container. The process will take 2-4 minutes.
+The second command will download and run a prebuilt MySQL docker container. The process will take 2-5 minutes or even longer, depending on your network speed. After it finishes, you should see the messages as shown in the following screenshot: 
 
 The 3rd-5th command will edit the configuration files of cloudberry and twittermap, change the front-end query into mysql's corresponding query, and change the backend DB into MySqlDB.
 
