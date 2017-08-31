@@ -118,4 +118,4 @@ This would change Cloudberry's back-end Database into MySqlDB.
 After the front-end and back-end server is started:
 ![https://github.com/hh1680651/cloudberry/blob/new-master/server-start.png](https://github.com/hh1680651/cloudberry/blob/new-master/server-start.png)
 Open a browser to access [http://localhost:9001](http://localhost:9001/) to see the TwitterMap front end with MySqlDB:
-![https://github.com/hh1680651/cloudberry/blob/new-master/demo-mysql.png](https://github.com/hh1680651/cloudberry/blob/new-master/demo-mysql.png)
+![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
