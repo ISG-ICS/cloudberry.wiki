@@ -1,6 +1,6 @@
 ## Setup TwitterMap Using Cloudberry and MySqlDB
 
-![https://github.com/hh1680651/cloudberry/blob/new-master/Demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/Demo.png)
+![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
 
 #### **Step 1:** Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
 
@@ -107,22 +107,7 @@ This would change the Twittermap's regestration schema into `MySqlMigration_2017
 
 **File:** cloudberry/cloudberry/neo/conf/application.conf:
 
-Change 
-```
-asterixdb.lang = SQLPP
-``` 
-into 
-```
-#asterixdb.lang = SQLPP
-```
-Change 
-```
-#asterixdb.lang = mysql
-``` 
-into 
-```
-asterixdb.lang = mysql
-```
+Copy cloudberry/example/twittermap/web/conf/application-mysqldb.conf 's content into cloudberry/cloudberry/neo/conf/application.conf and cover the original file.
 
 This would change Cloudberry's back-end Database into MySqlDB. 
 
