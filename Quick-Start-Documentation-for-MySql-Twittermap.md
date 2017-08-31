@@ -1,4 +1,5 @@
 ## Setup TwitterMap Using Cloudberry and MySqlDB
+![https://github.com/hh1680651/cloudberry/blob/new-master/Demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/Demo.png)
 
 **Step 1:** Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
 
@@ -25,6 +26,7 @@ Suppose the repository is cloned to the folder `~/cloudberry`.
 ```
 
 The second command will download and run a prebuilt MySQL docker container. The process will take 2-5 minutes or even longer, depending on your network speed. After it finishes, you should see the messages as shown in the following screenshot: 
+![https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png](https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png)
 
 The 3rd-5th command will edit the configuration files of cloudberry and twittermap, change the front-end query into mysql's corresponding query, and change the backend DB into MySqlDB.
 
