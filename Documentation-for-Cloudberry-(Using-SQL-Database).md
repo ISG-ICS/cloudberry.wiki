@@ -202,7 +202,6 @@ sqlDB = MySQL
 Copy the `twittermap/web/cloudberry-mysql.conf`'s content into `cloudberry/neo/conf/application.conf` and cover the original codes. These two files differs in `asterixdb.lang`  and its accordance url.
 
 # **PostgreSQLDB**
-![https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png)
 
 ## Quick Start:
 
