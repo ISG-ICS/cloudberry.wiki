@@ -157,9 +157,9 @@ If you want to shutdown the docker container later, you can use the following co
 
 #### Migration_20160814:
 
-You need to add a match case in Migration_20160814, which would send the metaData's query of creation.
+- You need to add a match case in Migration_20160814, which would send the metaData's query of creation.
 
-Also, in class `Cloudberry`, a case should be added for config.AsterixLang. It would decide which DB, generator, connector the back-end would use.
+- Also, in class `Cloudberry`, a case should be added for config.AsterixLang. It would decide which DB, generator, connector the back-end would use.
 
 ## Twittermap:
 
