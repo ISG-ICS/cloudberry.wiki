@@ -2,10 +2,11 @@
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
 ## System's logic & Quick Start:
 
-- **Step 0:** prerequisites
+- **Before quick start:**
   - Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
   - Install [Docker](https://www.docker.com/products/docker) (version at least 1.10) on the local machine;
   - Clone Cloudberry codebase from github.
+
   ```
   ~> git clone https://github.com/ISG-ICS/cloudberry.git
   ```
