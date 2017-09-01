@@ -1,6 +1,6 @@
 # **MySqlDB**
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
-## `System's logic`:
+## `System's logic & Quick Start`:
 
 - **Prerequisites:** 
   - Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
