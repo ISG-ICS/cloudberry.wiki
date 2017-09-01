@@ -2,7 +2,7 @@
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
 ## System's logic & Quick Start:
 
-- **Prerequisites:** 
+- **Step 0:** prerequisites
   - Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
   - Install [Docker](https://www.docker.com/products/docker) (version at least 1.10) on the local machine;
   - Clone Cloudberry codebase from github.
@@ -11,7 +11,8 @@
   ```
   Suppose the repository is cloned to the folder `~/cloudberry`.
 
-- **Step 1**: run `script/dockerRunxxxDB.sh` —— insert data into MySQL
+- **Step 1**: run `script/dockerRunxxxDB.sh`:
+  insert data into MySQL
   ```
   ~/> cd ~/cloudberry/examples/twittermap
   ~/twittermap> ./script/dockerRunMySqlDB.sh
@@ -20,7 +21,8 @@
 
   ![https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png](https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png)
 
-- **Step 2:** setup config file in Cloudberry —— change copy the twittermap/web/cloudberry-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes.
+- **Step 2:** setup config file in Cloudberry:
+  Copy `twittermap/web/cloudberry-mysqldb.conf`'s content into `cloudberry/neo/conf/application.conf` and cover the original codes.
 
 - **Step 3:** run cloudberry
 
@@ -29,7 +31,7 @@
   ~/cloudberry> sbt "project neo" "run"
   ```
 
-- **Step 4:** change config file in Twittermap —— change `# sqlDB = MySQL ` into `sqlDB = MySQL`, this change would:
+- **Step 4:** change config file in Twittermap: change `# sqlDB = MySQL ` into `sqlDB = MySQL`, this change would:
 
   - Let the Twittermap use MySQL's Migration (its cloudberry schema, (the file MySqlMigration might be changed into cloudberryDDL in the future) (called in `web/app/controllers/TwitterMapApplication`)
   - And use `common/services-mysql.js` when sending queries to cloudberry middleware. The apply of `services-mysql.js` is set in `views/twittermap/main.scala.html`.
@@ -118,8 +120,8 @@ If you want to shutdown the docker container later, you can use the following co
 
 #### Generator:
 
-- SQLGenerator —— an basic abstract class for all SQL family generators
-- MySqlGenerator —— an extended class from SQLGenerator
+- SQLGenerator: an basic abstract class for all SQL family generators
+- MySqlGenerator: an extended class from SQLGenerator
 
 #### Here are some descriptions about the Generator:
 
@@ -234,7 +236,7 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
 ## Cloudberry Middleware:
-#### Generator’s diff from MySQL:
+#### PostgreSqlGenerator’s diff from MySQL one's:
 
 - quote: ` -> "
 - full text search syntax (differ in parseTextRelation)
@@ -252,6 +254,11 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 
 - only differs in url
 
+#### Backend TwitterDataStore's schema:
+
+- added hashtags & user_mentions
+
+
 ## Twittermap:
 
 #### Front-end common/service-postgresql.js:
@@ -262,9 +269,6 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 
 - added hashtags & user_mentions
 
-#### Backend TwitterDataStore's schema:
-
-- added hashtags & user_mentions
 
 ## Configuration:
 
