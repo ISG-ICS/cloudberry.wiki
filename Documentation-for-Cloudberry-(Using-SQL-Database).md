@@ -240,6 +240,9 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
+## The Schema:
+Since PostgreSQL has Array type, we added `hashtags` and `user_mentions` back to psql's schema.
+
 ## Cloudberry Middleware:
 #### PostgreSqlGenerator’s diff from MySqlGenerator:
 
