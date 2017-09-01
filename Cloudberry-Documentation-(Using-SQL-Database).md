@@ -1,0 +1,209 @@
+# Documentation for Cloudberry (using MySQL & PostgreSQL)
+
+# MySqlDB
+![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
+### System's logic:
+
+- Step 1: run script/dockerRunxxxDB.sh —— insert data into MySQL
+
+- Step 2: setup config file in Cloudberry —— change copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes.
+
+- Step 3: run cloudberry
+
+  ```
+  ~/cloudberry> sbt "project neo" "run"
+  ```
+
+- Step 4: change config file in Twittermap —— change `# sqlDB = MySQL ` into `sqlDB = MySQL`, this change would:
+
+  - Let the Twittermap use MySQL's Migration (its cloudberry schema, (the file MySqlMigration might be changed into cloudberryDDL in the future) (called in `web/app/controllers/TwitterMapApplication`)
+  - And use `common/services-mysql.js` when sending queries to cloudberry middleware. The apply of `services-mysql.js` is set in `views/twittermap/main.scala.html`.
+
+- Step 5: run Twittermap
+
+  ```
+  ~/twittermap> sbt "project web" "run 9001"
+  ```
+
+- Step 6: MySqlMigration file would register schemas by sending them to cloudberry, the services-mysql.js would send send request to cloudberry.
+
+- Step 7: MySqlGenerator would translate the request query into MySQL query, and send it to MySqlConn, the result would be send back to Twittermap. The website can be visited on http://localhost:9001
+
+### Cloudberry Middleware:
+
+#### Generator:
+
+- SQLGenerator —— an basic abstract class for all SQL family generators
+- MySqlGenerator —— an extended class from SQLGenerator
+
+Here are some descriptions about the Generator:
+
+- SQLGenerator can cover up most translation functions for SQL family.
+
+
+- MySqlGenerator contains (also for PostgreSqlGenerator):
+
+  1. quote, truncate, fullTextMatch, geoAsText, pointGetCoord (p.s.: geo type is very special and complex in MySQL).
+  2. parseCreate
+  3. fieldType2MySQLType
+  4. parseUpsertMeta
+  5. initExprMap
+  6. parseTextRelation
+  7. parseUnnest
+  8. parseGroupByFunc (case Interval)
+  9. parseGeoCell
+
+  These values and functions are different in most DB of SQL, so we specify them out into their own generator. And most other functions (like parseQuery, parseAppend, parseLookup … ) is currently sharable for MySQL & PostgreSQL. 
+
+- Unsupported fieldTypes in MySqlGenerator:
+
+  The schema send to the generator should not contain any `Bag`, `Hierarchy`, or `Record` fields.
+
+- MetaData in SQLGenerator:
+
+  Considering the particularity of MetaData, we specially use function `parseUpsertMeta` to insert json type records into the `berry.meta` table.
+
+#### Connector:
+
+- The connector only differs in the url, but you might have to add another dependency when adding a new sql database, because the driver would be different during the connection. 
+
+#### TwitterDataStoreWithoutHashtag & TwitterDataStoreWithHashtag:
+
+- The former is for MySql's sample tweet schema, the latter is for PostgreSQL. For the reason that MySQL doesn't support BagField(in middleware) or Array type(in database), we left the `hashtag` and `user_mentions` out in `TwitterDataStoreWithoutHashtag `. PostgreSQL supports Array though.
+
+#### Migration_20160814:
+
+You need to add a match case in Migration_20160814, which would send the metaData's query of creation.
+
+Also, in class `Cloudberry`, a case should be added for config.AsterixLang. It would decide which DB, generator, connector the back-end would use.
+
+## Twittermap:
+
+#### CloudberryDDL (currently named as (MySql)Migration_20170810)
+
+Contains the cloudberry's table's schema, register the schema each time the Twittermap starts up.
+
+The schema for twiiter (in SqlDB is named `twitter_ds_tweet`) should be the same as back-end's TwitterDataStore's schema.
+
+#### common/services-mysql.js
+
+Sends request to middleware. in this js file, we removed byHashtagRequest, for its field is not supported in MySQL.
+
+#### script/xxx.sh files
+
+- script/dockerRunMySql.sh:
+
+  Apply docker's container: `mysql`. Create mysql-container, and publish it to port 6603. This file would call ingestMySqlSampleTweetToLocalCluster.sh
+
+- script/ingestMySqlSampleTweetToLocalCluster.sh:
+
+  Apply docker's container: `spittet/php-mysql` to connect to mysql-container and create table, insert records.
+
+- Remind to pass a Gateway from dockerRunMySql.sh to ingestMySqlSampleTweetToLocalCluster.sh, it might change when there's other containers run by docker.
+
+## Configuration:
+
+#### Twittermap's conf:
+
+change web/conf/application.conf: 
+
+```
+# sqlDB = MySQL
+```
+
+into 
+
+```
+sqlDB = MySQL
+```
+
+#### cloudberry's conf
+
+copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes. These two files differs in `asterixdb.lang`  and its accordance url.
+
+# PostgreSQLDB
+![https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png)
+#### Generator’s diff from MySQL:
+
+- quote: ` -> "
+- full text search syntax (differ in parseTextRelation)
+- insert & replace syntax (differ in parseCreate, parseUpsertMeta, parseAppend)
+- SqlDataType (differ in fieldType2MySQLType): 
+  - tinyint -> smallint, 
+  - datetime -> timestamp
+- support Bag type (i.e. support hashtags as array format)
+  - added parseUnnest
+  - added case “Bag" in fieldType2MySQLType
+- different geo format (differ in parseGeoCell): 
+  - can return as an array, complicated syntax in MySQL like st_asText, st_fromGeoText can be removed.
+
+#### Connector :
+
+- only differs in url
+
+#### Front-end common/service-postgresql.js:
+
+- added byHashTagRequest
+
+#### Frontend schema in MySqlMigration :
+
+- added hashtags & user_mentions
+
+#### Backend TwitterDataStore's schema:
+
+- added hashtags & user_mentions
+
+#### Config files:
+
+- same change as MySQL
+
+# If you want to Add a new DB:
+
+- Back-end:
+
+  - add a Generator (extends SQL’s Generator)
+
+  - add a Conn (extends SQL’s Conn)
+
+  - (probably) add a Back-end Schema: TwitterDataStore
+
+    - If your schema differs from those already exists: TwitterDataStoreWithHashtag &  TwitterDataStoreWithoutHashtag.
+
+- Front-end:
+
+  - (probably) add a services-xx.js & Migration file: send request & registration
+
+    - If your schema differs from those already exists: TwitterDataStoreWithHashtag &  TwitterDataStoreWithoutHashtag.
+    - The migration's tweet schema should be same as Back-end tweet schema.
+
+- Config files: 
+
+  - add config file as twittermapweb/conf/application-xxx.conf, and amend the `asterixdb.lang`, add its url of connection.
+  - add config (# sqlDB = xxxDB) in twittermapweb/conf/application.conf
+
+- Add dependency for db's driver
+
+- Insertion files (run DB in a docker container):
+
+  - add dockerRun___DB.sh
+  - add insert___DBSampleTweetToLocalCluster.sh
+
+# Future work about using SQL Database:
+
+### Generalize Twittermap’s common/services-xx.js:
+
+Write a new module(‘cloudberry.util’) as a basic module for sharable request functions in those services files. Reconstruct services-xx.js files, add ‘cloudberry.util’ to their dependencies.
+
+### Reconstruct Twittermap applications:
+
+Reconstruct the directory as follow:
+- Twittermap
+   -  TwittermapForAsterixDB
+   - TwittermapForMySqlDB
+   - TwittermapForPostgreSqlDB
+   - DrugMap
+
+The TwitermapForxxxDB application differs in:
+  - web/conf/application-xxxdb.conf
+  - web/public/common/services.js
+  - web/app/model/Migration_date.scala
