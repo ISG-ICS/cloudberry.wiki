@@ -34,8 +34,8 @@
 
 - **Step 4:** change config file in Twittermap: change `# sqlDB = MySQL ` into `sqlDB = MySQL`, this change would:
 
-  - Let the Twittermap register MySQL's Migration, i.e.,its cloudberry schema, (file `MySqlMigration_date` might be renamed into `cloudberryDDL` in the future).
-  - And use `common/services-mysql.js` when sending queries to cloudberry middleware. The apply of `services-mysql.js` is set in `views/twittermap/main.scala.html`.
+  - Let the Twittermap register MySQLMigration's schema, i.e.,schema in cloudberry when using MySQL DB, (file `MySqlMigration_20170810` might be renamed into `cloudberryDDL` in the future).
+  - Use `common/services-mysql.js` instead when sending queries to cloudberry middleware. The apply of `services-mysql.js` is set in `views/twittermap/main.scala.html`.
 
 - **Step 5:** run Twittermap
 
@@ -44,15 +44,15 @@
   ~/twittermap> sbt "project web" "run 9001"
   ```
 
-- **Step 6:** MySqlMigration file would register schemas by sending them to cloudberry, the services-mysql.js would send send request to cloudberry.
+- **Step 6:** MySqlMigration file would register schemas by sending them to cloudberry, the `services-mysql.js` file would send send request and get response from cloudberry middleware.
 
-- **Step 7:** MySqlGenerator would translate the request query into MySQL query, and send it to MySqlConn, the result would be send back to Twittermap. The website can be visited on http://localhost:9001
+- **Step 7:** MySqlGenerator would translate the request query into MySQL's query, and send it to MySqlConn, MySqlConn would send these queries to MySQL DB. The result would be send back to Twittermap. The website would be visited on http://localhost:9001 now
 
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
 ## The schema:
 
-In file `./script/ingestMySqlTwitterToLocalCluster.sh`, you'll the see the schema of sample data's schema in MySQL:
+In file `./script/ingestMySqlTwitterToLocalCluster.sh`, you'll the see the schema of sample data's schema in MySQL DB:
 
 ```
 CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
@@ -103,11 +103,14 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 
 ## Sample datasets:
 
-We changed the original sample data `sample.adm.gz` into its json format: `sample.json` to read each record via php. This process is can be done with `twittermap/script/reconstructAdmSampleTweetToJson.sh`.
+We changed the original sample data `sample.adm.gz` into its json format: `sample.json` to read each record via php. This process can be done via running `twittermap/script/reconstructAdmSampleTweetToJson.sh` (requires python environment).
 
 ## Docker containers:
-In file `./script/dockerRunMySqlDB.sh`, we use mysql docker container for setting up MySQL database, and use spittet/php-mysql docker container to inject records from `./script/sample.json` into mysql's container via php. And published the container mysql-container to port 6603. 
-Remember to pass a Gateway from dockerRunMySql.sh to ingestMySqlSampleTweetToLocalCluster.sh, it might change when there's other containers run by docker.
+
+In file `./script/dockerRunMySqlDB.sh`, we use image `mysql:latest` for setting up MySQL database.
+
+Also in file `./script/dockerRunMySqlDB.sh`, we use image `spittet/php-mysql` docker container to inject records from `./script/sample.json` into `mysql-container` via php. And publish `mysql-container` to port 6603. 
+Remember to pass a Gateway from dockerRunMySql.sh to ingestMySqlSampleTweetToLocalCluster.sh as mysql connection's host, it might be different under different circumstances.
 
 After you have installed the docker container for the first time, you can restart it using the following command in case the docker is shutdown:
 ```
@@ -119,10 +122,11 @@ If you want to shutdown the docker container later, you can use the following co
 ```
 ## Cloudberry Middleware:
 
-#### Generator:
+#### SQLDB's Generator structure:
 
-- SQLGenerator: an basic abstract class for all SQL family generators
-- MySqlGenerator: an extended class from SQLGenerator
+- SQLGenerator: an basic abstract class for all SQL family generators.
+- MySqlGenerator: an extended class from SQLGenerator for MySQL DB.
+- PostgreSqlGenerator: an extended class from SQLGenerator for PostgreSQL DB.
 
 #### Here are some descriptions about the Generator:
 
@@ -237,7 +241,7 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
 ## Cloudberry Middleware:
-#### PostgreSqlGenerator’s diff from MySQL one's:
+#### PostgreSqlGenerator’s diff from MySqlGenerator:
 
 - quote: ` -> "
 - full text search syntax (differ in parseTextRelation)
