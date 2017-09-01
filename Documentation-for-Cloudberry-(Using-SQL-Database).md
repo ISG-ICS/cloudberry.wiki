@@ -1,6 +1,6 @@
-# MySqlDB
+# **MySqlDB**
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
-### System's logic:
+## System's logic:
 
 - **Prerequisites:** 
   - Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
@@ -47,7 +47,7 @@
 
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
-### The schema:
+## The schema:
 
 In file `./script/ingestMySqlTwitterToLocalCluster.sh`, you'll the see the schema of sample data's schema in MySQL:
 
@@ -98,11 +98,11 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 - **Full text search:** add full text search index on column `text`.
 
 
-### About the data: 
+## About the data: 
 
 We changed the original sample data `sample.adm.gz` into its json format: `sample.json` to read each record via php. This process is can be done with `twittermap/script/reconstructAdmSampleTweetToJson.sh`.
 
-### Docker containers: 
+## Docker containers: 
 In file `./script/dockerRunMySqlDB.sh`, we use mysql docker container for setting up MySQL database, and use spittet/php-mysql docker container to inject records from `./script/sample.json` into mysql's container via php. And published the container mysql-container to port 6603.
 
 After you have installed the docker container for the first time, you can restart it using the following command in case the docker is shutdown:
@@ -113,7 +113,7 @@ If you want to shutdown the docker container later, you can use the following co
 ```
 ~> docker stop mysql-container
 ```
-### Cloudberry Middleware:
+## Cloudberry Middleware:
 
 #### Generator:
 
@@ -189,7 +189,7 @@ Sends request to middleware. in this js file, we removed byHashtagRequest, for i
 
 #### Twittermap's conf:
 
-change web/conf/application.conf: 
+Change web/conf/application.conf: 
 
 ```
 # sqlDB = MySQL
@@ -201,11 +201,11 @@ into
 sqlDB = MySQL
 ```
 
-#### cloudberry's conf:
+#### Cloudberry's conf:
 
-copy the twittermap/web/cloudberry-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes. These two files differs in `asterixdb.lang`  and its accordance url.
+Copy the `twittermap/web/cloudberry-mysql.conf`'s content into `cloudberry/neo/conf/application.conf` and cover the original codes. These two files differs in `asterixdb.lang`  and its accordance url.
 
-# PostgreSQLDB
+# **PostgreSQLDB**
 ![https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png)
 #### Generator’s diff from MySQL:
 
@@ -241,7 +241,7 @@ copy the twittermap/web/cloudberry-mysql.conf's content into cloudberry/neo/conf
 
 - same change as MySQL
 
-# If you want to Add a new DB:
+# **If you want to Add a new DB:**
 
 - Back-end:
 
@@ -272,7 +272,7 @@ copy the twittermap/web/cloudberry-mysql.conf's content into cloudberry/neo/conf
   - add dockerRun___DB.sh
   - add insert___DBSampleTweetToLocalCluster.sh
 
-# Future work about using SQL Database:
+# **Future work:**
 
 ### Generalize Twittermap’s common/services-xx.js:
 
