@@ -230,6 +230,11 @@ Copy the `twittermap/web/cloudberry-mysql.conf`'s content into `cloudberry/neo/c
 
 - same change as MySQL
 
+#### Docker containers:
+
+- `postgres-container`: ./script/dockerRunPostgreSqlDB.sh in twittermap would create `postgres-container` from `postgres` image.
+- `postgres-sample-tweet`: ./script/dockerRunPostgreSqlDB.sh would create `postgres-sample-tweet` from `spittet/php-postgres` image.
+
 # **If you want to Add a new DB:**
 
 - Back-end:
