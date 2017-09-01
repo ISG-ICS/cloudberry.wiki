@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 
 ### About the data: 
 
-We changed the original sample data `sample.adm.gz` into its json format: `mysqlSample.json` to read each record via php. This process is can be done with `twittermap/script/cleanAdmSampleTweet2Json.sh`.
+We changed the original sample data `sample.adm.gz` into its json format: `mysqlSample.json` to read each record via php. This process is can be done with `twittermap/script/cleanAdmSampleTweetToJson.sh`.
 
 ### Docker containers: 
 In file `./script/dockerRunMySqlDB.sh`, we use mysql docker container for setting up MySQL database, and use spittet/php-mysql docker container to inject records from `./script/mysqlSample.json` into mysql's container via php. And published the container mysql-container to port 6603.
