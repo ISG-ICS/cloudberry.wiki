@@ -98,7 +98,7 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 - **Full text search:** add full text search index on column `text`.
 
 
-## About the data: 
+## Sample datasets:
 
 We changed the original sample data `sample.adm.gz` into its json format: `sample.json` to read each record via php. This process is can be done with `twittermap/script/reconstructAdmSampleTweetToJson.sh`.
 
