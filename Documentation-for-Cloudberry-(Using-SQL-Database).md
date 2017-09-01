@@ -20,7 +20,7 @@
 
   ![https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png](https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png)
 
-- **Step 2:** setup config file in Cloudberry —— change copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes.
+- **Step 2:** setup config file in Cloudberry —— change copy the twittermap/web/cloudberry-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes.
 
 - **Step 3:** run cloudberry
 
@@ -203,7 +203,7 @@ sqlDB = MySQL
 
 #### cloudberry's conf:
 
-copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes. These two files differs in `asterixdb.lang`  and its accordance url.
+copy the twittermap/web/cloudberry-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes. These two files differs in `asterixdb.lang`  and its accordance url.
 
 # PostgreSQLDB
 ![https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png)
@@ -262,7 +262,7 @@ copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/con
 
 - Config files: 
 
-  - add config file as twittermapweb/conf/application-xxx.conf, and amend the `asterixdb.lang`, add its url of connection.
+  - add config file as twittermapweb/conf/cloudberry-xxx.conf, and amend the `asterixdb.lang`, add its url of connection.
   - add config (# sqlDB = xxxDB) in twittermapweb/conf/application.conf
 
 - Add dependency for db's driver
@@ -288,6 +288,6 @@ Reconstruct the directory as follow:
    - DrugMap
 
 The TwitermapForxxxDB application differs in:
-  - web/conf/application-xxxdb.conf
+  - web/conf/cloudberry-xxxdb.conf
   - web/public/common/services.js
   - web/app/model/Migration_date.scala
