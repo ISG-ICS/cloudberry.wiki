@@ -29,6 +29,56 @@
 
 - Step 7: MySqlGenerator would translate the request query into MySQL query, and send it to MySqlConn, the result would be send back to Twittermap. The website can be visited on http://localhost:9001
 
+### The schema:
+
+In file `./script/ingestMySqlTwitterToLocalCluster.sh`, you'll the see the schema of sample data's schema in MySQL:
+
+```
+CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
+  `place.full_name` varchar(255) DEFAULT NULL,
+  `place.bounding_box` varchar(255) DEFAULT NULL,
+  `place.country_code` varchar(255) DEFAULT NULL,
+  `user.friends_count` bigint(20) NOT NULL,
+  `user.description` text NOT NULL,
+  `favorite_count` bigint(20) NOT NULL,
+  `geo_tag.countyID` bigint(20) DEFAULT NULL,
+  `user.location` varchar(255) NOT NULL,
+  `place.type` varchar(255) DEFAULT NULL,
+  `geo_tag.cityName` varchar(255) DEFAULT NULL,
+  `user.id` double NOT NULL,
+  `geo_tag.stateName` varchar(255) DEFAULT NULL,
+  `geo_tag.cityID` double DEFAULT NULL,
+  `is_retweet` double NOT NULL,
+  `text` text NOT NULL,
+  `user.screen_name` varchar(255) NOT NULL,
+  `retweet_count` bigint(20) NOT NULL,
+  `place.country` varchar(255) DEFAULT NULL,
+  `in_reply_to_user` bigint(20) NOT NULL,
+  `user.statues_count` varchar(255) NOT NULL,
+  `id` bigint(20) NOT NULL,
+  `coordinate` point DEFAULT NULL,
+  `place.id` varchar(255) DEFAULT NULL,
+  `in_reply_to_status` bigint(20) NOT NULL,
+  `geo_tag.stateID` bigint(20) DEFAULT NULL,
+  `create_at` datetime NOT NULL,
+  `user.create_at` datetime NOT NULL,
+  `place.name` varchar(255) DEFAULT NULL,
+  `lang` varchar(255) NOT NULL,
+  `user.lang` varchar(255) NOT NULL,
+  `user.name` varchar(255) NOT NULL,
+  `geo_tag.countyName` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `create_at` (`create_at`),
+  FULLTEXT KEY `idx` (`text`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
+
+**Flattened data:** We've flattened the hierarchy records, and use their name to demonstrate their original hierarchy relation. Like "user.id" denoted the id for user.
+
+**Leave out array columns:** Since the format of `array` is not supported in MySqlDB, we left out column `hashtags` and  `user_mentions`  from MySqlDB. Hence the Twittermap's query would also exclude the `HashtagRequest`.
+
+**Full text search:** add full text search index on column `text`.
+
 ### Cloudberry Middleware:
 
 #### Generator:
