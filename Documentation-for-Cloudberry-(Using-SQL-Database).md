@@ -238,6 +238,8 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 
 - **Step 7:** PostgreSqlGenerator would translate the request query into PostgreSQL query, and send it to PostgresConn, the result would be send back to Twittermap. The website can be visited on http://localhost:9001
 
+![https://github.com/hh1680651/cloudberry/blob/new-master/psql-hashtag.png](https://github.com/hh1680651/cloudberry/blob/new-master/psql-hashtag.png)
+
 ## The Schema:
 Since PostgreSQL has Array type, we added `hashtags` and `user_mentions` back to psql's schema.
 
