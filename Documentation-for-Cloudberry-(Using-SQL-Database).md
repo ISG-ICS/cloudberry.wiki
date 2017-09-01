@@ -1,9 +1,8 @@
-# Documentation for Cloudberry (using MySQL & PostgreSQL)
 # MySqlDB
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
 ### System's logic:
 
-- **Prerequisite:** 
+- **Prerequisites:** 
   - Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
   - Install [Docker](https://www.docker.com/products/docker) (version at least 1.10) on the local machine;
   - Clone Cloudberry codebase from github.
