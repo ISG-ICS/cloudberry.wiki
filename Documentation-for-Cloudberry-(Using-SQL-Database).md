@@ -91,16 +91,16 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-**Flattened data:** We've flattened the hierarchy records, and use their name to demonstrate their original hierarchy relation. Like "user.id" denoted the id for user.
+- **Flattened data:** We've flattened the hierarchy records, and use their name to demonstrate their original hierarchy relation. Like "user.id" denoted the id for user.
 
-**Leave out array columns:** Since the format of `array` is not supported in MySqlDB, we left out column `hashtags` and  `user_mentions`  from MySqlDB. Hence the Twittermap's query would also exclude the `HashtagRequest`.
+- **Leave out array columns:** Since the format of `array` is not supported in MySqlDB, we left out column `hashtags` and  `user_mentions`  from MySqlDB. Hence the Twittermap's query would also exclude the `HashtagRequest`.
 
-**Full text search:** add full text search index on column `text`.
+- **Full text search:** add full text search index on column `text`.
 
 
 ### About the data: 
 
-We changed the original sample data `sample.adm.gz` into its json format: `mysqlSample.json` to read each record via php. This process is can be done with `twittermap/script/cleanAdmSampleTweetToJson.sh`.
+We changed the original sample data `sample.adm.gz` into its json format: `mysqlSample.json` to read each record via php. This process is can be done with `twittermap/script/reconstructAdmSampleTweetToJson.sh`.
 
 ### Docker containers: 
 In file `./script/dockerRunMySqlDB.sh`, we use mysql docker container for setting up MySQL database, and use spittet/php-mysql docker container to inject records from `./script/mysqlSample.json` into mysql's container via php. And published the container mysql-container to port 6603.
@@ -163,17 +163,17 @@ Also, in class `Cloudberry`, a case should be added for config.AsterixLang. It w
 
 ## Twittermap:
 
-#### CloudberryDDL (currently named as (MySql)Migration_20170810)
+#### CloudberryDDL (currently named as (MySql)Migration_20170810):
 
 Contains the cloudberry's table's schema, register the schema each time the Twittermap starts up.
 
 The schema for twiiter (in SqlDB is named `twitter_ds_tweet`) should be the same as back-end's TwitterDataStore's schema.
 
-#### common/services-mysql.js
+#### common/services-mysql.js:
 
 Sends request to middleware. in this js file, we removed byHashtagRequest, for its field is not supported in MySQL.
 
-#### script/xxx.sh files
+#### script/xxx.sh files:
 
 - script/dockerRunMySql.sh:
 
@@ -201,7 +201,7 @@ into
 sqlDB = MySQL
 ```
 
-#### cloudberry's conf
+#### cloudberry's conf:
 
 copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes. These two files differs in `asterixdb.lang`  and its accordance url.
 
@@ -221,7 +221,7 @@ copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/con
 - different geo format (differ in parseGeoCell): 
   - can return as an array, complicated syntax in MySQL like st_asText, st_fromGeoText can be removed.
 
-#### Connector :
+#### Connector:
 
 - only differs in url
 
@@ -229,7 +229,7 @@ copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/con
 
 - added byHashTagRequest
 
-#### Frontend schema in MySqlMigration :
+#### Frontend schema in MySqlMigration:
 
 - added hashtags & user_mentions
 
