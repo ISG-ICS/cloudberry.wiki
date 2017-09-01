@@ -1,6 +1,6 @@
 # **MySqlDB**
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
-## System's logic & Quick Start:
+## System's Logic & Quick Start:
 
 - **Before quick start:**
   - Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
@@ -50,7 +50,7 @@
 
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
-## The schema:
+## The Schema:
 
 In file `./script/ingestMySqlTwitterToLocalCluster.sh`, you'll the see the schema of sample data's schema in MySQL DB:
 
@@ -101,11 +101,11 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 - **Full text search:** add full text search index on column `text`.
 
 
-## Sample datasets:
+## Sample Datasets:
 
 We changed the original sample data `sample.adm.gz` into its json format: `sample.json` to read each record via php. This process can be done via running `twittermap/script/reconstructAdmSampleTweetToJson.sh` (requires python environment).
 
-## Docker containers:
+## Docker Containers:
 
 In file `./script/dockerRunMySqlDB.sh`, we use image `mysql:latest` for setting up MySQL database.
 
@@ -204,7 +204,7 @@ Copy the `twittermap/web/cloudberry-mysql.conf`'s content into `cloudberry/neo/c
 # **PostgreSQLDB**
 ![https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png)
 
-## Quick start:
+## Quick Start:
 
 The logic & quick start steps for SQL databases are alike, the details can be seen in MySQL's part
 
@@ -282,7 +282,7 @@ Since PostgreSQL has Array type, we added `hashtags` and `user_mentions` back to
 
 - same change as MySQL
 
-## Docker containers:
+## Docker Containers:
 
 - `postgres-container`: ./script/dockerRunPostgreSqlDB.sh in twittermap would create `postgres-container` from `postgres` image.
 - `postgres-sample-tweet`: ./script/dockerRunPostgreSqlDB.sh would create `postgres-sample-tweet` from `spittet/php-postgres` image.
