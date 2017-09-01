@@ -1,33 +1,52 @@
 # Documentation for Cloudberry (using MySQL & PostgreSQL)
-
 # MySqlDB
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
 ### System's logic:
 
-- Step 1: run script/dockerRunxxxDB.sh —— insert data into MySQL
+- **Prerequisite:** 
+  - Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
+  - Install [Docker](https://www.docker.com/products/docker) (version at least 1.10) on the local machine;
+  - Clone Cloudberry codebase from github.
+  ```
+  ~> git clone https://github.com/ISG-ICS/cloudberry.git
+  ```
+  Suppose the repository is cloned to the folder `~/cloudberry`.
 
-- Step 2: setup config file in Cloudberry —— change copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes.
+- **Step 1**: run `script/dockerRunxxxDB.sh` —— insert data into MySQL
+  ```
+  ~/> cd ~/cloudberry/examples/twittermap
+  ~/twittermap> ./script/dockerRunMySqlDB.sh
+  ```
+  The 2nd command will download and run a prebuilt MySQL docker container. The process will take 2-5 minutes or even longer, depending on your network speed. After it finishes, you should see the messages as shown in the following screenshot: 
 
-- Step 3: run cloudberry
+  ![https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png](https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png)
+
+- **Step 2:** setup config file in Cloudberry —— change copy the twittermap/web/application-mysql.conf's content into cloudberry/neo/conf/application.conf and cover the original codes.
+
+- **Step 3:** run cloudberry
 
   ```
+  ~/> cd ~/cloudberry/cloudberry
   ~/cloudberry> sbt "project neo" "run"
   ```
 
-- Step 4: change config file in Twittermap —— change `# sqlDB = MySQL ` into `sqlDB = MySQL`, this change would:
+- **Step 4:** change config file in Twittermap —— change `# sqlDB = MySQL ` into `sqlDB = MySQL`, this change would:
 
   - Let the Twittermap use MySQL's Migration (its cloudberry schema, (the file MySqlMigration might be changed into cloudberryDDL in the future) (called in `web/app/controllers/TwitterMapApplication`)
   - And use `common/services-mysql.js` when sending queries to cloudberry middleware. The apply of `services-mysql.js` is set in `views/twittermap/main.scala.html`.
 
-- Step 5: run Twittermap
+- **Step 5:** run Twittermap
 
   ```
+  ~/> cd ~/cloudberry/examples/twittermap
   ~/twittermap> sbt "project web" "run 9001"
   ```
 
-- Step 6: MySqlMigration file would register schemas by sending them to cloudberry, the services-mysql.js would send send request to cloudberry.
+- **Step 6:** MySqlMigration file would register schemas by sending them to cloudberry, the services-mysql.js would send send request to cloudberry.
 
-- Step 7: MySqlGenerator would translate the request query into MySQL query, and send it to MySqlConn, the result would be send back to Twittermap. The website can be visited on http://localhost:9001
+- **Step 7:** MySqlGenerator would translate the request query into MySQL query, and send it to MySqlConn, the result would be send back to Twittermap. The website can be visited on http://localhost:9001
+
+![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
 ### The schema:
 
@@ -79,6 +98,22 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 
 **Full text search:** add full text search index on column `text`.
 
+
+### About the data: 
+
+We changed the original sample data `sample.adm.gz` into its json format: `mysqlSample.json` to read each record via php. This process is can be done with `twittermap/script/cleanAdmSampleTweet2Json.sh`.
+
+### Docker containers: 
+In file `./script/dockerRunMySqlDB.sh`, we use mysql docker container for setting up MySQL database, and use spittet/php-mysql docker container to inject records from `./script/mysqlSample.json` into mysql's container via php. And published the container mysql-container to port 6603.
+
+After you have installed the docker container for the first time, you can restart it using the following command in case the docker is shutdown:
+```
+~> docker start mysql-container
+```
+If you want to shutdown the docker container later, you can use the following command:
+```
+~> docker stop mysql-container
+```
 ### Cloudberry Middleware:
 
 #### Generator:
