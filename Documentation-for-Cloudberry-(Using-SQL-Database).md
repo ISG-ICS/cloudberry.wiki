@@ -103,7 +103,8 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 We changed the original sample data `sample.adm.gz` into its json format: `sample.json` to read each record via php. This process is can be done with `twittermap/script/reconstructAdmSampleTweetToJson.sh`.
 
 ## Docker containers: 
-In file `./script/dockerRunMySqlDB.sh`, we use mysql docker container for setting up MySQL database, and use spittet/php-mysql docker container to inject records from `./script/sample.json` into mysql's container via php. And published the container mysql-container to port 6603. Remember to pass a Gateway from dockerRunMySql.sh to ingestMySqlSampleTweetToLocalCluster.sh, it might change when there's other containers run by docker.
+In file `./script/dockerRunMySqlDB.sh`, we use mysql docker container for setting up MySQL database, and use spittet/php-mysql docker container to inject records from `./script/sample.json` into mysql's container via php. And published the container mysql-container to port 6603. 
+Remember to pass a Gateway from dockerRunMySql.sh to ingestMySqlSampleTweetToLocalCluster.sh, it might change when there's other containers run by docker.
 
 After you have installed the docker container for the first time, you can restart it using the following command in case the docker is shutdown:
 ```
