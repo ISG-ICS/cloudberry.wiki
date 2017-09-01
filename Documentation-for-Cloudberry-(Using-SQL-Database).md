@@ -280,28 +280,28 @@ Since PostgreSQL has Array type, we added `hashtags` and `user_mentions` back to
 
 ## Configuration:
 
-- same change as MySQL
+- Same change as MySQL.
 
 ## Docker Containers:
 
 - `postgres-container`: ./script/dockerRunPostgreSqlDB.sh in twittermap would create `postgres-container` from `postgres` image.
 - `postgres-sample-tweet`: ./script/dockerRunPostgreSqlDB.sh would create `postgres-sample-tweet` from `spittet/php-postgres` image.
 
-# **How to Add a new SQL database:**
+# **How to Add a New SQL Database:**
 
 - Back-end:
 
-  - add a Generator (extends SQL’s Generator)
+  - add a Generator (extends SQL’s Generator).
 
-  - add a Conn (extends SQL’s Conn)
+  - add a Conn (extends SQL’s Conn).
 
-  - (probably) add a Back-end Schema: TwitterDataStore
+  - (probably) add a Back-end Schema: TwitterDataStore:
 
     - If your schema differs from those already exists: TwitterDataStoreWithHashtag &  TwitterDataStoreWithoutHashtag.
 
 - Front-end:
 
-  - (probably) add a services-xx.js & Migration file: send request & registration
+  - (probably) add a services-xx.js & Migration file: send request & registration.
 
     - If your schema differs from those already exists: TwitterDataStoreWithHashtag &  TwitterDataStoreWithoutHashtag.
     - The migration's tweet schema should be same as Back-end tweet schema.
@@ -309,9 +309,9 @@ Since PostgreSQL has Array type, we added `hashtags` and `user_mentions` back to
 - Config files: 
 
   - add config file as twittermapweb/conf/cloudberry-xxx.conf, and amend the `asterixdb.lang`, add its url of connection.
-  - add config (# sqlDB = xxxDB) in twittermapweb/conf/application.conf
+  - add config (# sqlDB = xxxDB) in twittermapweb/conf/application.conf.
 
-- Add dependency for db's driver
+- Add dependency for db's driver.
 
 - Insertion files (run DB in a docker container):
 
