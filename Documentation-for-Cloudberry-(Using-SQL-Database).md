@@ -34,7 +34,7 @@
 
 - **Step 4:** change config file in Twittermap: change `# sqlDB = MySQL ` into `sqlDB = MySQL`, this change would:
 
-  - Let the Twittermap use MySQL's Migration (its cloudberry schema, (the file MySqlMigration might be changed into cloudberryDDL in the future) (called in `web/app/controllers/TwitterMapApplication`)
+  - Let the Twittermap register MySQL's Migration, i.e.,its cloudberry schema, (file `MySqlMigration_date` might be renamed into `cloudberryDDL` in the future).
   - And use `common/services-mysql.js` when sending queries to cloudberry middleware. The apply of `services-mysql.js` is set in `views/twittermap/main.scala.html`.
 
 - **Step 5:** run Twittermap
