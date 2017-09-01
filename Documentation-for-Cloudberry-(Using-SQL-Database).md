@@ -1,6 +1,6 @@
 # **MySqlDB**
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
-## `System's logic & Quick Start`:
+## System's logic & Quick Start:
 
 - **Prerequisites:** 
   - Follow the instructions on this [`page`](http://www.scala-sbt.org/release/docs/Setup.html) to install [sbt](http://www.scala-sbt.org/release/docs/Setup.html).
@@ -47,7 +47,7 @@
 
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
-## `The schema`:
+## The schema:
 
 In file `./script/ingestMySqlTwitterToLocalCluster.sh`, you'll the see the schema of sample data's schema in MySQL:
 
@@ -98,11 +98,11 @@ CREATE TABLE IF NOT EXISTS `twitter_ds_tweet` (
 - **Full text search:** add full text search index on column `text`.
 
 
-## `Sample datasets`:
+## Sample datasets:
 
 We changed the original sample data `sample.adm.gz` into its json format: `sample.json` to read each record via php. This process is can be done with `twittermap/script/reconstructAdmSampleTweetToJson.sh`.
 
-## `Docker containers`:
+## Docker containers:
 In file `./script/dockerRunMySqlDB.sh`, we use mysql docker container for setting up MySQL database, and use spittet/php-mysql docker container to inject records from `./script/sample.json` into mysql's container via php. And published the container mysql-container to port 6603. 
 Remember to pass a Gateway from dockerRunMySql.sh to ingestMySqlSampleTweetToLocalCluster.sh, it might change when there's other containers run by docker.
 
@@ -114,7 +114,7 @@ If you want to shutdown the docker container later, you can use the following co
 ```
 ~> docker stop mysql-container
 ```
-## `Cloudberry Middleware`:
+## Cloudberry Middleware:
 
 #### Generator:
 
@@ -162,7 +162,7 @@ If you want to shutdown the docker container later, you can use the following co
 
 - Also, in class `Cloudberry`, a case should be added for config.AsterixLang. It would decide which DB, generator, connector the back-end would use.
 
-## `Twittermap`:
+## Twittermap:
 
 #### CloudberryDDL (currently named as (MySql)Migration_20170810):
 
@@ -174,7 +174,7 @@ The schema for twiiter (in SqlDB is named `twitter_ds_tweet`) should be the same
 
 Sends request to middleware. in this js file, we removed byHashtagRequest, for its field is not supported in MySQL.
 
-## `Configuration`:
+## Configuration:
 
 #### Twittermap's conf:
 
@@ -197,7 +197,7 @@ Copy the `twittermap/web/cloudberry-mysql.conf`'s content into `cloudberry/neo/c
 # **PostgreSQLDB**
 ![https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png)
 
-## `Quick start`
+## Quick start:
 
 The logic & quick start steps for SQL databases are alike, the details can be seen in MySQL's part
 
@@ -233,7 +233,7 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 
 ![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
-## `Cloudberry Middleware`:
+## Cloudberry Middleware:
 #### Generator’s diff from MySQL:
 
 - quote: ` -> "
@@ -252,7 +252,7 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 
 - only differs in url
 
-## `Twittermap`:
+## Twittermap:
 
 #### Front-end common/service-postgresql.js:
 
@@ -266,11 +266,11 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 
 - added hashtags & user_mentions
 
-## `Configuration`:
+## Configuration:
 
 - same change as MySQL
 
-## `Docker containers`:
+## Docker containers:
 
 - `postgres-container`: ./script/dockerRunPostgreSqlDB.sh in twittermap would create `postgres-container` from `postgres` image.
 - `postgres-sample-tweet`: ./script/dockerRunPostgreSqlDB.sh would create `postgres-sample-tweet` from `spittet/php-postgres` image.
