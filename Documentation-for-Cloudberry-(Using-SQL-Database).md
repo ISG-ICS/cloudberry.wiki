@@ -287,7 +287,7 @@ Since PostgreSQL has Array type, we added `hashtags` and `user_mentions` back to
 - `postgres-container`: ./script/dockerRunPostgreSqlDB.sh in twittermap would create `postgres-container` from `postgres` image.
 - `postgres-sample-tweet`: ./script/dockerRunPostgreSqlDB.sh would create `postgres-sample-tweet` from `spittet/php-postgres` image.
 
-# **If you want to Add a new DB:**
+# **How to Add a new SQL database:**
 
 - Back-end:
 
