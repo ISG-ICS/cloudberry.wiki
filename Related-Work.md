@@ -1,2 +1,2 @@
 * Sep 29, 2017 Introduce [Kylin](http://kylin.apache.org/) by Jianfeng
-* Oct 6, 2017 Introduce [Tableau](https://www.tableau.com/) [paper](https://research.tableau.com/paper/improving-user-response-times-tableau) by Taewoo
+* Oct 6, 2017 Introduce [Tableau](https://www.tableau.com/) [paper](https://research.tableau.com/paper/improving-user-response-times-tableau) (On Improving User Response Times in Tableau, SIGMOD 2015) by Taewoo
