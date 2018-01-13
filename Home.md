@@ -10,4 +10,4 @@ The wiki is used for developers to sharing the code knowledge. Users are welcome
   - [How to update the Cloudberry's homepage](https://github.com/ISG-ICS/cloudberry/wiki/How-to-update-the-Cloudberry's-homepage)
 - [Research](https://github.com/ISG-ICS/cloudberry/wiki/research)
 
-Online public discussion: [Gitter]https://gitter.im/ISG-ICS/cloudberry
+Online public discussion: [Gitter.im](https://gitter.im/ISG-ICS/cloudberry)
