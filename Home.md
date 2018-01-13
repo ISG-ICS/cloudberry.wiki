@@ -9,3 +9,5 @@ The wiki is used for developers to sharing the code knowledge. Users are welcome
   - [TwitterMap documentation](https://github.com/ISG-ICS/cloudberry/wiki/TwitterMap-documentation)
   - [How to update the Cloudberry's homepage](https://github.com/ISG-ICS/cloudberry/wiki/How-to-update-the-Cloudberry's-homepage)
 - [Research](https://github.com/ISG-ICS/cloudberry/wiki/research)
+
+Online public discussion: [Gitter]https://gitter.im/ISG-ICS/cloudberry
