@@ -1,5 +1,5 @@
 # **MySqlDB**
-![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-framework.png)
+
 ## System's Logic & Quick Start:
 
 - **Before quick start:**
@@ -18,9 +18,8 @@
   ~/> cd ~/cloudberry/examples/twittermap
   ~/twittermap> ./script/dockerRunMySqlDB.sh
   ```
-  The 2nd command will download and run a prebuilt MySQL docker container. The process will take 2-5 minutes or even longer, depending on your network speed. After it finishes, you should see the messages as shown in the following screenshot: 
+  The 2nd command will download and run a prebuilt MySQL docker container. The process will take 2-5 minutes or even longer, depending on your network speed. 
 
-  ![https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png](https://github.com/hh1680651/cloudberry/blob/new-master/ingestion.png)
 
 - **Step 2:** setup config file in Cloudberry:
   Copy `twittermap/web/cloudberry-mysqldb.conf`'s content into `cloudberry/neo/conf/application.conf` and cover the original codes.
@@ -48,7 +47,6 @@
 
 - **Step 7:** MySqlGenerator would translate the request query into MySQL's query, and send it to MySqlConn, MySqlConn would send these queries to MySQL DB. The result would be send back to Twittermap. The website would be visited on http://localhost:9001 now
 
-![https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png](https://github.com/hh1680651/cloudberry/blob/new-master/mysql-demo.png)
 
 ## The Schema:
 
@@ -202,7 +200,7 @@ sqlDB = MySQL
 Copy the `twittermap/web/cloudberry-mysql.conf`'s content into `cloudberry/neo/conf/application.conf` and cover the original codes. These two files differs in `asterixdb.lang`  and its accordance url.
 
 # **PostgreSQLDB**
-![https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png](https://github.com/hh1680651/cloudberry/blob/new-master/postgres-framework.png)
+
 
 ## Quick Start:
 
@@ -238,7 +236,6 @@ The logic & quick start steps for SQL databases are alike, the details can be se
 
 - **Step 7:** PostgreSqlGenerator would translate the request query into PostgreSQL query, and send it to PostgresConn, the result would be send back to Twittermap. The website can be visited on http://localhost:9001
 
-![https://github.com/hh1680651/cloudberry/blob/new-master/psql-hashtag.png](https://github.com/hh1680651/cloudberry/blob/new-master/psql-hashtag.png)
 
 ## The Schema:
 Since PostgreSQL has Array type, we added `hashtags` and `user_mentions` back to psql's schema.
