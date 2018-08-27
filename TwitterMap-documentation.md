@@ -218,6 +218,17 @@ cache is a angular-service that renders cityPolygon data to `map` directive .It 
 This helps us to reduce number of requests to middleware and faster rendering of data when user's requests are concentrated on a particular area.
 
 The data structure to store the geo JSON data is rTree .When the cache becomes full we completely empty the cache and start over .For cache replacement ,we consider both temporal and spatial data before removing the region.
+
+## How to `add a third party library` into Twittermap
+I encounter some problem about this topic, so I give the instructions below. Hope it can help others.
+The [document of playframwork](https://www.playframework.com/documentation/2.6.x/AssetsOverview) may be help.
+
+1. Visit [WebJars](https://www.webjars.org/), search webjars version of the library you want to use. 
+2. Copy the line in "Build Tool" column (the build tool we use is sbt), to **"cloudberry/examples/twittermap/project/dependencies.scala"**.
+3. Turn off the server of twittermap, and restart it. The new library will be downloaded by build tool.
+4. Add the required .js into head tag of **"cloudberry/examples/twittermap/web/app/views/twittermap/main.scala.html"**. 
+ If you don't know where the .js located at, check the folder **"cloudberry/examples/twittermap/web/target/web/web-moudles/main/webjars/lib"**
+5. After that, you can use the library as you want.
  
 # More future front-ends
 
