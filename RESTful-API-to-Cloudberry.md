@@ -7,7 +7,7 @@ Returns result for query as JSON. If `option.sliceMillis` > 0, which means query
 **Command**
 
 ```
-$ curl -v -H "Content-Type: application/json" -X POST --data @query.json http://localhost:9000/berry
+$ curl -v -H "Content-Type: application/json" POST --data @query.json http://localhost:9000/berry
 ```
 Here, we assume there's a `query.json` file under the directory you run the above command.
 
