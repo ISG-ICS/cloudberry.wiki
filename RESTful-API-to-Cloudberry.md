@@ -27,15 +27,13 @@ Here, we assume there's a `query.json` file under the directory you run the abov
   ],
   "select": {
   	"order": [
-      "-create_at"
+      "id"
     ],
-  	"limit": 1000000,
+  	"limit": 10,
     "offset": 0,
     "field": [
       "id",
-      "coordinate",
-      "text",
-      "create_at"
+      "coordinate"
     ]
   }
 }
