@@ -6,9 +6,9 @@
 * Oct 6, 2017 Introduce [Tableau](https://www.tableau.com/) [paper](https://research.tableau.com/paper/improving-user-response-times-tableau) (On Improving User Response Times in Tableau, SIGMOD 2015) by Taewoo
 * Sep 29, 2017 Introduce [Kylin](http://kylin.apache.org/) by Jianfeng
 
-## References to big data visualization
+# References to big data visualization
 
-# Massive data visualization analysis - analysis of current visualization techniques and main challenges for the future
+## Massive data visualization analysis - analysis of current visualization techniques and main challenges for the future
 
 Download link: https://ieeexplore.ieee.org/abstract/document/7975704
 
