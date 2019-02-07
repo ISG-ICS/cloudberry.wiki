@@ -50,3 +50,15 @@ Cons of this project are:
 2) it's still small data. The above paper was published in 2009 and at that time a large network means 20,000 nodes.
 3) it's not active recently. People are still working on this but commits are not as frequent as in 2016 or before.
 
+## Interactive Visualizations demo from Oxford Internet Institute, University of Oxford
+Link to the demo: http://oxfordinternetinstitute.github.io/InteractiveVis/network/#
+
+This is a beautiful visualization demo. It's built in 2012 and utilizes sigma.js.
+
+Pros:
+* Beautiful UI: 1) the colors of nodes and edges are gentle and distinguished; 2) curved lines instead of straight lines
+* Interactive and the latency is very low.
+* Utilization of sigma.js , that means the potential to use GPU.
+
+Cons:
+* It's small and static data. It will be great if we can show dynamic data and run query on the graph (e.g. who followed me yesterday and who unfollowed).
