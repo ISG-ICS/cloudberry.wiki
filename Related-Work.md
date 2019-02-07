@@ -27,3 +27,26 @@ Ma, Kwan-Liu, and Chris W. Muelder. "Large-scale graph visualization and analyti
 Linke: https://ieeexplore.ieee.org/abstract/document/6576786
 
 This paper introduces a few key topics in the area of big graph visualization. People are working on new algorithms and developing new tools, however, we didn't find an integrated tool (ideally with a webpage UI) to render real-time and dynamic big graph.
+
+## Visual Analysis of Large Heterogeneous Social Networks by Semantic and Structural Abstraction
+
+Link: https://ieeexplore.ieee.org/abstract/document/1703364
+
+It's the paper that proposes OntoVis system. This paper focuses on heterogeneous networks, which means one node can be either a user or an organization. By drawing users and organizations in the same graph, we can understand the relationship between users, between organizations and between users and organization. A few layout algorithms for geometric data (i.e. nodes without a fixed location on the graph) are discussed in the paper.
+
+We are not sure if we'd like to build such a heterogeneous system. A trade-off here is the more types of nodes in a graph, then the easier users will be lost.
+
+## Gephi : An Open Source Software for Exploring and Manipulating Networks
+Link: https://gephi.org/publications/gephi-bastian-feb09.pdf
+
+Gephi is an open-source project that tries to visualize graph data. This is the best graph visualize system I got so far. The introduction/demo video of it can be found at https://gephi.org/features/  .
+
+Pros of this project are:
+1) the useful features. As the video shows, users can merge nodes or split nodes, run queries and do clustering and so on. Almost all the ideas that I come up with graph visualizing (except visualize in 3D) can be found here.
+2) It's maintained by a startup company, and it's more stable than the research projects developed in universities.
+
+Cons of this project are:
+1) it's client-based. You need to download it and install it, and this can be inconvenient and hard to scale because big data can be distributed on different machines.
+2) it's still small data. The above paper was published in 2009 and at that time a large network means 20,000 nodes.
+3) it's not active recently. People are still working on this but commits are not as frequent as in 2016 or before.
+
