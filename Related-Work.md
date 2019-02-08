@@ -72,4 +72,9 @@ Cons:
 * Demo video: https://vimeo.com/117547871
 * Online demo: http://graphvizdb.com/  . Not very stable to access in the US, maybe due to the server located in Europe.
 
-One sentence summary: this paper proposes a web-based tool to visualize big geometric data (100M nodes and 100M edges).
+One sentence summary: This paper proposes a web-based tool to visualize big geometric data (100M nodes and 100M edges).
+
+Pros:
+* Support large data set (100M nodes and 100M edges) by offline pre-proceeding. During it,
+1) locations on the canvas are assigned to nodes; 2) 
+* 
