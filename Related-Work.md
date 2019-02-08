@@ -29,6 +29,7 @@ Linke: https://ieeexplore.ieee.org/abstract/document/6576786
 This paper introduces a few key topics in the area of big graph visualization. People are working on new algorithms and developing new tools, however, we didn't find an integrated tool (ideally with a webpage UI) to render real-time and dynamic big graph.
 
 ## Visual Analysis of Large Heterogeneous Social Networks by Semantic and Structural Abstraction
+Summarized by Rui Guo.
 
 Link: https://ieeexplore.ieee.org/abstract/document/1703364
 
@@ -38,6 +39,7 @@ We are not sure if we'd like to build such a heterogeneous system. A trade-off h
 
 ## Gephi : An Open Source Software for Exploring and Manipulating Networks
 Link: https://gephi.org/publications/gephi-bastian-feb09.pdf
+Summarized by Rui Guo.
 
 Gephi is an open-source project that tries to visualize graph data. This is the best graph visualize system I got so far. The introduction/demo video of it can be found at https://gephi.org/features/  .
 
@@ -52,6 +54,7 @@ Cons of this project are:
 
 ## Interactive Visualizations demo from Oxford Internet Institute, University of Oxford
 Link to the demo: http://oxfordinternetinstitute.github.io/InteractiveVis/network/#
+Summarized by Rui Guo.
 
 This is a beautiful visualization demo. It's built in 2012 and utilizes sigma.js.
 
