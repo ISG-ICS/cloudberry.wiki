@@ -65,3 +65,11 @@ Pros:
 
 Cons:
 * It's small and static data. It will be great if we can show dynamic data and run query on the graph (e.g. who followed me yesterday and who unfollowed).
+
+
+## graphVizdb: A Scalable Platform for Interactive Large Graph Visualization
+* Paper link: https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7498340
+* Demo video: https://vimeo.com/117547871
+* Online demo: http://graphvizdb.com/  . Not very stable to access in the US, maybe due to the server located in Europe.
+
+One sentence summary: this paper proposes a web-based tool to visualize big geometric data (100M nodes and 100M edges).
