@@ -68,6 +68,7 @@ Cons:
 
 
 ## graphVizdb: A Scalable Platform for Interactive Large Graph Visualization
+Summarized by Rui Guo on 2019-02-07.
 * Paper link: https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7498340
 * Demo video: https://vimeo.com/117547871
 * Online demo: http://graphvizdb.com/  . Not very stable to access in the US, maybe due to the server located in Europe.
@@ -76,5 +77,14 @@ One sentence summary: This paper proposes a web-based tool to visualize big geom
 
 Pros:
 * Support large data set (100M nodes and 100M edges) by offline pre-proceeding. During it,
-1) locations on the canvas are assigned to nodes; 2) 
-* 
+1) locations on the canvas are assigned to nodes by layout algorithms (e.g. greedy algorithm to put the part of the graph with the largest number of edges in the center of the canvas);
+2) a few abstraction layers are computed (e.g. by compressing a part of the graph into a node), and the layers are similar to the Google Map layers: when zoom-in, you see provinces of a country and then towns, cities and so on.
+3) B+ tree and R-tree are used to index nodes and their locations on the canvas. In fact, the experimental results show DB is not a bottleneck at all.
+* A few operators supported: check the graph vertically (zoom-in) and horizontally (move the graph around) with R-tree index, search tags of nodes and edges with B+ tree index.
+* Low latency when checking the graph on the web client. The pre-proceeding may take an hour but the online demo reacts in seconds.
+* It shows a linear growth in the overall running time when querying a larger part of the same graph.
+
+Cons:
+* The web client is the bottleneck. It seems to use CPU only rather than GPU. Per the statistical data shows, the rendering and delivering time are the major part.
+* More advanced interactive operators can be supported. For example, users may want to merge a few nodes into one node manually as in the Gephi demo.
+* Each node is of same size and color. Though nodes and edges are marked with different text tags, they are not distinguishable when checking the graph. It still remains a problem to render one node on the graph because one node may have lots of fields.
