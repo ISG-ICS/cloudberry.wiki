@@ -90,6 +90,7 @@ Cons:
 * Each node is of same size and color. Though nodes and edges are marked with different text tags, they are not distinguishable when checking the graph. It still remains a problem to render one node on the graph because one node may have lots of fields.
 
 ## Visualizing large knowledge graphs: A performance analysis
+Link of the paper: https://www.sciencedirect.com/science/article/pii/S0167739X17323610
 
 Summarized by Rui Guo on Feb 11, 2019
 
@@ -102,4 +103,10 @@ What we can learn from the paper:
 * References and tools to visualize big data. This paper is a good point to start to know the entire visualization world.
 
 What we can do differently from this paper:
-* This paper works on the pre-proceeding (e.g. PageRank and layout algorithms) part on big graphs. We'd like to build an interactive and dynamic system, and that means we need to focus on the rendering part after the pre-proceeding stage.
+* This paper works on the pre-proceeding (e.g. PageRank and layout algorithms) part on big graphs. We'd like to build an interactive and dynamic system, and that means we need to focus on the rendering part after the pre-proceeding stage. What's more, the input data may be dynamic rather than static (i.e. streamed data coming in every second), and the query/interaction can be dynamic (e.g. query a sub-graph, select different labels).
+
+## GraphDL: An Ontology for Linked Data Visualization
+https://link.springer.com/chapter/10.1007/978-3-030-00374-6_33
+
+Summarized by Rui Guo on Feb 11, 2019
+Similar to the above one (Visualizing large knowledge graphs: A performance analysis) though this one is shorter and doesn't work on performance analysis.
