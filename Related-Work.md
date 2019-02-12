@@ -88,3 +88,18 @@ Cons:
 * The web client is the bottleneck. It seems to use CPU only rather than GPU. Per the statistical data shows, the rendering and delivering time are the major part. -> after a powerful web FE is developed, then we can deal with 1) stream data (e.g. new nodes and edges coming every day, and we may want to do pre-proceeding progressively), 2) advanced graph query (e.g. users who followed and unfollowed me yesterday) to tell a better story about the system architecture.
 * More advanced interactive operators can be supported. For example, users may want to merge a few nodes into one node manually as in the Gephi demo.
 * Each node is of same size and color. Though nodes and edges are marked with different text tags, they are not distinguishable when checking the graph. It still remains a problem to render one node on the graph because one node may have lots of fields.
+
+## Visualizing large knowledge graphs: A performance analysis
+
+Summarized by Rui Guo on Feb 11, 2019
+
+This paper focuses on the data processing part of the graph visualization pipeline, and analyzes the performance by cooking the data by Spark.
+
+What we can learn from the paper:
+* We can use Spark and other big data frameworks to pre-proceed graph data, and the source code of the experiments in this paper is available.
+* Big graph can be handled by a few machines in a short time (the paper says "12 million vertices and 172 million edges can be executed in <25s").
+* The denser a graph is (more edges in a graph), the slower the proceeding is. Luckily, in the real world graphs are sparse (e.g. a friendship network on Facebook).
+* References and tools to visualize big data. This paper is a good point to start to know the entire visualization world.
+
+What we can do differently from this paper:
+* This paper works on the pre-proceeding (e.g. PageRank and layout algorithms) part on big graphs. We'd like to build an interactive and dynamic system, and that means we need to focus on the rendering part after the pre-proceeding stage.
