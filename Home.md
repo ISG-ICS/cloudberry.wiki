@@ -8,6 +8,8 @@ The wiki is used for developers to sharing the code knowledge. Users are welcome
   - [Cloudberry Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Cloudberry-Middleware)
   - [TwitterMap documentation](https://github.com/ISG-ICS/cloudberry/wiki/TwitterMap-documentation)
   - [How to update the Cloudberry's homepage](https://github.com/ISG-ICS/cloudberry/wiki/How-to-update-the-Cloudberry's-homepage)
+- [RESTFull API](https://github.com/ISG-ICS/cloudberry/wiki/RESTful-API-to-Cloudberry)
+- [Live tweets ingestion](https://github.com/ISG-ICS/cloudberry/wiki/Start-live-tweets-ingestion-into-local-AsterixDB)
 - [Research](https://github.com/ISG-ICS/cloudberry/wiki/research)
 
 Online public discussion: [Gitter.im](https://gitter.im/ISG-ICS/cloudberry)
