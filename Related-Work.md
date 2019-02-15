@@ -106,7 +106,14 @@ What we can do differently from this paper:
 * This paper works on the pre-proceeding (e.g. PageRank and layout algorithms) part on big graphs. We'd like to build an interactive and dynamic system, and that means we need to focus on the rendering part after the pre-proceeding stage. What's more, the input data may be dynamic rather than static (i.e. streamed data coming in every second), and the query/interaction can be dynamic (e.g. query a sub-graph, select different labels).
 
 ## GraphDL: An Ontology for Linked Data Visualization
-https://link.springer.com/chapter/10.1007/978-3-030-00374-6_33
-
+Download link: https://link.springer.com/chapter/10.1007/978-3-030-00374-6_33
 Summarized by Rui Guo on Feb 11, 2019
+
 Similar to the above one (Visualizing large knowledge graphs: A performance analysis) though this one is shorter and doesn't work on performance analysis.
+
+## A Hierarchical Framework for Efficient Multilevel Visual Exploration and Analysis
+Download link: http://www.semantic-web-journal.net/system/files/swj1227.pdf
+Summarized by Rui Guo on Feb 14, 2019
+
+It is from the same group as the graphvizdb project. This paper focuses on range query, e.g. how many users are between age 20-year-old and 50-year-old. This is a different view to visualize a graph by charts and histograms rather than by drawing the graph itself on the screen. A new tree data structure (maybe similar to B+ tree?) is defined in the paper to speed up the query.
+
