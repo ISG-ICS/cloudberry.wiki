@@ -28,6 +28,7 @@ Open [http://localhost:19001/](http://localhost:19001/)
 
 Copy the following code to the Query box and `Run` it.
 ```
+use twitter;
 create feed TweetFeed with {
     "adapter-name" : "socket_adapter",
     "sockets" : "asterix_nc1:10001",
