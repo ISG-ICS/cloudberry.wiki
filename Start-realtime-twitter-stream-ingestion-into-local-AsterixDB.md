@@ -1,4 +1,4 @@
-# Start live tweets ingestion into local AsterixDB
+# Start realtime twitter stream ingestion into local AsterixDB
 
 ## Prerequisites
 ### 1. Get your own Twitter API access tokens
@@ -48,17 +48,20 @@ cd examples/twittermap
 
 ./script/streamFeed.sh
 ```
-Now the live tweets are being ingested to your local AsterixDB.
+Now the realtime streaming tweets are being ingested to your local AsterixDB.
 
 You can check the # of tweets ingested on this page: [http://localhost:19002/admin/active](http://localhost:19002/admin/active)
 
 ## Additional information about `streamFeed.sh`
 ### Spatial range of tweets
-This line `-loc -173.847656,17.644022,-65.390625,70.377854 \` indicates only ingesting tweets within this geographic bounding box which is roughly the U.S.
+This line `-loc -173.847656,17.644022,-65.390625,70.377854 ` indicates only ingesting tweets within this geographic bounding box which is roughly the U.S.
 
 You can also change to other locations you're interested in. To get the coordinates of a certain area, just open Google Maps and click one point to see the latitude and longitude.
 
 This `-loc` parameter uses this pattern `[Southwestern Corner], [Northeastern Corner]`.
+
+### Keyword filter of tweets
+You can indicate a list of keywords after the parameter `-tr` to filter only tweets containing the keywords you are interested in, e.g. `-tr hurricane, storm, tornado`.
 
 ### To file only
 If you want to get the raw tweets to gzipped JSON files only, you can add `-fo` parameter to the end of `streamFile.sh`.
