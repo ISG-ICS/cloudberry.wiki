@@ -117,3 +117,15 @@ Summarized by Rui Guo on Feb 14, 2019
 
 It is from the same group as the graphvizdb project. This paper focuses on range query, e.g. how many users are between age 20-year-old and 50-year-old. This is a different view to visualize a graph by charts and histograms rather than by drawing the graph itself on the screen. A new tree data structure (maybe similar to B+ tree?) is defined in the paper to speed up the query.
 
+## Interactive Visual Graph Analytics on the Web
+Download link: http://graphvis.com/pubs/ahmed-et-al-icwsm15.pdf
+Website: http://graphvis.com/
+Summarized by Rui Guo on Feb 20, 2019
+
+This is a web-based graph data visualization tool developed at Purdue University. However, there is no related video and I need to apply for access to the online demo. I'll share more details if I am given access.
+
+Pros: 
+* web-based client and interactive.
+Cons:
+* deal with static data (?);
+* The paper lists lots of its fancy features, but it is easy to get lost here. Maybe it would be better to demo its a few key features on a specific dataset and show that it is a killer-level application rather than a huge combination of visualization algorithms.
