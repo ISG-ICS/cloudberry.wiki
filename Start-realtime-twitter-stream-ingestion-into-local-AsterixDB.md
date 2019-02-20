@@ -1,5 +1,7 @@
 # Start realtime twitter stream ingestion into local AsterixDB
 
+**Note: the following guide will not work if you use `sh` to run the scripts, so, please use the commands provided in the guide.**
+
 ## Prerequisites
 ### 1. Get your own Twitter API access tokens
 please refer to [https://developer.twitter.com/en/docs/basics/authentication/guides/access-tokens.html](https://developer.twitter.com/en/docs/basics/authentication/guides/access-tokens.html)
