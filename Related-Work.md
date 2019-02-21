@@ -132,14 +132,19 @@ Cons:
 
 ## Visualizing Dynamic Bitcoin Transaction Patterns
 Paper link: https://www.liebertpub.com/doi/pdf/10.1089/big.2015.0056
+
 Demo link: https://imperialcollegelondon.app.box.com/v/bitcoinVis
+
 Summarized by Rui Guo on Feb 21, 2019
 
 This paper focuses on Bitcoin transaction viz. Each transaction is presented in a few nodes (input account, output account) and edges (transaction). They use **SigmaJS** for the web-based UI part and ForceAtlas2 (reference: ForceAtlas2, a Continuous Graph **Layout** Algorithm for Handy Network Visualization Designed for the **Gephi** Software) as the layout algorithm. Per our previous discussion, we would like to adopt the same technical tools to develop our system.
 
 Pros of this paper:
+
 * Very straight forward visualization, and provides pretty convincing examples that show the effectiveness of the system (e.g. transaction rate attack by sending the small amount of money between a few accounts over and over again);
+
 * Well-organized: it introduces how Bitcoin works, how the visualization system is built and shares a few examples, and then try to persuade the reader the effectiveness of the system by giving the feedback from the visitors to their group (unlike the traditional domains of database, we cannot compare two visualization systems by benchmarks and experiments).
 
 Future works of the paper:
+
 * It focuses on one block of transactions, and maybe it can be extended to across multiple blocks to track the transactions on the same account.
