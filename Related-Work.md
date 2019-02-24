@@ -148,3 +148,27 @@ Pros of this paper:
 Future works of the paper:
 
 * It focuses on one block of transactions, and maybe it can be extended to across multiple blocks to track the transactions on the same account.
+
+## Empirical Comparison of Visualization Tools for Larger-Scale Network Analysis
+
+Paper link: https://www.hindawi.com/journals/abi/2017/1278932/
+
+Summarized by Rui Guo on Feb 23, 2019
+
+This paper compares 4 popular graph viz tools. According to the paper, for general viz purpose Gephi is the best, and for scalability, Pajek-XXL is the best (support > 10 billion nodes).
+
+I googled a little bit, and the homepages and video demos for those tools are:
+		
+Tulip (http://tulip.labri.fr/TulipDrupal/)
+
+* geometric data: https://www.youtube.com/watch?v=Gs8FeatDccI
+* Run on Google map: https://www.youtube.com/watch?v=PWBpmLtTFH8
+
+Cytoscape (https://cytoscape.org/what_is_cytoscape.html):
+
+* https://www.youtube.com/watch?v=iGpxX0Kd4Z0
+* Web version: Cytoscape.js http://js.cytoscape.org/
+
+Pajek (http://mrvar.fdv.uni-lj.si/pajek/):
+
+* https://www.youtube.com/watch?v=DVYn6mdmPbI (Chinese)
