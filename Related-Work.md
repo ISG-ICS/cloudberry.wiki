@@ -172,3 +172,15 @@ Cytoscape (https://cytoscape.org/what_is_cytoscape.html):
 Pajek (http://mrvar.fdv.uni-lj.si/pajek/):
 
 * https://www.youtube.com/watch?v=DVYn6mdmPbI (Chinese)
+
+## Exploration and Visualization in the Web of Big Linked Data: A Survey of the State of the Art
+Paper Link: https://arxiv.org/pdf/1601.08059.pdf
+
+Summarized by Rui Guo
+
+* 144 references, and lots of tools mentioned in the paper
+Challenges in big graph viz:
+* Queries -> user-specific
+* Sampling and filtering
+* Aggregation (e.g. clustering)
+* Offline pre-proceedings, incremental/progressive to new and dynamic data
