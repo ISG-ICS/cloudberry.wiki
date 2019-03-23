@@ -184,3 +184,12 @@ Challenges in big graph viz:
 * Sampling and filtering
 * Aggregation (e.g. clustering)
 * Offline pre-proceedings, incremental/progressive to new and dynamic data
+
+# Neo4j internal
+Book link: https://neo4j.com/graph-databases-book/
+
+Summarized by Rui Guo on March 23, 2019
+
+Chapter 6 of the book talks about the internal design of Neo4j. Basically, instead of a B+ tree, Neo4j stores relationships in linked lists. For example, all the friends of Alice are stored in a list, and if we have the header of the friend list then it is not necessary for us to query a B+ tree anymore. To speed up the query on the list, each Neo4j record is of the same length, that means given the record id, the location of the record can be calculated immediately using the fixed record length and the offset to the record.
+
+Currently, the bottleneck of the visualization system is on the frontend and network. In the near future we might get issues on the backend performance and Neo4j can be one of the solutions here.
