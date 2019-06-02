@@ -14,7 +14,7 @@ This page includes instructions on how to use Elasticsearch and Cloudberry to se
 
 ### Step 1.2: Download elasticsearch
 
-    `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-6.7.2.tar.gz`
+`wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-6.7.2.tar.gz`
 
 ### Step 1.3: Uncompress this file
 
