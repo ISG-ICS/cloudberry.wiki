@@ -49,7 +49,7 @@ curl -X PUT "http://localhost:9200/twitter.dscountypopulation" -H 'Content-Type:
         "index" : {
             "max_result_window" : 2147483647,
             "number_of_replicas": 0,
-            "number_of_shards": 1,
+            "number_of_shards": 1
         }
     }
 }
@@ -65,7 +65,7 @@ curl -X PUT "http://localhost:9200/twitter.dsstatepopulation" -H 'Content-Type: 
         "index" : { 
             "max_result_window" : 2147483647,
             "number_of_replicas": 0,
-            "number_of_shards": 1,
+            "number_of_shards": 1
         }
     } 
 }
@@ -81,7 +81,7 @@ curl -X PUT "http://localhost:9200/twitter.dscitypopulation" -H 'Content-Type: a
         "index" : { 
             "max_result_window" : 2147483647,
             "number_of_replicas": 0,
-            "number_of_shards": 1,
+            "number_of_shards": 1
         }
     } 
 }
