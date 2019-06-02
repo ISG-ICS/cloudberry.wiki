@@ -93,56 +93,56 @@ There are 4 index and 1 index template to create:
     ```
     curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json' -d'
     {
-    "mappings" : {
-        "_doc" : {
-        "properties" : {    
-            "create_at" : {"type": "date", "format": "strict_date_time"},
-            "text": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
-            "id": {"type" : "long"},
-            "hashtags": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
-            "in_reply_to_status": {"type" : "object", "enabled": false},
-            "in_reply_to_user": {"type" : "object", "enabled": false},
-            "favorite_count": {"type" : "object", "enabled": false},
-            "lang": {"type" : "object", "enabled": false},
-            "is_retweet": {"type" : "object", "enabled": false},
-            "coordinate": {"type" : "object", "enabled": false},
-            "user_mentions": {"type" : "object", "enabled": false},
-            "user.id": {"type" : "object", "enabled": false},
-            "user.name": {"type" : "object", "enabled": false},
-            "user.screen_name": {"type" : "object", "enabled": false},
-            "user.lang": {"type" : "object", "enabled": false},
-            "user.location": {"type" : "object", "enabled": false},
-            "user.profile_image_url": {"type" : "object", "enabled": false},
-            "user.create_at" : {"type": "date", "format": "strict_date_time"},
-            "user.description": {"type" : "object", "enabled": false},
-            "user.followers_count": {"type": "object", "enabled": false},
-            "user.friends_count": {"type": "object", "enabled": false},
-            "user.statues_count": {"type": "object", "enabled": false},
-            "place.country": {"type": "object", "enabled": false},
-            "place.country_code": {"type": "object", "enabled": false},
-            "place.bounding_box": {"type" : "object", "enabled": false},
-            "place.full_name": {"type": "object", "enabled": false},
-            "place.id": {"type": "object", "enabled": false},
-            "place.name": {"type": "object", "enabled": false},
-            "place.place_type": {"type": "object", "enabled": false},
-            "geo_tag.stateName": {"type" : "object", "enabled": false},
-            "geo_tag.countyName": {"type" : "object", "enabled": false},
-            "geo_tag.cityName": {"type" : "object", "enabled": false},
-            "geo_tag.stateID": {"type": "long"},
-            "geo_tag.countyID": {"type": "long"},
-            "geo_tag.cityID": {"type": "long"}
+        "mappings" : {
+            "_doc" : {
+                "properties" : {    
+                    "create_at" : {"type": "date", "format": "strict_date_time"},
+                    "text": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
+                    "id": {"type" : "long"},
+                    "hashtags": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
+                    "in_reply_to_status": {"type" : "object", "enabled": false},
+                    "in_reply_to_user": {"type" : "object", "enabled": false},
+                    "favorite_count": {"type" : "object", "enabled": false},
+                    "lang": {"type" : "object", "enabled": false},
+                    "is_retweet": {"type" : "object", "enabled": false},
+                    "coordinate": {"type" : "object", "enabled": false},
+                    "user_mentions": {"type" : "object", "enabled": false},
+                    "user.id": {"type" : "object", "enabled": false},
+                    "user.name": {"type" : "object", "enabled": false},
+                    "user.screen_name": {"type" : "object", "enabled": false},
+                    "user.lang": {"type" : "object", "enabled": false},
+                    "user.location": {"type" : "object", "enabled": false},
+                    "user.profile_image_url": {"type" : "object", "enabled": false},
+                    "user.create_at" : {"type": "date", "format": "strict_date_time"},
+                    "user.description": {"type" : "object", "enabled": false},
+                    "user.followers_count": {"type": "object", "enabled": false},
+                    "user.friends_count": {"type": "object", "enabled": false},
+                    "user.statues_count": {"type": "object", "enabled": false},
+                    "place.country": {"type": "object", "enabled": false},
+                    "place.country_code": {"type": "object", "enabled": false},
+                    "place.bounding_box": {"type" : "object", "enabled": false},
+                    "place.full_name": {"type": "object", "enabled": false},
+                    "place.id": {"type": "object", "enabled": false},
+                    "place.name": {"type": "object", "enabled": false},
+                    "place.place_type": {"type": "object", "enabled": false},
+                    "geo_tag.stateName": {"type" : "object", "enabled": false},
+                    "geo_tag.countyName": {"type" : "object", "enabled": false},
+                    "geo_tag.cityName": {"type" : "object", "enabled": false},
+                    "geo_tag.stateID": {"type": "long"},
+                    "geo_tag.countyID": {"type": "long"},
+                    "geo_tag.cityID": {"type": "long"}
+                }
+            }
+        },
+        "settings": {
+            "index": {
+            "max_result_window": 2147483647,
+            "number_of_replicas": 0,
+            "number_of_shards": 4,
+            "sort.field": "create_at",
+            "sort.order": "desc"
+            }
         }
-        }
-    },
-    "settings": {
-        "index": {
-        "max_result_window": 2147483647,
-        "number_of_replicas": 0,
-        "number_of_shards": 4,
-        "sort.field": "create_at",
-        "sort.order": "desc"
-        }
-    }
     }
     '
     ```
@@ -152,58 +152,58 @@ There are 4 index and 1 index template to create:
     ```
     curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/json' -d'
     {
-    "index_patterns": ["twitter.ds_tweet_*"],
-    "mappings" : {
-        "_doc" : {
-        "properties" : {    
-            "create_at" : {"type": "date", "format": "strict_date_time"},
-            "text": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
-            "id": {"type" : "long"},
-            "hashtags": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
-            "in_reply_to_status": {"type" : "object", "enabled": false},
-            "in_reply_to_user": {"type" : "object", "enabled": false},
-            "favorite_count": {"type" : "object", "enabled": false},
-            "lang": {"type" : "object", "enabled": false},
-            "is_retweet": {"type" : "object", "enabled": false},
-            "coordinate": {"type" : "object", "enabled": false},
-            "user_mentions": {"type" : "object", "enabled": false},
-            "user.id": {"type" : "object", "enabled": false},
-            "user.name": {"type" : "object", "enabled": false},
-            "user.screen_name": {"type" : "object", "enabled": false},
-            "user.lang": {"type" : "object", "enabled": false},
-            "user.location": {"type" : "object", "enabled": false},
-            "user.profile_image_url": {"type" : "object", "enabled": false},
-            "user.create_at" : {"type": "date", "format": "strict_date_time"},
-            "user.description": {"type" : "object", "enabled": false},
-            "user.followers_count": {"type": "object", "enabled": false},
-            "user.friends_count": {"type": "object", "enabled": false},
-            "user.statues_count": {"type": "object", "enabled": false},
-            "place.country": {"type": "object", "enabled": false},
-            "place.country_code": {"type": "object", "enabled": false},
-            "place.bounding_box": {"type" : "object", "enabled": false},
-            "place.full_name": {"type": "object", "enabled": false},
-            "place.id": {"type": "object", "enabled": false},
-            "place.name": {"type": "object", "enabled": false},
-            "place.place_type": {"type": "object", "enabled": false},
-            "geo_tag.stateName": {"type" : "object", "enabled": false},
-            "geo_tag.countyName": {"type" : "object", "enabled": false},
-            "geo_tag.cityName": {"type" : "object", "enabled": false},
-            "geo_tag.stateID": {"type": "long"},
-            "geo_tag.countyID": {"type": "long"},
-            "geo_tag.cityID": {"type": "long"}
+        "index_patterns": ["twitter.ds_tweet_*"],
+        "mappings" : {
+            "_doc" : {
+                "properties" : {    
+                    "create_at" : {"type": "date", "format": "strict_date_time"},
+                    "text": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
+                    "id": {"type" : "long"},
+                    "hashtags": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
+                    "in_reply_to_status": {"type" : "object", "enabled": false},
+                    "in_reply_to_user": {"type" : "object", "enabled": false},
+                    "favorite_count": {"type" : "object", "enabled": false},
+                    "lang": {"type" : "object", "enabled": false},
+                    "is_retweet": {"type" : "object", "enabled": false},
+                    "coordinate": {"type" : "object", "enabled": false},
+                    "user_mentions": {"type" : "object", "enabled": false},
+                    "user.id": {"type" : "object", "enabled": false},
+                    "user.name": {"type" : "object", "enabled": false},
+                    "user.screen_name": {"type" : "object", "enabled": false},
+                    "user.lang": {"type" : "object", "enabled": false},
+                    "user.location": {"type" : "object", "enabled": false},
+                    "user.profile_image_url": {"type" : "object", "enabled": false},
+                    "user.create_at" : {"type": "date", "format": "strict_date_time"},
+                    "user.description": {"type" : "object", "enabled": false},
+                    "user.followers_count": {"type": "object", "enabled": false},
+                    "user.friends_count": {"type": "object", "enabled": false},
+                    "user.statues_count": {"type": "object", "enabled": false},
+                    "place.country": {"type": "object", "enabled": false},
+                    "place.country_code": {"type": "object", "enabled": false},
+                    "place.bounding_box": {"type" : "object", "enabled": false},
+                    "place.full_name": {"type": "object", "enabled": false},
+                    "place.id": {"type": "object", "enabled": false},
+                    "place.name": {"type": "object", "enabled": false},
+                    "place.place_type": {"type": "object", "enabled": false},
+                    "geo_tag.stateName": {"type" : "object", "enabled": false},
+                    "geo_tag.countyName": {"type" : "object", "enabled": false},
+                    "geo_tag.cityName": {"type" : "object", "enabled": false},
+                    "geo_tag.stateID": {"type": "long"},
+                    "geo_tag.countyID": {"type": "long"},
+                    "geo_tag.cityID": {"type": "long"}
+                }
+            }
+        },
+        "settings": {
+            "index": {
+            "max_result_window": 2147483647,
+            "number_of_replicas": 0,
+            "number_of_shards": 4,
+            "refresh_interval": "60s",
+            "sort.field": "create_at",
+            "sort.order": "desc"
+            }
         }
-        }
-    },
-    "settings": {
-        "index": {
-        "max_result_window": 2147483647,
-        "number_of_replicas": 0,
-        "number_of_shards": 4,
-        "refresh_interval": "60s",
-        "sort.field": "create_at",
-        "sort.order": "desc"
-        }
-    }
     }
     '
     ```
@@ -261,4 +261,4 @@ Change line 94 & line 96:
 
 * line 96: `endDate = "2018-06-01T00:00:11.000"`
 
-## Now you can start Cloudberry and Twittermap as normal
+## Step 5: Now you can start Cloudberry and Twittermap as normal!
