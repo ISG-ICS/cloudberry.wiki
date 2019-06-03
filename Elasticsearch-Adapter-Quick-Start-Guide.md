@@ -8,25 +8,25 @@ This page includes instructions on how to use Elasticsearch and Cloudberry to se
 
 ## Step 1: Download elasticsearch 6.7.* (in this example 6.7.2)
 
-### Step 1.1: Move to your home directory
+#### Step 1.1: Move to your home directory
 
 `cd ~`
 
-### Step 1.2: Download elasticsearch
+#### Step 1.2: Download elasticsearch
 
 `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-6.7.2.tar.gz`
 
-### Step 1.3: Uncompress this file
+#### Step 1.3: Uncompress this file
 
 `tar -xzf elasticsearch-6.7.2.tar.gz`
 
-### Step 1.4: Move to `elasticsearch-6.7.2/` directory
+#### Step 1.4: Move to `elasticsearch-6.7.2/` directory
 
 `cd elasticsearch-6.7.2/`
 
 ## Step 2: Start elasticsearch
 
-### Step 2.1: Run elasticsearch
+#### Step 2.1: Run elasticsearch
 
 * `./bin/elasticsearch`
 
@@ -40,7 +40,7 @@ This page includes instructions on how to use Elasticsearch and Cloudberry to se
 
 There are 4 index and 1 index template to create:
 
-### Step 3.1: Create twitter.dscountypopulation
+#### Step 3.1: Create twitter.dscountypopulation
 
 ```
 curl -X PUT "http://localhost:9200/twitter.dscountypopulation" -H 'Content-Type: application/json' -d '
@@ -56,7 +56,7 @@ curl -X PUT "http://localhost:9200/twitter.dscountypopulation" -H 'Content-Type:
 '
 ```
 
-### Step 3.2: Create twitter.dsstatepopulation
+#### Step 3.2: Create twitter.dsstatepopulation
 
 ```
 curl -X PUT "http://localhost:9200/twitter.dsstatepopulation" -H 'Content-Type: application/json' -d '
@@ -72,7 +72,7 @@ curl -X PUT "http://localhost:9200/twitter.dsstatepopulation" -H 'Content-Type: 
 '
 ```
 
-### Step 3.3: Create twitter.dscitypopulation
+#### Step 3.3: Create twitter.dscitypopulation
 
 ```
 curl -X PUT "http://localhost:9200/twitter.dscitypopulation" -H 'Content-Type: application/json' -d '
@@ -88,7 +88,7 @@ curl -X PUT "http://localhost:9200/twitter.dscitypopulation" -H 'Content-Type: a
 '
 ```
 
-### Step 3.4: Create twitter.ds_tweet
+#### Step 3.4: Create twitter.ds_tweet
 
 ```
 curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json' -d'
@@ -147,7 +147,7 @@ curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json
 '
 ```
 
-### Step 3.5: Create template for view table
+#### Step 3.5: Create template for view table
 
 ```
 curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/json' -d'
@@ -208,9 +208,9 @@ curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/jso
 '
 ```
 
-### Step 3: Insert data
+## Step 4: Insert data
 
-### Step 3.1: Move the data files to the elasticsearch directory: `~/elasticsearch`
+#### Step 4.1: Move the data files to the elasticsearch directory: `~/elasticsearch`
 
 Data files include:
 
@@ -223,7 +223,7 @@ Data files include:
 * `countyPopulation.json`
 
 
-### Step 3.2: **Under the elasticsearch directory**, run the following commands to ingest data
+#### Step 4.2: **Under the elasticsearch directory**, run the following commands to ingest data
 
 * `curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.dscitypopulation/_doc/_bulk?pretty&refresh" --data-binary "@cityPopulation.json"`
 
@@ -233,9 +233,9 @@ Data files include:
 
 * `curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter.json"`
 
-## Step 4: Change configuration of Cloudberry & Twittermap
+## Step 5: Change configuration of Cloudberry & Twittermap
 
-### Step 4.1: Change Cloudberry's configuration
+#### Step 5.1: Change Cloudberry's configuration
 
 Change directory to `/cloudberry/cloudberry/neo/conf/application.conf`
 
@@ -251,7 +251,7 @@ Change directory to `/cloudberry/cloudberry/neo/conf/application.conf`
 
     * line 101: `#asterixdb.lang = elasticsearch`
 
-### Step 4.2: Change Twittermap's configuration
+#### Step 5.2: Change Twittermap's configuration
 
 Change directory `cloudberry/examples/twittermap/web/conf/application.conf`
 
@@ -261,4 +261,4 @@ Change line 94 & line 96:
 
 * line 96: `endDate = "2018-06-01T00:00:11.000"`
 
-## Step 5: Now you can start Cloudberry and Twittermap as normal!
+## Step 6: Now you can start Cloudberry and Twittermap as normal!
