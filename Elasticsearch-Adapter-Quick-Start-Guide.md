@@ -259,6 +259,6 @@ Change line 94 & line 96:
 
 * line 94: `startDate = "2016-01-01T00:00:00.000"`
 
-* line 96: `endDate = "20187-05-05T00:00:11.000"`
+* line 96: `endDate = "2017-05-05T00:00:11.000"`
 
 ## Step 6: Now you can start Cloudberry and Twittermap as normal!
