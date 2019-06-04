@@ -255,10 +255,18 @@ Change directory to `/cloudberry/cloudberry/neo/conf/application.conf`
 
 Change directory `cloudberry/examples/twittermap/web/conf/application.conf`
 
-Change line 94 & line 96:
+##### Step 5.2.1: Change start date and end date corresponding to the sample data at line 94 & line 96:
 
 * line 94: `startDate = "2016-01-01T00:00:00.000"`
 
 * line 96: `endDate = "2017-05-05T00:00:11.000"`
+
+##### Step 5.2.2: Change the time range predicate of heatmap and pinmap query corresponding to the sample data
+
+* line 123: `heatmap.samplingDayRange = 490`
+
+* line 133: `pinmap.samplingDayRange = 490`
+
+
 
 ## Step 6: Now you can start Cloudberry and Twittermap as normal!
