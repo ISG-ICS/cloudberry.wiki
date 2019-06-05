@@ -136,11 +136,11 @@ curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json
     },
     "settings": {
         "index": {
-        "max_result_window": 2147483647,
-        "number_of_replicas": 0,
-        "number_of_shards": 4,
-        "sort.field": "create_at",
-        "sort.order": "desc"
+	        "max_result_window": 2147483647,
+	        "number_of_replicas": 0,
+	        "number_of_shards": 4,
+	        "sort.field": "create_at",
+	        "sort.order": "desc"
         }
     }
 }
@@ -196,12 +196,10 @@ curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/jso
     },
     "settings": {
         "index": {
-        "max_result_window": 2147483647,
-        "number_of_replicas": 0,
-        "number_of_shards": 4,
-        "refresh_interval": "60s",
-        "sort.field": "create_at",
-        "sort.order": "desc"
+	        "max_result_window": 2147483647,
+	        "number_of_replicas": 0,
+	        "number_of_shards": 4,
+	        "refresh_interval": "10s"
         }
     }
 }
