@@ -38,57 +38,9 @@ This page includes instructions on how to use Elasticsearch and Cloudberry to se
 
 ## Step 3: Create Index
 
-There are 4 index and 1 index template to create:
+There are 1 index and 1 index template to create:
 
-#### Step 3.1: Create twitter.dscountypopulation
-
-```
-curl -X PUT "http://localhost:9200/twitter.dscountypopulation" -H 'Content-Type: application/json' -d '
-{ 
-    "settings": {
-        "index" : {
-            "max_result_window" : 2147483647,
-            "number_of_replicas": 0,
-            "number_of_shards": 1
-        }
-    }
-}
-'
-```
-
-#### Step 3.2: Create twitter.dsstatepopulation
-
-```
-curl -X PUT "http://localhost:9200/twitter.dsstatepopulation" -H 'Content-Type: application/json' -d '
-{ 
-    "settings": {
-        "index" : { 
-            "max_result_window" : 2147483647,
-            "number_of_replicas": 0,
-            "number_of_shards": 1
-        }
-    } 
-}
-'
-```
-
-#### Step 3.3: Create twitter.dscitypopulation
-
-```
-curl -X PUT "http://localhost:9200/twitter.dscitypopulation" -H 'Content-Type: application/json' -d '
-{ 
-    "settings": {
-        "index" : { 
-            "max_result_window" : 2147483647,
-            "number_of_replicas": 0,
-            "number_of_shards": 1
-        }
-    } 
-}
-'
-```
-
-#### Step 3.4: Create twitter.ds_tweet
+#### Step 3.1: Create twitter.ds_tweet
 
 ```
 curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json' -d'
@@ -147,7 +99,7 @@ curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json
 '
 ```
 
-#### Step 3.5: Create template for view table
+#### Step 3.2: Create template for view table
 
 ```
 curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/json' -d'
@@ -208,26 +160,10 @@ curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/jso
 
 ## Step 4: Insert data
 
-#### Step 4.1: Move the data files to the elasticsearch directory: `~/elasticsearch`
-
-Data files include:
-
-* `twitter.json`
-
-* `statePopulation.json`
-
-* `cityPopulation.json`
-
-* `countyPopulation.json`
+#### Step 4.1: Move the data file: `twitter.json` to the elasticsearch directory: `~/elasticsearch`
 
 
 #### Step 4.2: **Under the elasticsearch directory**, run the following commands to ingest data
-
-* `curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.dscitypopulation/_doc/_bulk?pretty&refresh" --data-binary "@cityPopulation.json"`
-
-* `curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.dscountypopulation/_doc/_bulk?pretty&refresh" --data-binary "@countyPopulation.json"`
-
-* `curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.dsstatepopulation/_doc/_bulk?pretty&refresh" --data-binary "@statePopulation.json"`
 
 * `curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter.json"`
 
@@ -235,23 +171,29 @@ Data files include:
 
 #### Step 5.1: Change Cloudberry's configuration
 
-Change directory to `/cloudberry/cloudberry/neo/conf/application.conf`
+Edit file: `/cloudberry/cloudberry/neo/conf/application.conf` using text editor.
 
-* Comment line 89 and 96, which are the asterixDB configurations
+##### Step 5.1.1: Comment line 89 and 96, which are the asterixDB configurations
 
-    * line 89: `asterixdb.url = "http://localhost:19002/query/service"`
+* line 89: `asterixdb.url = "http://localhost:19002/query/service"`
 
-    * line 96: `asterixdb.lang = SQLPP`
+* line 96: `asterixdb.lang = SQLPP`
 
-* Uncomment line 93 and 101, which are the elasticsearch configurations
+##### Step 5.1.2: Uncomment line 93 and 101, which are the elasticsearch configurations
 
-    * line 93: `#elasticsearch.url = "http://localhost:9200"`
+* line 93: `#elasticsearch.url = "http://localhost:9200"`
 
-    * line 101: `#asterixdb.lang = elasticsearch`
+* line 101: `#asterixdb.lang = elasticsearch`
+
+##### Step 5.1.3: Update line 86 and line 87
+
+* line 86: `berry.firstquery.gap = "60 days"`
+
+* line 87: `berry.query.gap = "180 days"`
 
 #### Step 5.2: Change Twittermap's configuration
 
-Change directory `cloudberry/examples/twittermap/web/conf/application.conf`
+Edit file: `cloudberry/examples/twittermap/web/conf/application.conf` using text editor.
 
 ##### Step 5.2.1: Change start date and end date corresponding to the sample data at line 94 & line 96:
 
@@ -265,10 +207,4 @@ Change directory `cloudberry/examples/twittermap/web/conf/application.conf`
 
 * line 133: `pinmap.samplingDayRange = 490`
 
-#### Step 5.2.3: Change the query gap 
-
-* line 86: `berry.firstquery.gap = "60 days"`
-
-* line 87: `berry.query.gap = "180 days"`
-
-## Step 6: Now you can start Cloudberry and Twittermap as normal!
+***Now you can start Cloudberry and Twittermap as normal!***
