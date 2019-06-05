@@ -265,6 +265,10 @@ Change directory `cloudberry/examples/twittermap/web/conf/application.conf`
 
 * line 133: `pinmap.samplingDayRange = 490`
 
+#### Step 5.2.3: Change the query gap 
 
+* line 86: `berry.firstquery.gap = "60 days"`
+
+* line 87: `berry.query.gap = "180 days"`
 
 ## Step 6: Now you can start Cloudberry and Twittermap as normal!
