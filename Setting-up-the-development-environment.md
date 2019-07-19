@@ -1,12 +1,14 @@
+Please join our [slack group](https://cloudberry-uci.slack.com/)
 # Prerequisites:
       
  * Install [IntelliJ IDEA](https://www.jetbrains.com/idea/) or [Eclipse](https://www.eclipse.org/downloads/)
-
  * Install [SBT](http://www.scala-sbt.org/0.13/docs/Setup.html)
-
  * Install [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
- 
- * Install [`git lsf`](https://help.github.com/articles/installing-git-large-file-storage/) to transfer the large files on github 
+ * Install [`git lsf`](https://help.github.com/articles/installing-git-large-file-storage/) to transfer the large files on github
+ * [Scala](http://www.scala-lang.org/)
+ * [Akka Actor](http://doc.akka.io/docs/akka/current/scala/actors.html) (middleware requisite)
+ * [PlayFramework](https://www.playframework.com) (front-end and JSON request requisite)
+ * [AnuglarJS 1](https://docs.angularjs.org/tutorial) (optional)
 
 # Setup the Development Environment
 This section introduces how to set up cloudberry in IntelliJ IDEA or Eclipse. You can choose one of them as your development environment.
@@ -107,3 +109,14 @@ https://github.com/blog/1943-how-to-write-the-perfect-pull-request
 
 # Misc
 * Install the [`Codecoverage Chrome Plugins`](https://chrome.google.com/webstore/detail/codecov-extension/keefkhehidemnokodkdkejapdgfjmijf?hl=en-US) to identify which lines haven't been tested.
+* ## Some good reference:
+    * **Learn Scala**
+        * A good online book: [Programming in Scala](http://www.artima.com/pins1ed/index.html#TOC)
+        * [Effective Scala](https://twitter.github.io/effectivescala/)
+        * A good blog (`strongly recommend`): [The Neophyte's Guide to Scala](http://danielwestheide.com/scala/neophytes.html)
+        * [Official Documentation of Scala](http://docs.scala-lang.org/)
+        * [Official Documentation of Akka](http://akka.io/)
+        * [Scala by Example](http://www.scala-lang.org/docu/files/ScalaByExample.pdf)
+    *  **Learn Akka**
+        * [Akka Stream](http://doc.akka.io/docs/akka/2.4/scala/stream/index.html)
+        * [Akka Team blog](http://letitcrash.com/)
