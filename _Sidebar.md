@@ -4,5 +4,4 @@
 * [Software docs](https://github.com/ISG-ICS/cloudberry/wiki/Software-Documentation)
   * [Cloudberry Middleware](https://github.com/ISG-ICS/cloudberry/wiki/Cloudberry-Middleware)
   * [TwitterMap documentation](https://github.com/ISG-ICS/cloudberry/wiki/TwitterMap-documentation)
-  * [How to update the Cloudberry's homepage](https://github.com/ISG-ICS/cloudberry/wiki/How-to-update-the-Cloudberry's-homepage)
 * [Research](https://github.com/ISG-ICS/cloudberry/wiki/research)
