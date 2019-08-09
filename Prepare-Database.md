@@ -135,5 +135,5 @@ with filter on create_at with {"merge-policy":{"name":"prefix","parameters":{"ma
 create index text_idx if not exists on ds_tweet(text) type fulltext;
 ```
 
-** Note the following tutorial pages all use the example schema below for illustration.**
+**Note the following tutorial pages all use the example schema above for illustration.**
 Now you can register the above dataset to Cloudberry [Register Dataset](https://github.com/ISG-ICS/cloudberry/wiki/register-dataset).
