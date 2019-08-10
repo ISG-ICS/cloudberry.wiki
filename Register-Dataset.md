@@ -3,15 +3,16 @@ Front-end developers need to tell Cloudberry which dataset to query and how the 
 To do this, send the DDL (Data Definition Language) JSON file to Cloudberry `/admin/register` path by using `POST` HTTP method.
 The following page introduces how to write a DDL JSON file and how to send it to Cloudberry. We still use the Twitter data example for illustration, the schema is defined in [Prepare Dataset](https://github.com/ISG-ICS/cloudberry/wiki/prepare-database).
 
-## DDL JSON for Cloudberry
+## DDL JSON
 To declare a dataset schema to Cloudberry, write a JSON file including the following components:
 
 * **dataset** : the dataset (table) name in your database.
 * **schema** : the schema definition.
-* **dimensions** : the columns to do "group by" on. They are usually the x-axis in a visualization figure.
-* **Measurements** : the columns to apply the aggregation functions on, such as `count()`, `min()`, `max()`. They can also be used to filter the data but they should not be used as "group by" keys.
-* **Primary key** : the primary column name.
-* **Time field** : the time column name.
+  * **typeName** : (optional) type name for the dataset. (Only useful for AsterixDB)
+  * **dimension** : the columns to do `group by` on. They are usually the x-axis in a visualization figure.
+  * **measurement** : the columns to apply the aggregation functions on, such as `count()`, `sum()`, `average()`, `min()`, `max()`. They can also be used to filter the data but they should not be used as `group by` keys.
+  * **primaryKey** : the primary key column name.
+  * **timeField** : the time column name. Used for query slicing.
 
 The following JSON request can be used to register the Twitter dataset inside AsterixDB to the middleware.
 
@@ -19,7 +20,7 @@ The following JSON request can be used to register the Twitter dataset inside As
 {
   "dataset":"twitter.ds_tweet",
   "schema":{
-  	"typeName":"twitter.typeTweet",
+    "typeName":"twitter.typeTweet",
     "dimension":[
       {"name":"create_at","isOptional":false,"datatype":"Time"},
       {"name":"id","isOptional":false,"datatype":"Number"},
@@ -52,30 +53,26 @@ The following JSON request can be used to register the Twitter dataset inside As
 }
 ```
 
-The front-end application can send the ddl JSON file to Cloudberry `/admin/register` path by using `POST` HTTP method.
-E.g., we can register the previous ddl using the following command line:
-
-```
-curl -XPOST -d @JSON_FILE_NAME http://localhost:9000/admin/register
-```
-
 *Note*:
-Fields that are not relevant to the visualization queries are not required to appear in the schema declaration.
+ - Columns that are not interesting to visualization are not required to appear in the schema declaration.
+ - `isOptional`: columns that can be missed in semi-structured databases or nullable in traditional relational databases.
+ - `datatype`: data type of the declared column, choices introduced as following.
 
-### Data Types
-
+## Data Types
 Cloudberry supports the following data types:
 
-* **Boolean** : the same `Boolean` type as in AsterixDB.
-* **Number** : a superset to include all `int8`, `int32`, `int64`, `float`, `double` datatypes in AsterixDB.
-* **Point** : the same `point` type as in AsterixDB. Currently, we only support geo-location points.
-* **Time** : the same `datetime` type as in AsterixDB.
-* **String** : same as the `string` type in AsterixDB. It usually is an identity name which is used to do filtering and "group by".
-* **Text** : it is the `string` type as in AsterixDB. The attribute has to be a `measurement` and can only be used to do filtering by a full-text search. Usually, it implies there is an inverted-index built on the field.
-* **Bag** : the same `set` type as in AsterixDB.
-* **Hierarchy** : A synthetic field that defines hierarchical relationships between the existing fields.
+* **Boolean** : `boolean` in databases.
+* **Number** : a superset including `int8`, `int32`, `int64`, `float`, `double` in databases.
+* **Point** : geo-location point composed of two `Number`s, e.g. Point(80.00, -10.0).
+* **Time** : `datetime` in databases.
+* **String** : `string` in databases. It is usually used for dimension columns to do filtering and "group by".
+* **Text** : `text` in databases or `string` for databases who do not support `text`. It is only applicable to `measurement` columns to do filtering by a full-text search. Usually, it implies there is an inverted-index built on the field.
+* **Bag** : `set` in databases (mainly AsterixDB, traditional relational databases usually do not support `set`).
+* **Hierarchy** : A synthetic field that defines hierarchical relationships between the existing columns.
 
-#### Pre-defined functions
+Cloudberry supports the following pre-defined functions for different data types:
+
+#### Pre-defined Functions
 
 | Datatype | Filter | Groupby | Aggregation |
 |:--------|:-------:|:--------:|--------:|
@@ -87,3 +84,11 @@ Cloudberry supports the following data types:
 |Text    | contains  |  |  distinct-count, topK (on word-token result) |
 |Bag     | contains  |  |  distinct-count, topK (on internal data) |
 |Hierarchy |         | rollup | |
+
+## `Register` End Point
+The front-end application can send the ddl JSON file to Cloudberry `/admin/register` path by using `POST` HTTP method.
+E.g., we can register the previous ddl using the following command line:
+
+```
+curl -XPOST -d @JSON_FILE_NAME http://localhost:9000/admin/register
+```
