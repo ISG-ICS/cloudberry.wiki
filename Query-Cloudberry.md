@@ -1,36 +1,133 @@
-## Query Format
+After [Register Dataset](https://github.com/ISG-ICS/cloudberry/wiki/register-dataset) to Cloudberry, the front-end  application or the user can send queries to Cloudberry through either of the following two end-points.
 
-After defining the dataset, the front-end can `POST` a JSON request to `/berry` path to ask for results. E.g., for the
-illustration purpose, clients can use the `curl` command to send the JSON file as following.
+## `POST` `/berry`
+**Example URL**
 
+`http://localhost:9000/berry`
+
+**Example Query**
+
+Suppose you create a file `query.json` with the following content.
+
+```json
+{
+  "dataset": "twitter.ds_tweet",
+  "select" : {
+    "order" : ["-create_at"],
+    "limit": 1,
+    "offset": 0,
+    "field": ["*"]
+  }
+}
 ```
-curl -XPOST -d @JSON_FILE http://localhost:9000/berry
+
+This is a simple query to select only one record from `twitter.ds_tweet` dataset.
+
+**Example Command**
+
+```bash
+curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost:9000/berry
+```
+**Example Response**
+
+```json
+[[
+  {
+      "place.bounding_box":[
+         [-71.625705, 42.310982],
+         [-71.475702, 42.380659]
+      ],
+      "favorite_count":0,
+      "geo_tag.countyID":25017,
+      "user.id":111986159,
+      "geo_tag.cityID":2538715,
+      "is_retweet":false,
+      "text":"Brewing with the back to be or tomorrow at the best to offer they are @ Deep County, CA [Portland Familes, San Maraporonic Makers -",
+      "retweet_count":0,
+      "in_reply_to_user":-1,
+      "id":1129340818383343622,
+      "coordinate":[-71.50138889, 42.36916667],
+      "in_reply_to_status":-1,
+      "geo_tag.stateID":25,
+      "create_at":"2019-05-17T11:00:07.000Z",
+      "lang":"en",
+      "user.profile_image_url":"http://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png",
+      "user.name":"Hazel Dashawn"
+   }
+]]
 ```
 
-In the production system, the front-end application can send the request by JavaScripts to the `/berry` path.
-We also provide the websocket connection at `ws://cloudberry_host_name/ws`. You can let the front-end to directly talk
-to Cloudberry server in Javascript as following:
+## `Websocket` `/ws`
 
-```
+To minimize the overhead of communication, Cloudberry supports the `Websocket` connection when front-end application needs to fluently send queries to and receive responses from Cloudberry, or needs responses pushed by Cloudberry automatically (e.g. when query slicing is applied).
+
+**Example URL**
+
+`ws://localhost:9000/ws`
+
+**Example code**
+
+Open a `Websocket` connection to Cloudberry in Javascript as following:
+
+```javascript
 var ws = new WebSocket("ws://localhost:9000/ws"");
 ```
 
-It will return the same result as HTTP POST requests.
+Query format of `Websocket` end-point is the same as HTTP `POST` end-point, and is described as following.
 
+## Query Format
 
-A request is composed of the following parameters:
+A query is composed of the following parameters:
 
 * **Dataset** : the dataset to query on.
-* **Unnest** : to flatten a record based on the nested `Bag` attribute to generate multiple records.
+* **Unnest** : to flatten a record based on the nested `Bag` attribute to generate multiple records. (Only useful for semi-structured databases, e.g. AsterixDB.)
 * **Filter** : a set of selection predicates.
 * **Group** :
-  * **by** : to specify the "group by" fields.
-  * **aggregate**: to specify the aggregation functions to apply, such as `min` and `max`.
-* **Select**: to provide *order* or *project* options. It should be mainly used for sampling purposes. A `limit` field should be given. A `offset` field enables pagination.
+  * **by** : to specify the `group by` fields.
+  * **aggregate**: to specify the aggregation functions to apply, including `count`, `sum`, `min`, `max` and `avg`.
+* **Select**: 
+  * **field** : a set of fields that should be returned.
+  * **order** : to specify the `order by` fields. 
+  * **limit** : to specify the number of records that will be returned at most. 
+  * **offset** : to specify the pagination combined with `limit` value.
 
-### Examples
+Here are some examples as following.
 
-* Get the per-state and per-hour count of tweets that contain "zika" and "virus" in 2016.
+### Example 1 - Keyword Search
+
+ - **Get 100 latest tweets (time and id) that mention "hurricane".**
+
+```json
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [{
+    "field": "text",
+    "relation": "contains",
+    "values": [ "hurricane"]
+  }],
+  "select" : {
+    "order" : [ "-create_at"],
+    "limit": 100,
+    "offset" : 0,
+    "field": ["create_at", "id"]
+  }
+}
+```
+
+Expected results are as following:
+
+```json
+[[
+ {"create_at":"2019-05-16T17:00:17.000Z","id":1129069066373799936},
+ {"create_at":"2019-05-14T21:34:07.000Z","id":1128413203938127873},
+ {"create_at":"2019-05-14T16:12:34.000Z","id":1128332285806354438},
+ ...
+]]
+```
+
+### Example 2 - Group By + Count
+
+ - **Get the per-state and per-day count of tweets that contain "hurricane" and "florence" in 2018.**
 
 ```json
 {
@@ -39,12 +136,12 @@ A request is composed of the following parameters:
     {
       "field": "create_at",
       "relation": "inRange",
-      "values": [ "2016-01-01T00:00:00.000Z", "2016-12-31T00:00:00.000Z"]
+      "values": [ "2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
     },
     {
       "field": "text",
       "relation": "contains",
-      "values": [ "zika", "virus" ]
+      "values": [ "hurricane", "florence" ]
     }
   ],
   "group": {
@@ -58,10 +155,10 @@ A request is composed of the following parameters:
           "apply": {
             "name": "interval",
             "args": {
-              "unit": "hour"
+              "unit": "day"
             }
           },
-          "as": "hour"
+          "as": "day"
         }
       ],
     "aggregate": [
@@ -77,25 +174,21 @@ A request is composed of the following parameters:
 }
 ```
 
-You can test the query by putting the above JSON record into a file and using `curl` command to send it to Cloudberry.
+Expected results are as following:
 
-```
-curl -XPOST -d @JSON_FILE http://localhost:9000/berry
-```
-
-You should see the following responses:
-
-```
+```json
 [[
-    {"state":6,"hour":"2016-04-09T10:00:00.000Z","count":1},
-    {"state":6,"hour":"2016-08-05T10:00:00.000Z","count":1},
-    {"state":12,"hour":"2016-07-26T10:00:00.000Z","count":1},
-    {"state":12,"hour":"2016-10-04T10:00:00.000Z","count":1}
+    {"state":6,"day":"2018-04-05T00:00:00.000Z","count":1},
+    {"state":6,"day":"2018-09-11T00:00:00.000Z","count":1},
+    {"state":8,"day":"2018-03-28T00:00:00.000Z","count":1},
+    {"state":12,"day":"2018-03-01T00:00:00.000Z","count":1}
     ...
 ]]
 ```
 
-* Get the top-10 related hashtags for tweets that mention "zika".
+### Example 3 - Unnest Bag
+
+ - **Get top-10 related hashtags for tweets that mention "hurricane".**
 
 ```json
 {
@@ -104,7 +197,7 @@ You should see the following responses:
   {
     "field": "text",
     "relation": "contains",
-    "values": [ "zika"]
+    "values": [ "hurricane"]
   }
   ],
   "unnest" : [{ "hashtags": "tag"}],
@@ -130,48 +223,20 @@ You should see the following responses:
 }
 ```
 
-The expected results are as following:
+Expected results are as following:
 
 ```
 [[
-  {"tag":"Zika","count":6},
-  {"tag":"trndnl","count":6},
-  {"tag":"ColdWater","count":1},
+  {"tag":"Hurricane","count":102},
+  {"tag":"Florida","count":92},
+  {"tag":"hurricane","count":92},
   ...
 ]]
 ```
 
-* Get 100 latest sample tweets that mention "zika".
 
-```json
-{
-  "dataset": "twitter.ds_tweet",
-  "filter": [{
-    "field": "text",
-    "relation": "contains",
-    "values": [ "zika"]
-  }],
-  "select" : {
-    "order" : [ "-create_at"],
-    "limit": 100,
-    "offset" : 0,
-    "field": ["create_at", "id"]
-  }
-}
-```
 
-The expected results are as following:
-
-```
-[[
- {"create_at":"2016-10-04T10:00:17.000Z","id":783351045829357568},
- {"create_at":"2016-09-09T10:00:28.000Z","id":774291393749643264},
- {"create_at":"2016-09-09T10:00:08.000Z","id":774291307858722820},
- ...
-]]
-```
-
-### Request options
+## Advanced Query Options
 
 Cloudberry supports automatic query-slicing on the `timeField`. The front-end can specify a response time limit for each
 "small query" to get the results progressively.
