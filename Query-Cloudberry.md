@@ -103,10 +103,10 @@ Here are some examples as following.
   "filter": [{
     "field": "text",
     "relation": "contains",
-    "values": [ "hurricane"]
+    "values": ["hurricane"]
   }],
   "select" : {
-    "order" : [ "-create_at"],
+    "order" : ["-create_at"],
     "limit": 100,
     "offset" : 0,
     "field": ["create_at", "id"]
@@ -136,12 +136,12 @@ Expected results are as following:
     {
       "field": "create_at",
       "relation": "inRange",
-      "values": [ "2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
+      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
     },
     {
       "field": "text",
       "relation": "contains",
-      "values": [ "hurricane", "florence" ]
+      "values": ["hurricane", "florence"]
     }
   ],
   "group": {
@@ -197,10 +197,10 @@ Expected results are as following:
   {
     "field": "text",
     "relation": "contains",
-    "values": [ "hurricane"]
+    "values": ["hurricane"]
   }
   ],
-  "unnest" : [{ "hashtags": "tag"}],
+  "unnest" : [{"hashtags": "tag"}],
   "group": {
     "by": [
       { "field": "tag" }
@@ -216,7 +216,7 @@ Expected results are as following:
     ]
   },
   "select" : {
-    "order" : [ "-count"],
+    "order" : ["-count"],
     "limit": 10,
     "offset" : 0
   }
@@ -238,82 +238,99 @@ Expected results are as following:
 
 ## Advanced Query Options
 
-Cloudberry supports automatic query-slicing on the `timeField`. The front-end can specify a response time limit for each
-"small query" to get the results progressively.
+### Query slicing
+Cloudberry supports automatic query-slicing on the `timeField`. The front-end application or user can specify a response time limit (ms) for each "small query" to get the results progressively.
 
 ```json
 {
  ...
  "option":{
-   "sliceMillis": 2000  
+   "sliceMillis": 300
  }
 }
 ```
 
-For example, the following query asks the top-10 hashtags with an option to accept an updated results every 200ms.
+For example, the following query asks for the per-state and per-day count of tweets that contain "hurricane" and "florence" in 2018, with an option to accept an updated results every 300ms.
 
 ```json
 {
-    "dataset": "twitter.ds_tweet",
-    "filter": [{
-        "field": "text",
-        "relation": "contains",
-        "values": ["zika"]
-    }],
-    "unnest": [{
-        "hashtags": "tag"
-    }],
-    "group": {
-        "by": [{
-            "field": "tag"
-        }],
-        "aggregate": [{
-            "field": "*",
-            "apply": {
-                "name": "count"
-            },
-            "as": "count"
-        }]
+  "dataset": "twitter.ds_tweet",
+  "filter": [
+    {
+      "field": "create_at",
+      "relation": "inRange",
+      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
     },
-    "select": {
-        "order": ["-count"],
-        "limit": 10,
-        "offset": 0
-    },
-    "option": {
-        "sliceMillis": 200
+    {
+      "field": "text",
+      "relation": "contains",
+      "values": ["hurricane", "florence"]
     }
+  ],
+  "group": {
+    "by": [
+        {
+          "field": "geo_tag.stateID",
+          "as": "state"
+        },
+        {
+          "field": "create_at",
+          "apply": {
+            "name": "interval",
+            "args": {
+              "unit": "day"
+            }
+          },
+          "as": "day"
+        }
+      ],
+    "aggregate": [
+      {
+        "field": "*",
+        "apply": {
+          "name": "count"
+        },
+        "as": "count"
+      }
+      ]
+  },
+  "option": {
+    "sliceMillis": 300
+  }
 }
 ```
 
-There will be a stream of results return from Cloudberry as following:
+There will be a stream of results returned from Cloudberry as following:
 
 ```
-[[{"tag":"Zika","count":3},{"tag":"ColdWater","count":1},{"tag":"Croatia","count":1}, ... ]]
-[[{"tag":"Zika","count":4},{"tag":"Croatia","count":1},{"tag":"OperativoNU","count":1}, ... ]]
-[[{"tag":"trndnl","count":6},{"tag":"Zika","count":4},{"tag":"ProjectHomeLouisDay","count":1}, ... ]]
-...
+{"value":[[{"state":34,"day":"2018-12-29T00:00:00.000Z","count":1}]],"timeInterval":{"start":1546041600000,"end":1546214400000}}
+{"value":[[{"state":34,"day":"2018-12-29T00:00:00.000Z","count":1}]],"timeInterval":{"start":1545696000000,"end":1546214400000}}
+{"value":[[{"state":48,"day":"2018-01-03T00:00:00.000Z","count":1},
+           {"state":36,"day":"2018-08-26T00:00:00.000Z","count":1},
+           {"state":36,"day":"2018-08-06T00:00:00.000Z","count":1}
+            ...
+          ]],"timeInterval":{"start":1514764800000,"end":1546214400000}}
 ```
 
-#### Format of multiple requests
+### Batch of Queries
 
-Sometimes the front-end wants to slice multiple queries simultaneously so that it can show multiple consistent results.
+Sometimes the front-end application wants to slice a set of queries simultaneously so that results of different queries are consistent in semantics. 
+
 In this case, it can wrap the queries inside the `batch` field and specify only one `option` field.
 
 ```json
 {
   "batch" : [
-    { request1 },
-    { request2 }
+    { query#1 },
+    { query#2 }
   ],
   "option" : {
-    "sliceMillis": 2000  
+    "sliceMillis": 300
   }
 }
 ```
 
-E.g., the following query shows an `batch` example that asks the by-state count and the top-10 hashtags and these two
-queries should be sliced synchronized.
+E.g., the following query shows a `batch` example that asks for the per-state per-day count and the top-10 hashtags with keyword "hurricane" and these two queries should be sliced synchronously.
 
 ```json
 {
@@ -322,25 +339,26 @@ queries should be sliced synchronized.
         "filter": [{
             "field": "create_at",
             "relation": "inRange",
-            "values": ["2016-01-01T00:00:00.000Z", "2016-12-31T00:00:00.000Z"]
+            "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
         }, {
             "field": "text",
             "relation": "contains",
-            "values": ["zika", "virus"]
+            "values": ["hurricane"]
         }],
         "group": {
             "by": [{
                 "field": "geo_tag.stateID",
                 "as": "state"
-            }, {
+            },
+            {
                 "field": "create_at",
                 "apply": {
                     "name": "interval",
                     "args": {
-                        "unit": "hour"
+                        "unit": "day"
                     }
                 },
-                "as": "hour"
+                "as": "day"
             }],
             "aggregate": [{
                 "field": "*",
@@ -355,7 +373,7 @@ queries should be sliced synchronized.
         "filter": [{
             "field": "text",
             "relation": "contains",
-            "values": ["zika"]
+            "values": ["hurricane"]
         }],
         "unnest": [{
             "hashtags": "tag"
@@ -379,7 +397,7 @@ queries should be sliced synchronized.
         }
     }],
     "option": {
-        "sliceMillis": 200
+        "sliceMillis": 300
     }
 }
 ```
@@ -387,21 +405,24 @@ queries should be sliced synchronized.
 The response is as following:
 
 ```
-[
-  [ {"state":6,"hour":"2016-08-05T10:00:00.000Z","count":1}, {"state":12,"hour":"2016-07-26T10:00:00.000Z","count":1}, ...],
-  [ {"tag":"trndnl","count":6},{"tag":"Zika","count":5},{"tag":"ColdWater","count":1}, ...]
-]
-[
-  [ {"state":72,"hour":"2016-05-06T10:00:00.000Z","count":1},{"state":48,"hour":"2016-09-09T10:00:00.000Z","count":2}, ...],
-  [ {"tag":"trndnl","count":6},{"tag":"Zika","count":6},{"tag":"Croatia","count":1}, ...]
-]
+{"value":[[],[]],"timeInterval":{"start":1565324448022,"end":1565497248022}}
+{"value":[[],[]],"timeInterval":{"start":1565086848022,"end":1565497248022}}
+{"value":[
+           [{"state":15,"day":"2018-09-19T00:00:00.000Z","count":1},
+            {"state":48,"day":"2018-01-03T00:00:00.000Z","count":1},
+             ...],
+           [{"tag":"Hurricane","count":102},
+            {"tag":"hurricane","count":92},
+            ...]
+         ],"timeInterval":{"start":1514764800000,"end":1565497248022}}
 ...
 ```
 
-#### Transform response format
+### Transform Response Format
 
-The front end can **optionally** add a "transform" operation in JSON request to define the post-processing operations. 
-For example, front-ends can define a `wrap` operation to wrap the whole response in a key-value pair JSON object in which the `key` is pre-defined. The following request asks the Cloudberry to wrap the result in the value with the key of `sample`:
+The front-end application can **optionally** add a "transform" operation in JSON query to define the post-processing operations. 
+
+For example, it can define a `wrap` operation to wrap the whole response in a key-value pair JSON object in which the `key` is pre-defined. The following query asks the Cloudberry to wrap the result in the value with the key of `sample`:
 
 ```
 {
@@ -409,16 +430,16 @@ For example, front-ends can define a `wrap` operation to wrap the whole response
   "filter": [{
     "field": "text",
     "relation": "contains",
-    "values": [ "zika"]
+    "values": ["hurricane"]
   }],
   "select" : {
     "order" : [ "-create_at"],
     "limit": 100,
     "offset" : 0,
     "field": ["create_at", "id"]
-  }
+  },
   "transform" : {
-    "warp": {
+    "wrap": {
       "key": "sample"
     }
   }
@@ -431,18 +452,11 @@ The response is as below:
 {
   "key":"sample",
   "value":[[
-    {"create_at":"2016-10-04T10:00:17.000Z","id":783351045829357568,"user.id":439304013},
-    {"create_at":"2016-09-09T10:00:28.000Z","id":774291393749643264,"user.id":2870762297},
-    {"create_at":"2016-09-09T10:00:08.000Z","id":774291307858722820,"user.id":2870783428},
-    {"create_at":"2016-09-07T10:00:15.000Z","id":773566563895042049,"user.id":2870762297},
-    {"create_at":"2016-09-06T10:39:19.000Z","id":773214008237318144,"user.id":3783815248},
-    {"create_at":"2016-08-31T10:00:24.000Z","id":771029887025090560,"user.id":2866011003},
-    {"create_at":"2016-08-25T10:00:07.000Z","id":768855489073455104,"user.id":115230811},
-    {"create_at":"2016-08-19T10:00:36.000Z","id":766681282453594112,"user.id":254059750},
-    {"create_at":"2016-08-09T10:00:35.000Z","id":763057397464043521,"user.id":383512034},
-    {"create_at":"2016-08-08T10:00:29.000Z","id":762694985355436032,"user.id":518129224}
+    {"create_at":"2019-05-16T17:00:17.000Z","id":1129069066373799936},
+    {"create_at":"2019-05-14T21:34:07.000Z","id":1128413203938127873},
+    {"create_at":"2019-05-14T16:12:34.000Z","id":1128332285806354438},
+    ...
   ]]
 }
 ```
-
-`wrap` transformation is often preferable when the front-end send many different requests in the same WebSocket interface. 
+**Note**: `wrap` transformation is only effective for `WebSocket` end-point, since multiple queries' results are transferred within the same channel, and front-end application needs to differentiate them, while `HTTP` end-point has no such problem.
