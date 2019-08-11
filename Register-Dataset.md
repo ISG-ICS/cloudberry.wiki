@@ -89,8 +89,12 @@ Cloudberry supports the following pre-defined functions for different data types
 The front-end application can send the ddl JSON file to Cloudberry `/admin/register` path by using `POST` HTTP method.
 E.g., we can register the previous ddl using the following command line:
 
-```
+```bash
 curl -X POST -H "Content-Type: application/json" -d @JSON_FILE_NAME http://localhost:9000/admin/register
 ```
+
+You can access the following url to check all datasets' schema that successfully registered in Cloudberry.
+
+`http://localhost:9000/`
 
 Now you have the dataset registered to Cloudberry, you can move on to [Query Cloudberry](https://github.com/ISG-ICS/cloudberry/wiki/query-cloudberry).
