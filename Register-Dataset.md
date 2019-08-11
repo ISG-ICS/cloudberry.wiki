@@ -90,7 +90,7 @@ The front-end application can send the ddl JSON file to Cloudberry `/admin/regis
 E.g., we can register the previous ddl using the following command line:
 
 ```
-curl -XPOST -d @JSON_FILE_NAME http://localhost:9000/admin/register
+curl -X POST -H "Content-Type: application/json" -d @JSON_FILE_NAME http://localhost:9000/admin/register
 ```
 
 Now you have the dataset registered to Cloudberry, you can move on to [Query Cloudberry](https://github.com/ISG-ICS/cloudberry/wiki/query-cloudberry).
