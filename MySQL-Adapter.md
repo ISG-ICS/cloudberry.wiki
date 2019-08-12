@@ -1,4 +1,4 @@
-# **MySqlDB**
+# MySql Adapter
 
 ## System's Logic & Quick Start:
 
