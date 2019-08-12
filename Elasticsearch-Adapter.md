@@ -1,4 +1,4 @@
-# Quick Start for Elasticsearch Adapter
+# Elasticsearch Adapter
 
 This page includes instructions on how to use Elasticsearch and Cloudberry to setup a small instance of TwitterMap on a local machine.
 
