@@ -2,8 +2,6 @@
 
 ## Quick Start:
 
-The logic & quick start steps for SQL databases are alike, the details can be seen in MySQL's part
-
 - **Step 1**: insert data into MySQL
   ```
   ~/> cd ~/cloudberry/examples/twittermap
