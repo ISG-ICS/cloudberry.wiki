@@ -21,11 +21,28 @@ This module is the entry point to the client. It sets up the web server that wra
 * ## public
     The frontend resource folder. Please read the [frontend documentation](https://github.com/ISG-ICS/cloudberry/wiki/Frontend). 
 # `Zion`
-`Zion` contains the kernel of the middleware work. It is composed of the following packages: 
+`Zion` contains the kernel of the middleware work. It is composed of the following general components: 
+* ## Request Parses
+    Would parse the incoming request and forward it to the query planner
+* ## Query Planner
+    Responsible for query rewriting depending on the given views information. If there is an appropriate view, the original query will be split into multiple queries to ask different datasets. After all results come back, the Query Planner will merge the results from all queries and return to the client.
+    Not every query can find an appropriate view, especially at the beginning when the system just started. In this case, instead of waiting for the entire query result, Cloudberry can return a serials of partial results as a streaming fashion in a steady pace. It splits the query into a serials of mini-queries. The selectivity of each mini-query is adapted based on the query performance so that each mini-query is guaranteed to finish within a short time limit.
+![Query Slices](https://docs.google.com/drawings/d/e/2PACX-1vTA1hsumZP9hL1pXjwmfrxAVDuyPUw3xKwSjowKd7kSlgl8md6HlUrPdzeXDthjTDuuriIVS3e3vO83/pub?w=960&h=720)
+* ## Data Manager
+    This component deals with all data related modules including Metadata manager, View manager, and Datastore manager.
+
+Datastore and Metadata managers are mainly for mapping data format and registering the data
+![Data Store](https://docs.google.com/drawings/d/e/2PACX-1vTIv6do6AO1Cx7esBh6-biQl7zMUqr1Ux4c_wgXOK7-rxCFDAWBadool8kTfj5jjyh2qnmPRsJHeo56/pub?w=960&h=720)
+To speed up the query results, views are periodically updated and utilized if available to answer queries
+![View Manager](https://docs.google.com/drawings/d/e/2PACX-1vSbjOEQkh7AKZDf4hmUjbT49agvsXv8ZUbU5qkz3cAYj9kz2eVK3C-81DlUTLYZkFqwcpKyqNAQ4qBc/pub?w=960&h=720)
+* ## Database Adapter
+    Cloudberry maintains an adapter for each datatabase for different languages and connections.
+
+### Below are the detailed packages of `Zion` in code base
 * ## actor
     It has many types of actors to handle all the workflows.
     * ### BerryClient
-        Each web connection creates one `BerryClient` that utilizes the `JSONParser` and `QueryPlanner` to get a group of AQLs for `DataSetAgent` to execute. It also takes care of the slicing logic by updating the `state` of the actor.
+        Each web connection creates one `BerryClient` that utilizes the `JSONParser` to get a group of AQLs for `DataSetAgent` to execute.
     * ### DataSetAgent
         Each AsterixDB dataset is connected to one unique `DataSetAgent`. It runs AQLs queries and updates on that dataset. The uniqueness guarantees the `read` and `update` consistency. 
     * ### DataStoreManager
