@@ -152,3 +152,7 @@ $ sbt "project web" "run 9001"
 #### Step 2.5: Open a browser to access [http://localhost:9001](http://localhost:9001) to see the TwitterMap frontend. The first time you open the page, it could take up to several minutes (depending on your machine’s speed) to show the following Web page:
 
 (Note: Firefox users have to go to `about:config` and change `privacy.trackingprotection.enabled` to `false`)
+
+![twittermap-screen](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/quick-start-guide-screenshot-1024x564.png)
+
+**Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
