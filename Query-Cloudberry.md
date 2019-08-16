@@ -80,7 +80,7 @@ Query format of `Websocket` end-point is the same as HTTP `POST` end-point, and 
 A query is composed of the following parameters:
 
 * **Dataset** : the dataset to query on.
-* **Unnest** : to flatten a record based on the nested `Bag` attribute to generate multiple records. (Only useful for semi-structured databases, e.g. AsterixDB.)
+* **Unnest** : (optional) to flatten a record based on the nested `Bag` attribute to generate multiple records. (Only useful for semi-structured databases, e.g. AsterixDB.)
 * **Filter** : a set of selection predicates.
 * **Group** :
   * **by** : to specify the `group by` fields.
