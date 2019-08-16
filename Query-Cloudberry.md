@@ -84,7 +84,8 @@ A query is composed of the following parameters:
 * **Filter** : a set of selection predicates.
 * **Group** :
   * **by** : to specify the `group by` fields.
-  * **aggregate**: to specify the aggregation functions to apply, including `count`, `sum`, `min`, `max` and `avg`.
+  * **aggregate** : to specify the aggregation functions to apply, including `count`, `sum`, `min`, `max` and `avg`.
+  * **lookup** : (optional) to specify a lookup operation, similar to `join` operator in SQL, for some filed as `joinKey` equi-join a different dataset on `lookupKey`, and return `select` fields.
 * **Select**: 
   * **field** : a set of fields that should be returned.
   * **order** : to specify the `order by` fields. 
