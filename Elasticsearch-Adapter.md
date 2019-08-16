@@ -185,51 +185,33 @@ with open("sample.json", "r") as f, open("twitter.json", "w") as g:
 python prepareDataForElastic.py
 ```
 
- * Move `twitter.json` to the elasticsearch directory: `~/elasticsearch`
+ * Move `twitter.json` to the elasticsearch directory: `~/elasticsearch-6.7.2/`
 
 
 #### Step 4.2: **Under the elasticsearch directory**, run the following commands to ingest data
 
 * `curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter.json"`
 
-## Step 5: Change configuration of Cloudberry & Twittermap
+## Step 5: Configure Cloudberry
 
-#### Step 5.1: Change Cloudberry's configuration
+Edit file: `cloudberry/cloudberry/neo/conf/application.conf`
 
-Edit file: `/cloudberry/cloudberry/neo/conf/application.conf` using text editor.
-
-##### Step 5.1.1: Comment line 89 and 96, which are the asterixDB configurations
+##### Step 5.1: Comment line 89 and 96, which are the asterixDB configurations
 
 * line 89: `asterixdb.url = "http://localhost:19002/query/service"`
 
 * line 96: `asterixdb.lang = SQLPP`
 
-##### Step 5.1.2: Uncomment line 93 and 101, which are the elasticsearch configurations
+##### Step 5.2: Uncomment line 93 and 101, which are the elasticsearch configurations
 
 * line 93: `#elasticsearch.url = "http://localhost:9200"`
 
 * line 101: `#asterixdb.lang = elasticsearch`
 
-##### Step 5.1.3: Update line 86 and line 87
+##### Step 5.3: Update line 86 and line 87, tune `DRUM` parameters to be more friendly to ElasticSearch
 
 * line 86: `berry.firstquery.gap = "60 days"`
 
 * line 87: `berry.query.gap = "180 days"`
-
-#### Step 5.2: Change Twittermap's configuration
-
-Edit file: `cloudberry/examples/twittermap/web/conf/application.conf` using text editor.
-
-##### Step 5.2.1: Change start date and end date corresponding to the sample data at line 94 & line 96:
-
-* line 94: `startDate = "2016-01-01T00:00:00.000"`
-
-* line 96: `endDate = "2017-05-05T00:00:11.000"`
-
-##### Step 5.2.2: Change the time range predicate of heatmap and pinmap query corresponding to the sample data
-
-* line 123: `heatmap.samplingDayRange = 490`
-
-* line 133: `pinmap.samplingDayRange = 490`
 
 ***Now you can start Cloudberry and Twittermap as normal!***
