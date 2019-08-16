@@ -161,8 +161,14 @@ curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/jso
 ## Step 4: Insert data
 
 #### Step 4.1: Prepare data
+ * Download the synthetic sample tweets (about 100K) data into `cloudberry/examples/twittermap/script/` path:
 
- * Unzip `sample.json.zip` under `cloudberr/examples/twittermap/script/`
+**(Note: this file is `sample.json.zip`, different from the `sample.adm.gz` file in Quick Start tutorial)**
+```bash
+wget http://cloudberry.ics.uci.edu/img/sample.json.zip
+```
+
+ * Unzip `sample.json.zip` under `cloudberry/examples/twittermap/script/`
 ```bash
 unzip sample.json.zip
 ```
