@@ -162,9 +162,9 @@ curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/jso
 
 #### Step 4.1: Prepare data
 
- * Gunzip `sample.json.gz` under `cloudberr/examples/twittermap/script/`
+ * Unzip `sample.json.zip` under `cloudberr/examples/twittermap/script/`
 ```bash
-gunzip sample.json.gz
+unzip sample.json.zip
 ```
 
  * Create `prepareDataForElastic.py` file, copy the following content into it and save it
