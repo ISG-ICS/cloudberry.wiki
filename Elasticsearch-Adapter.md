@@ -174,27 +174,46 @@ unzip sample.json.zip
 from collections import OrderedDict
 import json
 
-with open("sample.json", "r") as f, open("twitter.json", "w") as g:
+i = 0
+count = 0
+with open("sample.json", "r") as f:
+        buffer = []
         for line in f:
+                count += 1
                 data = json.loads(line, object_pairs_hook=OrderedDict)
-                g.write("{\"index\":{\"_id\":\"" + str(data["id"]) + "\"}}\n")
-                data["create_at"] = ("T").join((data["create_at"] + "-0800").split())
-                g.write(json.dumps(data) + "\n")
+                buffer.append("{\"index\":{\"_id\":\"" + str(data["id"]) + "\"}}\n")
+                data["create_at"] = ("T").join((data["create_at"][:-1] + "-0800").split())
+                data["user"]["create_at"] = data["user"]["create_at"] + "T00:00:00.000-0800"
+                buffer.append(json.dumps(data) + "\n")
+                if count == 40000:
+                        with open("twitter-" + str(i) + ".json", "w") as g:
+                                file = ("".join(buffer)).encode("utf-8")
+                                g.write(file)
+                        buffer = []
+                        count = 0
+                        i += 1
+        if count > 0:
+                with open("twitter-" + str(i) + ".json", "w") as g:
+                        file = ("".join(buffer)).encode("utf-8")
+                        g.write(file)
 ```
  * Save `prepareDataForElastic.py` file
 
- * Convert the `sample.json` file into `twitter.json` file by running `prepareDataForElastic.py`
+ * Convert the `sample.json` file into `twitter-i.json` files by running `prepareDataForElastic.py`
 ```bash
 python prepareDataForElastic.py
 ```
 
- * Move `twitter.json` to the elasticsearch directory: `~/elasticsearch-6.7.2/`
+#### Step 4.2: Ingest data into ElasticSearch
 
-
-#### Step 4.2: **Under the elasticsearch directory**, run the following commands to ingest data
+After `Step 4.1`, there will be 3 files (`twitter-0.json`, `twitter-1.json` and `twitter-2.json`) under `twittermap/script` path, run the following 3 commands to ingest them into ElasticSearch.
 
 ```bash
-curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter.json"
+curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter-0.json"
+
+curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter-1.json"
+
+curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter-2.json"
 ```
 
 ## Step 5: Configure Cloudberry
