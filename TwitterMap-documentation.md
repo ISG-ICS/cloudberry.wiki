@@ -241,8 +241,7 @@ An experimental demo to let each state clickable.
 
 # AsterixDB Feed
 
-
-### ![DataFlow](https://docs.google.com/drawings/d/14QdqlOAkhEyfM6-n3aFrQzvOVkGw51w7Wg6DgluAniE/pub?w=960&h=720)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQg9brkLMlOZccqPFB_YHZ915ZNbf6EIiCQjSItt4ZWD7_6bj7D7btvKeXaTgGhYhzA8HjWXqT_Ykl6/pub?w=742&amp;h=417">
 
 To use AsterixDB’s data feed, we need to open a socket using AQL to listen to connections. Example AQL, see cloudberry/noah/src/main/resources/aql/feed.aql. 
 Then create a socketAdapterClient to connect to AsterixDB’s socket and send records to AsterixDB through the socket. 
