@@ -168,6 +168,11 @@ unzip sample.json.zip
 ```
 
  * Create `prepareDataForElastic.py` file, copy the following content into it and save it
+Create file
+```bash
+vi prepareDataForElastic.py
+```
+Copy the following content
 ```python
 from collections import OrderedDict
 import json
@@ -179,6 +184,7 @@ with open("sample.json", "r") as f, open("twitter.json", "w") as g:
                 data["create_at"] = ("T").join((data["create_at"] + "-0800").split())
                 g.write(json.dumps(data) + "\n")
 ```
+Save file
 
  * Convert the `sample.json` file into `twitter.json` file by running `prepareDataForElastic.py`
 ```bash
