@@ -160,7 +160,32 @@ curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/jso
 
 ## Step 4: Insert data
 
-#### Step 4.1: Move the data file: `twitter.json` to the elasticsearch directory: `~/elasticsearch`
+#### Step 4.1: Prepare data
+
+ * Gunzip `sample.json.gz` under `cloudberr/examples/twittermap/script/`
+```bash
+gunzip sample.json.gz
+```
+
+ * Create `prepareDataForElastic.py` file, copy the following content into it and save it
+```python
+from collections import OrderedDict
+import json
+
+with open("sample.json", "r") as f, open("twitter.json", "w") as g:
+        for line in f:
+                data = json.loads(line, object_pairs_hook=OrderedDict)
+                g.write("{\"index\":{\"_id\":\"" + str(data["id"]) + "\"}}\n")
+                data["create_at"] = ("T").join((data["create_at"] + "-0800").split())
+                g.write(json.dumps(data) + "\n")
+```
+
+ * Convert the `sample.json` file into `twitter.json` file by running `prepareDataForElastic.py`
+```bash
+python prepareDataForElastic.py
+```
+
+ * Move `twitter.json` to the elasticsearch directory: `~/elasticsearch`
 
 
 #### Step 4.2: **Under the elasticsearch directory**, run the following commands to ingest data
