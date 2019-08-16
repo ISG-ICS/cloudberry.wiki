@@ -52,7 +52,7 @@ $ jps
 #### Step 1.7: Open the AsterixDB Web interface at [http://localhost:19001](http://localhost:19001) and issue the following query to see the AsterixDB instance is running.
 
 #### Query:
-```bash
+```sql
 select * from Metadata.`Dataverse`;
 ````
 #### Expected result:
