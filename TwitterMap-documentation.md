@@ -1,5 +1,7 @@
 # TwitterMap
-![Twittermap Architecture](https://docs.google.com/drawings/d/e/2PACX-1vSGpKWeM7Xlq5NazAxyJoHkTEqAFsGDSdEHTIuFfM18THz02HLdR-JUFbRlOn-ugT2bZ8CHf40_uVst/pub?w=960&h=720)
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vS0LQK52aBhmxRmyGtcmmNS1_QFjbOQfuvTFfXgnkWgFl_oR3oKH0G3U8XMYlb03BJ0ew9gR-tiF9hx/pub?w=729&amp;h=359">
+
 Twittermap has three components
 * ## `Gnosis`
     Resolves the geolocation of tweets from raw json files in `twittermap/gnosis/src/main/resources/raw/`
