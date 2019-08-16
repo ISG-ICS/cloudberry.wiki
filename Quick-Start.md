@@ -118,7 +118,7 @@ $ sbt "project neo" "run"
 (1) Download the synthetic sample tweets (about 100K) data:
 ```bash
 ~/cloudberry> cd ../examples/twittermap/script/
-~/script> wget http://cloudberry.ics.uci.edu/img/sample.adm.gz -O sample.adm.gz
+~/script> wget http://cloudberry.ics.uci.edu/img/sample.adm.gz
 ```
 (2) Ingest the data into AsterixDB.
 ```bash
