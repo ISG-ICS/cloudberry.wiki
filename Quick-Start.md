@@ -1,4 +1,5 @@
-![Software Architecture](https://docs.google.com/drawings/d/e/2PACX-1vR6bM0pPVGPw9-k60a_Kj230vWQVnxiiEIRr7ajjLLlRuhWO_3HLLY9x5JMAECsg6ideBIFN7b3Rjmz/pub?w=2707&h=1386)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQ6S8p9fBMepAAEOKIVzlnVEdDlCbFkpTuopSQ4M076nEy2w21omOOTTheKwWg7NArExIrBYhrUvX3I/pub?w=729&amp;h=359">
+
 ## Setup Twittermap
 This page includes instructions on how to use Cloudberry and AsterixDB to setup a small instance of TwitterMap on a local machine. The following diagram illustrates its architecture: 
 ## System requirements:
