@@ -11,23 +11,23 @@ Follow these [instructions](https://www.scala-sbt.org/release/docs/Setup.html) t
 
 ## 1. Setup AsterixDB
 #### Step 1.1: Move to your home directory:
-```
+```bash
 $ cd ~
 ```
 #### Step 1.2: Download `asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip`:
-```
+```bash
 $ wget http://cloudberry.ics.uci.edu/img/asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip
 ```
 #### Step 1.3: Uncompress the file:
-```
+```bash
 $ unzip asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip
 ```
 #### Step 1.4: Move to `apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin` directory.
-```
+```bash
 $ cd apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
 ```
 #### Step 1.5: Execute `start-sample-cluster.sh` to start the sample instance. Wait until you see “INFO: Cluster started and is ACTIVE.” message.
-```
+```bash
 $ ./start-sample-cluster.sh 
 CLUSTERDIR=/home/x/apache-asterixdb-0.9.5-SNAPSHOT/opt/local 
 INSTALLDIR=/home/x/apache-asterixdb-0.9.5-SNAPSHOT/ 
@@ -40,7 +40,7 @@ INFO: Waiting up to 30 seconds for cluster 127.0.0.1:19002 to be available.
 INFO: Cluster started and is ACTIVE.
 ```
 #### Step 1.6: Execute `jps` to check one instance of “CCDriver” and two instances of “NCService” and “NCDriver” are running:
-```
+```bash
 $ jps 
 59264 NCService
 59280 NCDriver
@@ -52,39 +52,39 @@ $ jps
 #### Step 1.7: Open the AsterixDB Web interface at [http://localhost:19001](http://localhost:19001) and issue the following query to see the AsterixDB instance is running.
 
 #### Query:
-```
+```bash
 select * from Metadata.`Dataverse`;
 ````
 #### Expected result:
-```
+```bash
 { "Dataverse": { "DataverseName": "Default", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Wed Mar 07 16:13:37 PST 2018", "PendingOp":0}} 
 { "Dataverse": { "DataverseName": "Metadata", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Wed Mar 07 16:13:37 PST 2018", "PendingOp":0}}
 ```
 #### Note: When you want to stop AsterixDB, use the following command:
-```
+```bash
 $ cd ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin
 $ ./stop-sample-cluster.sh
 ```
 Next time when you want to start/stop your AsterixDB instance, use the following command.
-```
+```bash
 $ ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/start-sample-cluster.sh
 $ ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/stop-sample-cluster.sh
 ```
 ## 2. Setup Cloudberry and TwitterMap:
 #### Step 2.1: Clone the Cloudberry Github repository.
-```
+```bash
 ~> git clone https://github.com/ISG-ICS/cloudberry.git
 ```
 Suppose the repository is cloned to the folder ~/cloudberry.
 
 #### Step 2.2: Compile and run the Cloudberry server.
-```
+```bash
 ~/cloudberry> cd ~/cloudberry/cloudberry
 ~/cloudberry> sbt compile
 ~/cloudberry> sbt "project neo" "run"
 ```
 Note: if you see errors like the following:
-```
+```bash
 [ERROR] Failed to construct terminal; falling back to unsupported
 java.lang.NumberFormatException: For input string: "0x100"
 	at java.lang.NumberFormatException.forInputString(NumberFormatException.java:65)
@@ -99,7 +99,7 @@ Add `export TERM=xterm-color` to the top of `/usr/share/sbt/bin/sbt`.
 Now the errors above should be gone. And you can continue this guide. If this doesn’t solve the above errors, please refer to this discussion to try other [solutions](https://stackoverflow.com/questions/44317384/sbt-error-failed-to-construct-terminal-falling-back-to-unsupported)
 
 Wait until the shell prints the messages shown as following:
-```
+```bash
 $ sbt "project neo" "run"
 [info] Loading global plugins from /Users/white/.sbt/0.13/plugins
 [info] Loading project definition from /Users/white/cloudberry/cloudberry/project
@@ -116,17 +116,17 @@ $ sbt "project neo" "run"
 
 #### Open a new terminal window
 (1) Download the synthetic sample tweets (about 100K) data:
-```
+```bash
 ~/cloudberry> cd ../examples/twittermap/script/
 ~/script> wget http://cloudberry.ics.uci.edu/img/sample.adm.gz -O sample.adm.gz
 ```
 (2) Ingest the data into AsterixDB.
-```
+```bash
 ~/script> cd ..
 ~/twittermap> ./script/ingestAllTwitterToLocalCluster.sh
 ```
 When it finishes you should see the messages shown as following:
-```
+```bash
 Socket 127.0.0.1:10005 - # of ingested records: 260000
 Socket 127.0.0.1:10005 - # of total ingested records: 268497
 >>> # of ingested records: 268497 Elapsed (s) : 2 (m) : 0 record/sec : 134248.5
@@ -135,11 +135,11 @@ Socket 127.0.0.1:10005 - # of total ingested records: 268497
 Ingested city population dataset.
 ```
 #### Step 2.4: Start the TwitterMap Web server (in port 9001) by running the following command in another shell:
-```
+```bash
 ~/twittermap> sbt "project web" "run 9001"
 ```
 Wait until the shell prints the messages shown as following:
-```
+```bash
 $ sbt "project web" "run 9001"
 [info] Loading global plugins from /Users/white/.sbt/0.13/plugins
 ...
