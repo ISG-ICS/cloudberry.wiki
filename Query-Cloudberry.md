@@ -234,6 +234,74 @@ Expected results are as following:
 ]]
 ```
 
+### Example 4 - Lookup (Join)
+
+- **Get the per-state and per-day count of tweets that contain "hurricane" and "florence" in 2018 as well as the per-state population.**
+
+```json
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [
+    {
+      "field": "create_at",
+      "relation": "inRange",
+      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
+    },
+    {
+      "field": "text",
+      "relation": "contains",
+      "values": ["hurricane", "florence"]
+    }
+  ],
+  "group": {
+    "by": [
+        {
+          "field": "geo_tag.stateID",
+          "as": "state"
+        },
+        {
+          "field": "create_at",
+          "apply": {
+            "name": "interval",
+            "args": {
+              "unit": "day"
+            }
+          },
+          "as": "day"
+        }
+      ],
+    "aggregate": [
+      {
+        "field": "*",
+        "apply": {
+          "name": "count"
+        },
+        "as": "count"
+      }
+      ],
+    "lookup": [
+      {
+        "joinKey": ["state"],
+        "dataset": "twitter.dsStatePopulation",
+        "lookupKey": ["stateID"],
+        "select": ["population"],
+        "as": ["population"]
+      }
+      ]
+  }
+}
+```
+
+Expected results are as following:
+
+```json
+[[
+    {"state":9,"day":"2018-07-05T00:00:00.000Z","count":1,"population":3576452},
+    {"state":12,"day":"2018-09-08T00:00:00.000Z","count":1,"population":20612439},
+    {"state":12,"day":"2018-12-16T00:00:00.000Z","count":1,"population":20612439},
+    ...
+]]
+```
 
 
 ## Advanced Query Options
