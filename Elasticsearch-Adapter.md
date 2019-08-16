@@ -42,7 +42,7 @@ There are 1 index and 1 index template to create:
 
 #### Step 3.1: Create twitter.ds_tweet
 
-```
+```bash
 curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json' -d'
 {
     "mappings" : {
@@ -101,7 +101,7 @@ curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json
 
 #### Step 3.2: Create template for view table
 
-```
+```bash
 curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/json' -d'
 {
     "index_patterns": ["twitter.ds_tweet_*"],
@@ -193,7 +193,9 @@ python prepareDataForElastic.py
 
 #### Step 4.2: **Under the elasticsearch directory**, run the following commands to ingest data
 
-* `curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter.json"`
+```bash
+curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter.json"
+```
 
 ## Step 5: Configure Cloudberry
 
