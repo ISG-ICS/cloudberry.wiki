@@ -53,14 +53,13 @@ To speed up the query results, views are periodically updated and utilized if av
     The object model codes
     * ### datastore
         It defines the interface of the datastore related query model.
-    * ### imple
+    * ### impl
         * `AQLGenerator`: It parses a Query by calling `generate` function that generates a correspondent AQL query with some syntax validation. It uses `AQLFuncVisitor` util to handle functions such as relation functions(e.g., contains, in) and aggregation functions(e.g., count, min, max). [Reference 3][AsterixDB doc (AQL language)]
-        * `JSONParser`: It parses a given Query to a JSON record. In addition, because query is part of the `DataSetInfo` which requires to be serialized and deserialized to and from AsterixDB, we also implement the write interface which can convert a Query back to a JSONRecord. [Reference 1][JSON Serializer / Deserializer][, 2][Query Model Doc]
-        * `DataSetInfo`: It is the dataset metadata that contains Schema, CreateQuery(if it is a view), statistical information(e.g., creation time, update time, cardinality). We implemented the corresponding JSON Formater to serialize/deserialize a DataSetInfo to/from a JSONRecord, so it can be stored into AsterixDB. [Reference 1][JSON Serializer / Deserializer][, 2][Query Model Doc]
+        * `JSONParser`: It parses a given Query to a JSON record. In addition, because query is part of the `DataSetInfo` which requires to be serialized and deserialized to and from AsterixDB, we also implement the write interface which can convert a Query back to a JSONRecord. [Reference 1](https://www.playframework.com/documentation/2.5.x/ScalaJsonCombinators#JSON-Reads/Writes/Format-Combinators), [2][Query Model Doc]
+        * `DataSetInfo`: It is the dataset metadata that contains Schema, CreateQuery(if it is a view), statistical information(e.g., creation time, update time, cardinality). We implemented the corresponding JSON Formater to serialize/deserialize a DataSetInfo to/from a JSONRecord, so it can be stored into AsterixDB. [Reference 1](https://www.playframework.com/documentation/2.5.x/ScalaJsonCombinators#JSON-Reads/Writes/Format-Combinators), [2][Query Model Doc]
     * ### schema
         Schema model: Query, Schema, Functions types. [Reference 2][Query Model Doc]
 
-[JSON Serializer / Deserializer]: [https://www.playframework.com/documentation/2.5.x/ScalaJsonCombinators#JSON-Reads/Writes/Format-Combinators]
 [Query Model Doc]: https://docs.google.com/document/d/1-xTBxdIg_y_nHMpztZdEG3i_IOpeKhwIT6UQJVDL0UM/edit?usp=sharing
 [AsterixDB doc (AQL language)]: https://ci.apache.org/projects/asterixdb/aql/manual.html
 [Test cases]: https://twitter.github.io/scala_school/specs.html
