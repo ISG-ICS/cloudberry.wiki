@@ -1,7 +1,6 @@
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vQ6S8p9fBMepAAEOKIVzlnVEdDlCbFkpTuopSQ4M076nEy2w21omOOTTheKwWg7NArExIrBYhrUvX3I/pub?w=729&amp;h=359">
-
 ## Setup Twittermap
 This page includes instructions on how to use Cloudberry and AsterixDB to setup a small instance of TwitterMap on a local machine. The following diagram illustrates its architecture: 
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQ6S8p9fBMepAAEOKIVzlnVEdDlCbFkpTuopSQ4M076nEy2w21omOOTTheKwWg7NArExIrBYhrUvX3I/pub?w=729&amp;h=359">
 ## System requirements:
 * Linux or Mac
 * At least 4GB memory
@@ -9,27 +8,28 @@ This page includes instructions on how to use Cloudberry and AsterixDB to setup 
 
 ## 0. Install Java and sbt
 Follow these [instructions](https://www.scala-sbt.org/release/docs/Setup.html) to install `Java` and `sbt`.
+Create a folder **quick-start** under any directory
 
 ## 1. Setup AsterixDB
 #### Step 1.1: Move to your home directory:
 ```bash
-$ cd ~
+cd quick-start
 ```
 #### Step 1.2: Download `asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip`:
 ```bash
-$ wget http://cloudberry.ics.uci.edu/img/asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip
+wget http://cloudberry.ics.uci.edu/img/asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip
 ```
 #### Step 1.3: Uncompress the file:
 ```bash
-$ unzip asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip
+unzip asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip
 ```
 #### Step 1.4: Move to `apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin` directory.
 ```bash
-$ cd apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
+cd apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
 ```
 #### Step 1.5: Execute `start-sample-cluster.sh` to start the sample instance. Wait until you see “INFO: Cluster started and is ACTIVE.” message.
 ```bash
-$ ./start-sample-cluster.sh 
+./start-sample-cluster.sh 
 CLUSTERDIR=/home/x/apache-asterixdb-0.9.5-SNAPSHOT/opt/local 
 INSTALLDIR=/home/x/apache-asterixdb-0.9.5-SNAPSHOT/ 
 LOGSDIR=/home/x/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/logs
@@ -42,7 +42,6 @@ INFO: Cluster started and is ACTIVE.
 ```
 #### Step 1.6: Execute `jps` to check one instance of “CCDriver” and two instances of “NCService” and “NCDriver” are running:
 ```bash
-$ jps 
 59264 NCService
 59280 NCDriver
 59265 CCDriver
@@ -61,28 +60,19 @@ select * from Metadata.`Dataverse`;
 { "Dataverse": { "DataverseName": "Default", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Wed Mar 07 16:13:37 PST 2018", "PendingOp":0}} 
 { "Dataverse": { "DataverseName": "Metadata", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Wed Mar 07 16:13:37 PST 2018", "PendingOp":0}}
 ```
-#### Note: When you want to stop AsterixDB, use the following command:
-```bash
-$ cd ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin
-$ ./stop-sample-cluster.sh
-```
-Next time when you want to start/stop your AsterixDB instance, use the following command.
-```bash
-$ ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/start-sample-cluster.sh
-$ ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/stop-sample-cluster.sh
-```
 ## 2. Setup Cloudberry and TwitterMap:
-#### Step 2.1: Clone the Cloudberry Github repository.
+#### Step 2.1: Clone the Cloudberry Github repository in a new terminal window.
 ```bash
-~> git clone https://github.com/ISG-ICS/cloudberry.git
+cd quick-start
+git clone https://github.com/ISG-ICS/cloudberry.git
 ```
 Suppose the repository is cloned to the folder ~/cloudberry.
 
 #### Step 2.2: Compile and run the Cloudberry server.
 ```bash
-~/cloudberry> cd ~/cloudberry/cloudberry
-~/cloudberry> sbt compile
-~/cloudberry> sbt "project neo" "run"
+cd quick-start/cloudberry/cloudberry
+sbt compile
+sbt "project neo" "run"
 ```
 Note: if you see errors like the following:
 ```bash
@@ -101,7 +91,7 @@ Now the errors above should be gone. And you can continue this guide. If this do
 
 Wait until the shell prints the messages shown as following:
 ```bash
-$ sbt "project neo" "run"
+sbt "project neo" "run"
 [info] Loading global plugins from /Users/white/.sbt/0.13/plugins
 [info] Loading project definition from /Users/white/cloudberry/cloudberry/project
 [info] Set current project to cloudberry (in build file:/Users/white/cloudberry/cloudberry/)
@@ -118,13 +108,13 @@ $ sbt "project neo" "run"
 #### Open a new terminal window
 (1) Download the synthetic sample tweets (about 100K) data:
 ```bash
-~/cloudberry> cd ../examples/twittermap/script/
-~/script> wget http://cloudberry.ics.uci.edu/img/sample.adm.gz
+cd quick-start/cloudberry/examples/twittermap/script/
+wget http://cloudberry.ics.uci.edu/img/sample.adm.gz
 ```
 (2) Ingest the data into AsterixDB.
 ```bash
-~/script> cd ..
-~/twittermap> ./script/ingestAllTwitterToLocalCluster.sh
+cd quick-start/cloudberry/examples/twittermap/
+./script/ingestAllTwitterToLocalCluster.sh
 ```
 When it finishes you should see the messages shown as following:
 ```bash
@@ -137,11 +127,11 @@ Ingested city population dataset.
 ```
 #### Step 2.4: Start the TwitterMap Web server (in port 9001) by running the following command in another shell:
 ```bash
-~/twittermap> sbt "project web" "run 9001"
+sbt "project web" "run 9001"
 ```
 Wait until the shell prints the messages shown as following:
 ```bash
-$ sbt "project web" "run 9001"
+sbt "project web" "run 9001"
 [info] Loading global plugins from /Users/white/.sbt/0.13/plugins
 ...
 --- (Running the application, auto-reloading is enabled) ---
@@ -157,3 +147,13 @@ $ sbt "project web" "run 9001"
 ![twittermap-screen](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/quick-start-guide-screenshot-1024x564.png)
 
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
+#### Note: When you want to stop AsterixDB, use the following command:
+```bash
+cd quick-start/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin
+./stop-sample-cluster.sh
+```
+Next time when you want to start/stop your AsterixDB instance, use the following command.
+```bash
+quick-start/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/start-sample-cluster.sh
+quick-start/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/stop-sample-cluster.sh
+```
