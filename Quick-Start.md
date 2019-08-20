@@ -8,12 +8,12 @@ This page includes instructions on how to use Cloudberry and AsterixDB to setup 
 
 ## 0. Install Java and sbt
 Follow these [instructions](https://www.scala-sbt.org/release/docs/Setup.html) to install `Java` and `sbt`.
-Create a folder **quick-start** under any directory
 
 ## 1. Setup AsterixDB
-#### Step 1.1: Move to your home directory:
+#### Step 1.1: Create a folder **quick-start** under any directory, e.g. home then move to quick-start directory:
 ```bash
-cd quick-start
+mkdir ~/quick-start
+cd ~/quick-start
 ```
 #### Step 1.2: Download `asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip`:
 ```bash
