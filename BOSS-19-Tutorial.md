@@ -2,18 +2,31 @@
 
 Welcome to BOSS 2019 Tutorial for Cloudberry!
 
-## Introduction
-In this tutorial, you'll first deploy your own whole stack Twittermap application, Cloudberry middleware and AsterixDB database on an Amazon AWS EC2 machine that we provide you. Then you will run some real queries against Cloudberry to learn how to use Cloudberry to accelerate your own applications through Cloudberry's RESTFul API.
+## I Introduction
+In this tutorial, you'll do the following things:
+ - **Get your machine**
+   - We provide each of you an AWS EC2 machine, you'll register your name to obtain one machine and keep the IP address of that machine for use.
+ - **Deploy Twittermap, Cloudberry and AsterixDB**
+   - Deploy your own whole stack Twittermap application, Cloudberry middleware and AsterixDB database on an Amazon AWS EC2 machine that we provide you. 
+ - **Learn to use Cloudberry RESTFul API**
+   - Run some real queries against Cloudberry to learn how to use Cloudberry to accelerate your own applications through Cloudberry's RESTFul API.
 
-## Get your AWS EC2 machine's IP address
+## II Get your AWS EC2 machine's IP address
 
 ### Open the following Google Spreadsheet
 [Cloudberry BOSS 2019 AWS EC2 IPs](https://docs.google.com/spreadsheets/d/190-AR99zUsWQ70CYAknJD-ww2I6VJp6VrT7nE1XowX4/edit?usp=sharing)
 
-### Register your name after an idle IP address to own it
+### Register your name after an idle IP address to obtain it
+
 **Important!**
 
-Suppose the IP address you registered is `ec2-35-163-10-157.us-west-2.compute.amazonaws.com`, let's call it `[your aws ip]`, in the following tutorial, we'll use `[your aws ip]` to indicate the IP address you registered here.
+Suppose the IP address you registered is 
+
+`ec2-35-163-10-157.us-west-2.compute.amazonaws.com`, 
+
+let's call it `[your aws ip]`, 
+
+in the following tutorial, we'll use `[your aws ip]` to indicate the IP address you registered here.
 
 ### To Open a terminal connecting to your AWS machine
 Open a terminal on your own laptop.
@@ -39,14 +52,14 @@ Run "sudo yum update" to apply all updates.
 [cloudberry@ip-172-31-29-92 ~]$ 
 ```
 
-## System settings
+## III System settings
 * 4GB memory
 * 2 vCPUs
 * OS: Amazon Linux
 * Java 8 SDK 
 * sbt 0.13
 
-## Deploy Twittermap, Cloudberry and AsterixDB
+## IV Deploy Twittermap, Cloudberry and AsterixDB
 
 ### 1. Start AsterixDB
 
@@ -192,4 +205,6 @@ The first time you open the page, it could take up to several minutes to show th
 ![twittermap-screen](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/quick-start-guide-screenshot-1024x564.png)
 
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
+
+## V Query Cloudberry
 
