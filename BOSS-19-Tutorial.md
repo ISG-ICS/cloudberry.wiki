@@ -250,7 +250,7 @@ vi query.json
 {
   "dataset": "twitter.ds_tweet",
   "select" : {
-    "order" : ["-create_at"],
+    "order" : [],
     "limit": 1,
     "offset": 0,
     "field": ["*"]
