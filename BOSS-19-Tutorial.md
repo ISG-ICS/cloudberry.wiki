@@ -7,7 +7,7 @@ In this tutorial, you'll do the following things:
  - **Get your machine**
    - We provide each of you an AWS EC2 machine, you'll register your name to obtain one machine and keep the IP address of that machine for use.
  - **Deploy Twittermap, Cloudberry and AsterixDB**
-   - Deploy your own whole stack Twittermap application, Cloudberry middleware and AsterixDB database on an Amazon AWS EC2 machine that we provide you. 
+   - Deploy your own whole stack Twittermap application, Cloudberry middleware and AsterixDB database on an Amazon AWS EC2 machine that we provide. 
  - **Learn to use Cloudberry RESTFul API**
    - Run some real queries against Cloudberry to learn how to use Cloudberry to accelerate your own applications through Cloudberry's RESTFul API.
 
@@ -207,4 +207,120 @@ The first time you open the page, it could take up to several minutes to show th
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
 ## V Query Cloudberry
-
+#### 1. Open a new terminal connecting to your AWS machine
+```bash
+ssh cloudberry@[your aws ip]
+```
+#### 2. Create a new json file to hold the query to request cloudberry
+```bash
+vi query.json
+```
+#### 2.1 Copy the below simple json query and paste it in the terminal
+```bash
+{
+  "dataset": "twitter.ds_tweet",
+  "select" : {
+    "order" : ["-create_at"],
+    "limit": 1,
+    "offset": 0,
+    "field": ["*"]
+  }
+}
+```
+#### 2.2 Save the modified file using the command
+```bash
+:wq
+```
+#### 2.3 Query cloudberry using below command
+```bash
+curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost:9000/berry
+```
+#### 2.4 Change the query to be on a specific keyword such as **"hurricane"** by editing the query.json file and enter editing mode by typing `i`
+```bash
+vi query.json
+```
+#### 2.5 Copy below json object and paste it in terminal
+```bash
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [{
+    "field": "text",
+    "relation": "contains",
+    "values": ["hurricane"]
+  }],
+  "select" : {
+    "order" : ["-create_at"],
+    "limit": 100,
+    "offset" : 0,
+    "field": ["create_at", "id"]
+  }
+}
+```
+#### 2.6 Save the updated query by pressing `esc` key then
+```bash
+:wq
+```
+#### 2.7 Query cloudberry and save the result in a file
+```bash
+curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost:9000/berry > output.json
+```
+#### 2.8 View the results after stopping the download
+```bash
+nano output.json
+```
+#### 2.9 Advanced query example `count per state per day tweets that contain "hurricane" and "florence" in 2018 and get the result every 300ms`. Copy below query
+```batch
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [
+    {
+      "field": "create_at",
+      "relation": "inRange",
+      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
+    },
+    {
+      "field": "text",
+      "relation": "contains",
+      "values": ["hurricane", "florence"]
+    }
+  ],
+  "group": {
+    "by": [
+        {
+          "field": "geo_tag.stateID",
+          "as": "state"
+        },
+        {
+          "field": "create_at",
+          "apply": {
+            "name": "interval",
+            "args": {
+              "unit": "day"
+            }
+          },
+          "as": "day"
+        }
+      ],
+    "aggregate": [
+      {
+        "field": "*",
+        "apply": {
+          "name": "count"
+        },
+        "as": "count"
+      }
+      ]
+  },
+  "option": {
+    "sliceMillis": 300
+  }
+}
+```
+#### 2.10 Edit the query.json file and paste the above query
+```bash
+vi query.json
+```
+#### 2.11 Query cloudberry and see the results
+```batch
+curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost:9000/berry
+```
