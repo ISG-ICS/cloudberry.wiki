@@ -218,9 +218,7 @@ The first time you open the page, it could take up to several minutes to show th
       {"name":"id","isOptional":false,"datatype":"Number"},
       {"name":"coordinate","isOptional":false,"datatype":"Point"},
       {"name":"lang","isOptional":false,"datatype":"String"},
-      {"name":"is_retweet","isOptional":false,"datatype":"Boolean"},
       {"name":"hashtags","isOptional":true,"datatype":"Bag","innerType":"String"},
-      {"name":"user_mentions","isOptional":true,"datatype":"Bag","innerType":"Number"},
       {"name":"user.id","isOptional":false,"datatype":"Number"},
       {"name":"geo_tag.stateID","isOptional":false,"datatype":"Number"},
       {"name":"geo_tag.countyID","isOptional":false,"datatype":"Number"},
@@ -232,12 +230,7 @@ The first time you open the page, it could take up to several minutes to show th
           {"level":"city","field":"geo_tag.cityID"}]}
     ],
     "measurement":[
-      {"name":"text","isOptional":false,"datatype":"Text"},
-      {"name":"in_reply_to_status","isOptional":false,"datatype":"Number"},
-      {"name":"in_reply_to_user","isOptional":false,"datatype":"Number"},
-      {"name":"favorite_count","isOptional":false,"datatype":"Number"},
-      {"name":"retweet_count","isOptional":false,"datatype":"Number"},
-      {"name":"user.status_count","isOptional":false,"datatype":"Number"}
+      {"name":"text","isOptional":false,"datatype":"Text"}
     ],
     "primaryKey":["id"],
     "timeField":"create_at"
