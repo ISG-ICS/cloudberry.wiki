@@ -207,6 +207,43 @@ The first time you open the page, it could take up to several minutes to show th
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
 ## V Query Cloudberry
+#### Below Json object is the schema used in the following steps
+```json
+{
+  "dataset":"twitter.ds_tweet",
+  "schema":{
+    "typeName":"twitter.typeTweet",
+    "dimension":[
+      {"name":"create_at","isOptional":false,"datatype":"Time"},
+      {"name":"id","isOptional":false,"datatype":"Number"},
+      {"name":"coordinate","isOptional":false,"datatype":"Point"},
+      {"name":"lang","isOptional":false,"datatype":"String"},
+      {"name":"is_retweet","isOptional":false,"datatype":"Boolean"},
+      {"name":"hashtags","isOptional":true,"datatype":"Bag","innerType":"String"},
+      {"name":"user_mentions","isOptional":true,"datatype":"Bag","innerType":"Number"},
+      {"name":"user.id","isOptional":false,"datatype":"Number"},
+      {"name":"geo_tag.stateID","isOptional":false,"datatype":"Number"},
+      {"name":"geo_tag.countyID","isOptional":false,"datatype":"Number"},
+      {"name":"geo_tag.cityID","isOptional":false,"datatype":"Number"},
+      {"name":"geo","isOptional":false,"datatype":"Hierarchy","innerType":"Number",
+        "levels":[
+          {"level":"state","field":"geo_tag.stateID"},
+          {"level":"county","field":"geo_tag.countyID"},
+          {"level":"city","field":"geo_tag.cityID"}]}
+    ],
+    "measurement":[
+      {"name":"text","isOptional":false,"datatype":"Text"},
+      {"name":"in_reply_to_status","isOptional":false,"datatype":"Number"},
+      {"name":"in_reply_to_user","isOptional":false,"datatype":"Number"},
+      {"name":"favorite_count","isOptional":false,"datatype":"Number"},
+      {"name":"retweet_count","isOptional":false,"datatype":"Number"},
+      {"name":"user.status_count","isOptional":false,"datatype":"Number"}
+    ],
+    "primaryKey":["id"],
+    "timeField":"create_at"
+  }
+}
+```
 #### 1. Open a new terminal connecting to your AWS machine
 ```bash
 ssh cloudberry@[your aws ip]
@@ -216,7 +253,7 @@ ssh cloudberry@[your aws ip]
 vi query.json
 ```
 #### 2.1 Copy the below simple json query and paste it in the terminal
-```bash
+```json
 {
   "dataset": "twitter.ds_tweet",
   "select" : {
@@ -240,7 +277,7 @@ curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost
 vi query.json
 ```
 #### 2.5 Copy below json object and paste it in terminal
-```bash
+```json
 {
   "dataset": "twitter.ds_tweet",
   "filter": [{
@@ -269,7 +306,7 @@ curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost
 nano output.json
 ```
 #### 2.9 Advanced query example `count per state per day tweets that contain "hurricane" and "florence" in 2018 and get the result every 300ms`. Copy below query
-```batch
+```json
 {
   "dataset": "twitter.ds_tweet",
   "filter": [
@@ -321,6 +358,6 @@ nano output.json
 vi query.json
 ```
 #### 2.11 Query cloudberry and see the results
-```batch
+```bash
 curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost:9000/berry
 ```
