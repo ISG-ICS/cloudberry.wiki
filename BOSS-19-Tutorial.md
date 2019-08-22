@@ -207,27 +207,24 @@ The first time you open the page, it could take up to several minutes to show th
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
 ## V Query Cloudberry
+
+### Schema
+
 #### Below Json object is the schema used in the following steps
 ```json
 {
   "dataset":"twitter.ds_tweet",
   "schema":{
-    "typeName":"twitter.typeTweet",
+    ...
     "dimension":[
       {"name":"create_at","isOptional":false,"datatype":"Time"},
       {"name":"id","isOptional":false,"datatype":"Number"},
       {"name":"coordinate","isOptional":false,"datatype":"Point"},
-      {"name":"lang","isOptional":false,"datatype":"String"},
       {"name":"hashtags","isOptional":true,"datatype":"Bag","innerType":"String"},
-      {"name":"user.id","isOptional":false,"datatype":"Number"},
       {"name":"geo_tag.stateID","isOptional":false,"datatype":"Number"},
       {"name":"geo_tag.countyID","isOptional":false,"datatype":"Number"},
       {"name":"geo_tag.cityID","isOptional":false,"datatype":"Number"},
-      {"name":"geo","isOptional":false,"datatype":"Hierarchy","innerType":"Number",
-        "levels":[
-          {"level":"state","field":"geo_tag.stateID"},
-          {"level":"county","field":"geo_tag.countyID"},
-          {"level":"city","field":"geo_tag.cityID"}]}
+      ...
     ],
     "measurement":[
       {"name":"text","isOptional":false,"datatype":"Text"}
@@ -237,41 +234,57 @@ The first time you open the page, it could take up to several minutes to show th
   }
 }
 ```
-#### 1. Open a new terminal connecting to your AWS machine
+
+### 1. Simple Query
+
+#### 1.1 Open a new terminal connecting to your AWS machine
 ```bash
 ssh cloudberry@[your aws ip]
 ```
-#### 2. Create a new json file to hold the query to request cloudberry
-```bash
-vi query1.json
-```
-#### 2.1 Copy the below simple json query and paste it in the terminal
+
+#### 1.2 Create a new `query1.json` file to hold the query to request cloudberry
+ - Use `vi` to create a new file
+
+`vi query1.json`
+
+ - Press `a` to enter *inserting* mode
+
+#### 1.3 Copy the following query and paste it to the `query1.json` file
+
+***Return the latest one tweet***
+
 ```json
 {
   "dataset": "twitter.ds_tweet",
   "select" : {
-    "order" : [],
+    "order" : ["-create_at"],
     "limit": 1,
     "offset": 0,
     "field": ["*"]
   }
 }
 ```
-#### 2.2 Save the modified file using the command
-```bash
-:wq
-```
-#### 2.3 Query cloudberry using below command
+
+#### 1.4 Save the `query1.json` file
+ - Press `[ESC]` to escape *inserting* mode
+ - Type `:wq` -> `[Enter]` to save the file
+
+#### 1.5 Send Query to Cloudberry
 ```bash
 curl -X POST -H "Content-Type: application/json" -d @query1.json http://localhost:9000/berry
 ```
-(Note: to exit the query result mode you can press ctrl+c)
+**(Note: Press `[ctrl] + c` to exit query result mode)**
 
-#### 2.4 Query on a specific keyword such as **"hurricane"**
-```bash
-vi query2.json
-```
-#### 2.5 Copy below json object and paste it in terminal
+### 2. Keyword Query
+
+#### 2.1 Create a new `query2.json` file
+ - `vi query2.json`
+ - Press `a` to enter *inserting* mode
+
+#### 2.2 Copy the following query and paste it to the `query2.json` file
+
+***Return the lastest 100 tweets' (`create_at` and `id`) that contain keyword `hurricane`***
+
 ```json
 {
   "dataset": "twitter.ds_tweet",
@@ -288,19 +301,26 @@ vi query2.json
   }
 }
 ```
-#### 2.6 Save the query and exit
+
+#### 2.3 Save the `query1.json` file
+ - Press `[ESC]` to escape *inserting* mode
+ - Type `:wq` -> `[Enter]` to save the file
+
+#### 2.4 Send Query to Cloudberry
 ```bash
-:wq
+curl -X POST -H "Content-Type: application/json" -d @query2.json http://localhost:9000/berry
 ```
-#### 2.7 Query cloudberry and save the result in a file
-```bash
-curl -X POST -H "Content-Type: application/json" -d @query2.json http://localhost:9000/berry > output.json
-```
-#### 2.8 View the results after stopping the download
-```bash
-cat output.json
-```
-#### 2.9 Advanced query example `count per state per day tweets that contain "hurricane" and "florence" in 2018 and get the result every 300ms`. Copy below query
+**(Note: Press `[ctrl] + c` to exit query result mode)**
+
+### 3. Aggregation Query
+
+#### 3.1 Create a new `query3.json` file
+ - `vi query3.json`
+ - Press `a` to enter *inserting* mode
+
+#### 3.2 Copy the following query and paste it to the `query3.json` file
+
+***Return per-state and per-day count of tweets that contain keywords `hurricane` and `florence` in 2018***
 ```json
 {
   "dataset": "twitter.ds_tweet",
@@ -342,17 +362,16 @@ cat output.json
         "as": "count"
       }
       ]
-  },
-  "option": {
-    "sliceMillis": 300
   }
 }
 ```
-#### 2.10 Create and paste the above query in the file then save using :wq
-```bash
-vi query3.json
-```
-#### 2.11 Query cloudberry and see the results
+
+#### 3.3 Save the `query3.json` file
+ - Press `[ESC]` to escape *inserting* mode
+ - Type `:wq` -> `[Enter]` to save the file
+
+#### 3.4 Send Query to Cloudberry
 ```bash
 curl -X POST -H "Content-Type: application/json" -d @query3.json http://localhost:9000/berry
 ```
+
