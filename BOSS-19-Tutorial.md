@@ -445,4 +445,59 @@ curl -X POST -H "Content-Type: application/json" -d @query4.json http://localhos
 ```
 **(Note: Press `[ctrl] + c` to exit query result mode)**
 
+#### 4.5 Switch between `Accumulate` mode and `Delta` mode
+ - By default, Cloudberry will return the accumulated results progressively, meaning, every time the results returned are the entire aggregation numbers computed so far.
+ - If you want the progressive results to be returned in a disjoint delta manner, you can just add another entry into the `options` element: `returnDelta: true`.
 
+- ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
+- ***(Return the results progressively every 300 milliseconds only in `delta` mode)***
+
+```json
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [
+    {
+      "field": "create_at",
+      "relation": "inRange",
+      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
+    },
+    {
+      "field": "text",
+      "relation": "contains",
+      "values": ["job"]
+    }
+  ],
+  "group": {
+    "by": [
+        {
+          "field": "geo_tag.stateID",
+          "as": "state"
+        },
+        {
+          "field": "create_at",
+          "apply": {
+            "name": "interval",
+            "args": {
+              "unit": "day"
+            }
+          },
+          "as": "day"
+        }
+      ],
+    "aggregate": [
+      {
+        "field": "*",
+        "apply": {
+          "name": "count"
+        },
+        "as": "count"
+      }
+      ]
+  },
+  "option":{
+   "sliceMillis": 300,
+   "returnDelta": "true"
+  }
+}
+```
+ - Send the `query4.json` again to see the difference.
