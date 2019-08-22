@@ -501,3 +501,9 @@ curl -X POST -H "Content-Type: application/json" -d @query4.json http://localhos
 }
 ```
  - Send the `query4.json` again to see the difference.
+
+***
+
+## Congratulations! You've finished this tutorial! 
+
+### For further information about how to use Cloudberry and even contribute to Cloudberry, please refer to the Documentations in our Github Wiki.
