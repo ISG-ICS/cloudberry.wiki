@@ -243,7 +243,7 @@ ssh cloudberry@[your aws ip]
 ```
 #### 2. Create a new json file to hold the query to request cloudberry
 ```bash
-vi query.json
+vi query1.json
 ```
 #### 2.1 Copy the below simple json query and paste it in the terminal
 ```json
@@ -263,11 +263,13 @@ vi query.json
 ```
 #### 2.3 Query cloudberry using below command
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost:9000/berry
+curl -X POST -H "Content-Type: application/json" -d @query1.json http://localhost:9000/berry
 ```
-#### 2.4 Change the query to be on a specific keyword such as **"hurricane"** by editing the query.json file and enter editing mode by typing `i`
+(Note: to exit the query result mode you can press ctrl+c)
+
+#### 2.4 Query on a specific keyword such as **"hurricane"**
 ```bash
-vi query.json
+vi query2.json
 ```
 #### 2.5 Copy below json object and paste it in terminal
 ```json
@@ -286,17 +288,17 @@ vi query.json
   }
 }
 ```
-#### 2.6 Save the updated query by pressing `esc` key then
+#### 2.6 Save the query and exit
 ```bash
 :wq
 ```
 #### 2.7 Query cloudberry and save the result in a file
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost:9000/berry > output.json
+curl -X POST -H "Content-Type: application/json" -d @query2.json http://localhost:9000/berry > output.json
 ```
 #### 2.8 View the results after stopping the download
 ```bash
-nano output.json
+cat output.json
 ```
 #### 2.9 Advanced query example `count per state per day tweets that contain "hurricane" and "florence" in 2018 and get the result every 300ms`. Copy below query
 ```json
@@ -346,11 +348,11 @@ nano output.json
   }
 }
 ```
-#### 2.10 Edit the query.json file and paste the above query
+#### 2.10 Create and paste the above query in the file then save using :wq
 ```bash
-vi query.json
+vi query3.json
 ```
 #### 2.11 Query cloudberry and see the results
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @query.json http://localhost:9000/berry
+curl -X POST -H "Content-Type: application/json" -d @query3.json http://localhost:9000/berry
 ```
