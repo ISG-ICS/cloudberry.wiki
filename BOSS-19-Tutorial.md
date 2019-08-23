@@ -259,7 +259,7 @@ cd ~/queries
 ```bash
 curl -X POST -H "Content-Type: application/json" -d @simple-latest-tweet.json http://localhost:9000/berry
 ```
-**(Note: Press `[ctrl] + c` to exit query result mode)**
+**(Note: Press `[ctrl] + c` to exit the query result mode)**
 
 The following show the result:
 ```json
@@ -307,7 +307,7 @@ The following show the result:
 ```bash
 curl -X POST -H "Content-Type: application/json" -d @keyword-latest-5tweets.json http://localhost:9000/berry
 ```
-**(Note: Press `[ctrl] + c` to exit query result mode)**
+**(Note: Press `[ctrl] + c` to exit the query result mode)**
 
 The following are the results:
 ```json
@@ -371,7 +371,7 @@ The following are the results:
 ```bash
 curl -X POST -H "Content-Type: application/json" -d @count-groupby-state-day.json http://localhost:9000/berry
 ```
-**(Note: Press `[ctrl] + c` to exit query result mode)**
+**(Note: Press `[ctrl] + c` to exit the query result mode)**
 
 The expected result should be the count of tweets per state and day on the specified keywords
 
@@ -451,7 +451,7 @@ The expected result should be the count of tweets per state and day on the speci
 ```bash
 curl -X POST -H "Content-Type: application/json" -d @drum-query.json http://localhost:9000/berry
 ```
-**(Note: Press `[ctrl] + c` to exit query result mode)**
+**(Note: Press `[ctrl] + c` to exit the query result mode)**
 
 The expected result should be returned in two batches
 
