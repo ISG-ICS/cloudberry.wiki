@@ -235,7 +235,7 @@ You can send requests to Cloudberry using its RESTful API and providing a query 
 ssh cloudberry@[your aws ip]
 ```
 
-#### 1.2 Go to `~\queries` directory
+#### 1.2 Go to `~/queries` directory
 ```bash
 cd ~/queries
 ```
