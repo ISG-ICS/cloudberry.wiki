@@ -185,7 +185,7 @@ Wait until the shell prints the following messages:
 (Server started, use Ctrl+D to stop and go back to the console...)
 ```
 
-#### 4.2 Play with Twittermap!
+#### 4.2 Visualizing tweets on TwitterMap
 
 Open your Internet Browser and go this link `http://[your aws ip]:9001`.
 
