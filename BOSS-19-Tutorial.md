@@ -151,9 +151,7 @@ cd ~/cloudberry/examples/twittermap/
 ./script/ingestAllTwitterToLocalCluster.sh
 ```
 
-This step would take a while.
-
-When it finishes you should see the messages shown as following:
+This step would take a while.  When it finishes， you should see the following messages:
 ```bash
 >>> An ingestion process is done.
 [success] Total time: 1 s, completed Aug 23, 2019 6:03:02 PM
