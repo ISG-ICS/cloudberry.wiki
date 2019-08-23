@@ -151,7 +151,7 @@ cd ~/cloudberry/examples/twittermap/
 ./script/ingestAllTwitterToLocalCluster.sh
 ```
 
-**This step would take awhile.**
+This step would take a while.
 
 When it finishes you should see the messages shown as following:
 ```bash
