@@ -197,13 +197,11 @@ The first time you open the page, it could take up to several minutes to show th
 
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
-## V) Send queries to Cloudberry
-
-You can send requests to Cloudberry using its RESTful API and providing a query as a json object.
+## V) Under-the-hood of Cloudberry
 
 ### Schema
 
-#### The below json object is the schema used in the following steps, which is already registered in Cloudberry:
+#### The below json object describes the schema used in the TwitterMap application, which was already registered in Cloudberry:
 ```json
 {
   "dataset":"twitter.ds_tweet",
@@ -227,7 +225,13 @@ You can send requests to Cloudberry using its RESTful API and providing a query 
   }
 }
 ```
-### Steps to Query Cloudberry
+
+
+
+### Send requests to Cloudberry
+
+You can send requests to Cloudberry using its RESTful API and providing a query as a json object.
+
 #### 1.1 Open a new terminal connecting to your AWS machine
 ```bash
 ssh cloudberry@[your aws ip]
