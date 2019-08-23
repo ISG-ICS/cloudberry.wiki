@@ -201,7 +201,7 @@ The first time you open the page, it could take up to several minutes to show th
 
 ### Schema
 
-#### The below json object describes the schema used in the TwitterMap application, which was already registered in Cloudberry:
+The below json object describes the schema used in the TwitterMap application, which was already registered in Cloudberry:
 ```json
 {
   "dataset":"twitter.ds_tweet",
@@ -225,8 +225,6 @@ The first time you open the page, it could take up to several minutes to show th
   }
 }
 ```
-
-
 
 ### Send requests to Cloudberry
 
