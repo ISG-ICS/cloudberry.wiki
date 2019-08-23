@@ -56,7 +56,7 @@ Run "sudo yum update" to apply all updates.
 ```
 
 ## III) System settings
-* 4GB memory
+* 8GB memory
 * 2 vCPUs
 * OS: Amazon Linux
 * Java 8 SDK 
@@ -111,9 +111,9 @@ If you see the following result shown on the right, the AsterixDB is running wel
 
 ### 2. Start Cloudberry
 
-#### 2.1 Go to `~/cloudberry/cloudberry/cloudberry` directory
+#### 2.1 Go to `~/cloudberry/cloudberry` directory
 ```bash
-cd ~/cloudberry/cloudberry/cloudberry
+cd ~/cloudberry/cloudberry
 ```
 
 #### 2.2 Start Cloudberry
@@ -141,9 +141,9 @@ Wait until you see the following messages:
 ssh cloudberry@[your aws ip]
 ```
 
-#### 3.2 Go to `~/cloudberry/cloudberry/examples/twittermap` directory
+#### 3.2 Go to `~/cloudberry/examples/twittermap` directory
 ```bash
-cd ~/cloudberry/cloudberry/examples/twittermap/
+cd ~/cloudberry/examples/twittermap/
 ```
 
 #### 3.3 Ingest the data into AsterixDB
