@@ -3,13 +3,13 @@
 Welcome to BOSS 2019 Tutorial for Cloudberry!
 
 ## I) Introduction
-In this tutorial, you'll do the following things:
+In this tutorial, you'll do the following steps:
  - **Get your machine**
-   - We provide each of you an AWS EC2 machine, you'll register your name to obtain one machine and keep the IP address of that machine for use.
- - **Deploy Twittermap, Cloudberry and AsterixDB**
-   - Deploy your own whole stack Twittermap application, Cloudberry middleware and AsterixDB database on an Amazon AWS EC2 machine that we provide. 
+   - We provide each of you an AWS EC2 machine. You'll register your name to obtain one machine and keep the IP address of that machine for use.
+ - **Deploy Twittermap, Cloudberry, and AsterixDB**
+   - Deploy your own stack of AsterixDB database, Cloudberry middleware, and Twittermap application on an Amazon AWS EC2 machine that we provide. 
  - **Learn to use Cloudberry RESTFul API**
-   - Run some real queries against Cloudberry to learn how to use Cloudberry to accelerate your own applications through Cloudberry's RESTFul API.
+   - Run real queries against Cloudberry to learn how to use it to accelerate your application queries through Cloudberry's RESTFul API.
 
 **The following diagram illustrates Twittermap architecture**
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQ6S8p9fBMepAAEOKIVzlnVEdDlCbFkpTuopSQ4M076nEy2w21omOOTTheKwWg7NArExIrBYhrUvX3I/pub?w=729&amp;h=359">
