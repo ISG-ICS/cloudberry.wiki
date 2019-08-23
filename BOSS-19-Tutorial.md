@@ -502,13 +502,11 @@ The expected result should be returned in two batches
   },
   "option":{
    "sliceMillis": 300,
-   "returnDelta": "true"
+   "returnDelta": true
   }
 }
 ```
  - Send the query again to see the difference.
-
-***
 
 ## Congratulations! You've finished this tutorial! 
 
