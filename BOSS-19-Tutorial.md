@@ -2,7 +2,7 @@
 
 Welcome to BOSS 2019 Tutorial for Cloudberry!
 
-## I Introduction
+## I) Introduction
 In this tutorial, you'll do the following things:
  - **Get your machine**
    - We provide each of you an AWS EC2 machine, you'll register your name to obtain one machine and keep the IP address of that machine for use.
@@ -11,7 +11,10 @@ In this tutorial, you'll do the following things:
  - **Learn to use Cloudberry RESTFul API**
    - Run some real queries against Cloudberry to learn how to use Cloudberry to accelerate your own applications through Cloudberry's RESTFul API.
 
-## II Get your AWS EC2 machine's IP address
+**The following diagram illustrates Twittermap architecture**
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQ6S8p9fBMepAAEOKIVzlnVEdDlCbFkpTuopSQ4M076nEy2w21omOOTTheKwWg7NArExIrBYhrUvX3I/pub?w=729&amp;h=359">
+
+## II) Get your AWS EC2 machine's IP address
 
 ### Open the following Google Spreadsheet
 [Cloudberry BOSS 2019 AWS EC2 IPs](https://docs.google.com/spreadsheets/d/190-AR99zUsWQ70CYAknJD-ww2I6VJp6VrT7nE1XowX4/edit?usp=sharing)
@@ -52,14 +55,14 @@ Run "sudo yum update" to apply all updates.
 [cloudberry@ip-172-31-29-92 ~]$ 
 ```
 
-## III System settings
+## III) System settings
 * 4GB memory
 * 2 vCPUs
 * OS: Amazon Linux
 * Java 8 SDK 
 * sbt 0.13
 
-## IV Deploy Twittermap, Cloudberry and AsterixDB
+## IV) Deploy Twittermap, Cloudberry and AsterixDB
 
 ### 1. Start AsterixDB
 
@@ -80,13 +83,11 @@ cd apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
 
 Wait until you see the following messages:
 ```bash
-CLUSTERDIR=/home/x/apache-asterixdb-0.9.5-SNAPSHOT/opt/local 
-INSTALLDIR=/home/x/apache-asterixdb-0.9.5-SNAPSHOT/ 
-LOGSDIR=/home/x/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/logs
+CLUSTERDIR=/home/cloudberry/apache-asterixdb-0.9.5-SNAPSHOT/opt/local
+INSTALLDIR=/home/cloudberry/apache-asterixdb-0.9.5-SNAPSHOT
+LOGSDIR=/home/cloudberry/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/logs
 
-Using Java version: 1.8.0_XX
 INFO: Starting sample cluster...
-Using Java version: 1.8.0_XX
 INFO: Waiting up to 30 seconds for cluster 127.0.0.1:19002 to be available.
 INFO: Cluster started and is ACTIVE.
 ```
@@ -95,7 +96,7 @@ INFO: Cluster started and is ACTIVE.
 
 Open your Internet Browser and go this link `http://[your aws ip]:19001`.
 
-Copy following query to the left input box.
+Copy the following query to the left input box.
 
 ```sql
 select * from Metadata.`Dataverse`;
@@ -103,34 +104,28 @@ select * from Metadata.`Dataverse`;
 
 If you see the following result shown on the right, the AsterixDB is running well!
 ```bash
-{ "Dataverse": { "DataverseName": "Default", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Wed Mar 07 16:13:37 PST 2018", "PendingOp":0}} 
-{ "Dataverse": { "DataverseName": "Metadata", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Wed Mar 07 16:13:37 PST 2018", "PendingOp":0}}
+{ "Dataverse": { "DataverseName": "Default", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Fri Aug 23 17:36:55 UTC 2019", "PendingOp": 0 } }
+{ "Dataverse": { "DataverseName": "Metadata", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Fri Aug 23 17:36:55 UTC 2019", "PendingOp": 0 } }
 ```
 
 
 ### 2. Start Cloudberry
 
-#### 2.1 Open a new terminal connecting to your AWS machine
+#### 2.1 Go to `~/cloudberry/cloudberry/cloudberry` directory
 ```bash
-ssh cloudberry@[your aws ip]
+cd ~/cloudberry/cloudberry/cloudberry
 ```
 
-#### 2.2 Go to `cloudberry/cloudberry` directory
-```bash
-cd cloudberry/cloudberry
-```
-
-#### 2.3 Start Cloudberry
+#### 2.2 Start Cloudberry
 ```bash
 sbt "project neo" "run"
 ```
 
 Wait until you see the following messages:
 ```bash
-[info] Loading global plugins from /Users/white/.sbt/0.13/plugins
-[info] Loading project definition from /Users/white/cloudberry/cloudberry/project
-[info] Set current project to cloudberry (in build file:/Users/white/cloudberry/cloudberry/)
-[info] Set current project to neo (in build file:/Users/white/cloudberry/cloudberry/)
+[info] Loading project definition from /home/cloudberry/cloudberry/cloudberry/project
+[info] Set current project to cloudberry (in build file:/home/cloudberry/cloudberry/cloudberry/)
+[info] Set current project to neo (in build file:/home/cloudberry/cloudberry/cloudberry/)
 
 --- (Running the application, auto-reloading is enabled) ---
 
@@ -146,9 +141,9 @@ Wait until you see the following messages:
 ssh cloudberry@[your aws ip]
 ```
 
-#### 3.2 Go to `cloudberry/examples/twittermap` directory
+#### 3.2 Go to `~/cloudberry/cloudberry/examples/twittermap` directory
 ```bash
-cd cloudberry/examples/twittermap/
+cd ~/cloudberry/cloudberry/examples/twittermap/
 ```
 
 #### 3.3 Ingest the data into AsterixDB
@@ -156,37 +151,33 @@ cd cloudberry/examples/twittermap/
 ./script/ingestAllTwitterToLocalCluster.sh
 ```
 
+**This step would take awhile.**
+
 When it finishes you should see the messages shown as following:
 ```bash
-Socket 127.0.0.1:10005 - # of ingested records: 260000
-Socket 127.0.0.1:10005 - # of total ingested records: 268497
->>> # of ingested records: 268497 Elapsed (s) : 2 (m) : 0 record/sec : 134248.5
 >>> An ingestion process is done.
-[success] Total time: 3 s, completed Nov 19, 2018 8:44:51 PM
-Ingested city population dataset.
+[success] Total time: 1 s, completed Aug 23, 2019 6:03:02 PM
+Ingested drugmap dataset.
+{
+	"requestID": "50f6261c-ef4e-42d8-9280-2db902aa8de6",
+	"plans":{},
+	"status": "success",
+	"metrics": {
+		...
+	}
+}
+Data ingestion completed!
 ```
 
 ### 4. Start TwitterMap
 
-#### 4.1 Open a new terminal connecting to your AWS machine
-```bash
-ssh cloudberry@[your aws ip]
-```
-
-#### 4.2 Go to `cloudberry/examples/twittermap` directory
-```bash
-cd cloudberry/examples/twittermap/
-```
-
-#### 4.3 Start Twittermap
+#### 4.1 Start Twittermap
 ```bash
 sbt "project web" "run 9001"
 ```
 
 Wait until the shell prints the messages shown as following:
 ```bash
-[info] Loading global plugins from /Users/white/.sbt/0.13/plugins
-...
 --- (Running the application, auto-reloading is enabled) ---
 
 [info] p.c.s.NettyServer - Listening for HTTP on /0:0:0:0:0:0:0:0:9001
@@ -194,23 +185,23 @@ Wait until the shell prints the messages shown as following:
 (Server started, use Ctrl+D to stop and go back to the console...)
 ```
 
-#### 4.4 Play with Twittermap!
+#### 4.2 Play with Twittermap!
 
 Open your Internet Browser and go this link `http://[your aws ip]:9001`.
 
 The first time you open the page, it could take up to several minutes to show the following Web page:
 
-(Note: Firefox users have to go to `about:config` and change `privacy.trackingprotection.enabled` to `false`)
+(Note: Firefox users have to go to `about:config` and change `privacy.trackingprotection.enabled` to `false` and restart Firefox)
 
 ![twittermap-screen](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/quick-start-guide-screenshot-1024x564.png)
 
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
-## V Query Cloudberry
-
+## V) Query Cloudberry
+To Query Cloudberry, you can query using RESTful HTTP connection by sending the query as a json object
 ### Schema
 
-#### Below Json object is the schema used in the following steps
+#### Below Json object is the schema used in the following steps which is already registered in Cloudberry
 ```json
 {
   "dataset":"twitter.ds_tweet",
@@ -234,23 +225,18 @@ The first time you open the page, it could take up to several minutes to show th
   }
 }
 ```
-
-### 1. Simple Query
-
+### Steps to Query Cloudberry
 #### 1.1 Open a new terminal connecting to your AWS machine
 ```bash
 ssh cloudberry@[your aws ip]
 ```
 
-#### 1.2 Create a new `query1.json` file to hold the query to request cloudberry
- - Use `vi` to create a new file
+#### 1.2 Go to `~\Queries` directory
+```bash
+cd ~/Queries
+```
 
-`vi query1.json`
-
- - Press `a` to enter *inserting* mode
-
-#### 1.3 Copy the following query and paste it to the `query1.json` file
-
+### 1. Simple Query
 ***Return the latest one tweet***
 
 ```json
@@ -265,25 +251,37 @@ ssh cloudberry@[your aws ip]
 }
 ```
 
-#### 1.4 Save the `query1.json` file
- - Press `[ESC]` to escape *inserting* mode
- - Type `:wq` -> `[Enter]` to save the file
-
-#### 1.5 Send Query to Cloudberry
+#### 1.1 Send the query to Cloudberry
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @query1.json http://localhost:9000/berry
+curl -X POST -H "Content-Type: application/json" -d @simple-latest-tweet.json http://localhost:9000/berry
 ```
 **(Note: Press `[ctrl] + c` to exit query result mode)**
 
+The expected result should be the latest tweet as below
+```json
+{  
+   "place.bounding_box":[[-71.625705,42.310982],[-71.475702,42.380659]],
+   "favorite_count":0,
+   "geo_tag.countyID":25017,
+   "user.id":111986159,
+   "geo_tag.cityID":2538715,
+   "is_retweet":false,
+   "text":"Brewing with the back to be or tomorrow at the best to offer they are @ Deep County, CA [Portland Familes, San Maraporonic Makers -",
+   "retweet_count":0,
+   "in_reply_to_user":-1,
+   "id":1129340818383343622,
+   "coordinate":[-71.50138889,42.36916667],
+   "in_reply_to_status":-1,
+   "geo_tag.stateID":25,
+   "create_at":"2019-05-17T11:00:07.000Z",
+   "lang":"en",
+   "user.profile_image_url":"http://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png",
+   "user.name":"Hazel Dashawn"
+}
+```
 ### 2. Keyword Query
 
-#### 2.1 Create a new `query2.json` file
- - `vi query2.json`
- - Press `a` to enter *inserting* mode
-
-#### 2.2 Copy the following query and paste it to the `query2.json` file
-
-***Return the lastest 100 tweets' (`create_at` and `id`) that contain keyword `hurricane`***
+***Return the latest 5 tweets' (`create_at` and `id`) that contain keyword `hurricane`***
 
 ```json
 {
@@ -295,30 +293,30 @@ curl -X POST -H "Content-Type: application/json" -d @query1.json http://localhos
   }],
   "select" : {
     "order" : ["-create_at"],
-    "limit": 100,
+    "limit": 5,
     "offset" : 0,
     "field": ["create_at", "id"]
   }
 }
 ```
-
-#### 2.3 Save the `query1.json` file
- - Press `[ESC]` to escape *inserting* mode
- - Type `:wq` -> `[Enter]` to save the file
-
-#### 2.4 Send Query to Cloudberry
+#### 2.1 Send the query to Cloudberry
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @query2.json http://localhost:9000/berry
+curl -X POST -H "Content-Type: application/json" -d @keyword-latest-5tweets.json http://localhost:9000/berry
 ```
 **(Note: Press `[ctrl] + c` to exit query result mode)**
 
+The expected result should be the latest 5 tweets including only the specified fields
+```json
+[  
+   {"create_at":"2019-05-07T00:47:46.000Z","id":1125562834056896512},
+   {"create_at":"2019-05-06T14:07:23.000Z","id":1125401678339960832},
+   {"create_at":"2019-04-27T16:57:40.000Z","id":1122183041231667205},
+   {"create_at":"2019-04-25T00:57:01.000Z","id":1121216507822788608},
+   {"create_at":"2019-04-12T15:28:52.000Z","id":1116724875949957121}
+]
+```
+
 ### 3. Aggregation Query
-
-#### 3.1 Create a new `query3.json` file
- - `vi query3.json`
- - Press `a` to enter *inserting* mode
-
-#### 3.2 Copy the following query and paste it to the `query3.json` file
 
 ***Return per-state and per-day count of tweets that contain keywords `hurricane` and `florence` in 2018***
 ```json
@@ -328,7 +326,7 @@ curl -X POST -H "Content-Type: application/json" -d @query2.json http://localhos
     {
       "field": "create_at",
       "relation": "inRange",
-      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
+      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T23:59:59.000Z"]
     },
     {
       "field": "text",
@@ -365,25 +363,35 @@ curl -X POST -H "Content-Type: application/json" -d @query2.json http://localhos
   }
 }
 ```
-
-#### 3.3 Save the `query3.json` file
- - Press `[ESC]` to escape *inserting* mode
- - Type `:wq` -> `[Enter]` to save the file
-
-#### 3.4 Send Query to Cloudberry
+#### 3.1 Send the query to Cloudberry
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @query3.json http://localhost:9000/berry
+curl -X POST -H "Content-Type: application/json" -d @count-groupby-state-day.json http://localhost:9000/berry
 ```
 **(Note: Press `[ctrl] + c` to exit query result mode)**
 
-### 4. Enable Query Slicing
+The expected result should be the count of tweets per state and day on the specified keywords
 
-#### 4.1 Create a new `query4.json` file
- - `vi query4.json`
- - Press `a` to enter *inserting* mode
-
-#### 4.2 Copy the following query and paste it to the `query4.json` file
-
+```json
+[  
+   {  
+      "state":12,
+      "day":"2018-05-17T00:00:00.000Z",
+      "count":1
+   },
+   {  
+      "state":12,
+      "day":"2018-09-13T00:00:00.000Z",
+      "count":1
+   },
+   ...
+   {  
+      "state":72,
+      "day":"2018-04-07T00:00:00.000Z",
+      "count":1
+   }
+]
+```
+### 4. Enable Query Slicing(DRUM)
 - ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
 - ***(Return the results progressively every 300 milliseconds)***
 
@@ -394,7 +402,7 @@ curl -X POST -H "Content-Type: application/json" -d @query3.json http://localhos
     {
       "field": "create_at",
       "relation": "inRange",
-      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
+      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T23:59:59.000Z"]
     },
     {
       "field": "text",
@@ -435,15 +443,13 @@ curl -X POST -H "Content-Type: application/json" -d @query3.json http://localhos
 }
 ```
 
-#### 4.3 Save the `query4.json` file
- - Press `[ESC]` to escape *inserting* mode
- - Type `:wq` -> `[Enter]` to save the file
-
-#### 4.4 Send Query to Cloudberry
+#### 4.1 Send the query to Cloudberry
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @query4.json http://localhost:9000/berry
+curl -X POST -H "Content-Type: application/json" -d @drum-query.json http://localhost:9000/berry
 ```
 **(Note: Press `[ctrl] + c` to exit query result mode)**
+
+The expected result should be returned in two batches
 
 #### 4.5 Switch between `Accumulate` mode and `Delta` mode
  - By default, Cloudberry will return the accumulated results progressively, meaning, every time the results returned are the entire aggregation numbers computed so far.
@@ -459,7 +465,7 @@ curl -X POST -H "Content-Type: application/json" -d @query4.json http://localhos
     {
       "field": "create_at",
       "relation": "inRange",
-      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T00:00:00.000Z"]
+      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T23:59:59.000Z"]
     },
     {
       "field": "text",
@@ -500,7 +506,7 @@ curl -X POST -H "Content-Type: application/json" -d @query4.json http://localhos
   }
 }
 ```
- - Send the `query4.json` again to see the difference.
+ - Send the query again to see the difference.
 
 ***
 
