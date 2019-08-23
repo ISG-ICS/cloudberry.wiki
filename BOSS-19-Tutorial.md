@@ -73,7 +73,7 @@ ssh cloudberry@[your aws ip]
 
 #### 1.2 Go to `apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin` directory
 ```bash
-cd apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
+cd ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
 ```
 
 #### 1.3 Start AsterixDB
