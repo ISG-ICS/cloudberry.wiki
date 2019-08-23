@@ -231,9 +231,9 @@ To Query Cloudberry, you can query using RESTful HTTP connection by sending the 
 ssh cloudberry@[your aws ip]
 ```
 
-#### 1.2 Go to `~\Queries` directory
+#### 1.2 Go to `~\queries` directory
 ```bash
-cd ~/Queries
+cd ~/queries
 ```
 
 ### 1. Simple Query
@@ -391,7 +391,7 @@ The expected result should be the count of tweets per state and day on the speci
    }
 ]
 ```
-### 4. Enable Query Slicing(DRUM)
+### 4. Enable Query Slicing (DRUM)
 - ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
 - ***(Return the results progressively every 300 milliseconds)***
 
