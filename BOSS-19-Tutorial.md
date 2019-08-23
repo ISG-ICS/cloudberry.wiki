@@ -170,6 +170,8 @@ Data ingestion completed!
 ### 4. Start TwitterMap
 
 #### 4.1 Start Twittermap
+In the same terminal of ingestion, run the following:
+
 ```bash
 sbt "project web" "run 9001"
 ```
