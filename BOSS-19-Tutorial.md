@@ -176,7 +176,7 @@ In the same terminal of ingestion, run the following:
 sbt "project web" "run 9001"
 ```
 
-Wait until the shell prints the messages shown as following:
+Wait until the shell prints the following messages:
 ```bash
 --- (Running the application, auto-reloading is enabled) ---
 
