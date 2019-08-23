@@ -396,6 +396,9 @@ The result is the following:
 ]
 ```
 ### 4. Enable Query Slicing (DRUM)
+
+[Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.
+
 - ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
 - ***Optionally return the results progressively with an interval of 300ms.***
 
