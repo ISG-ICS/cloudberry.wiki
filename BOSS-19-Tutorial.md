@@ -285,7 +285,7 @@ The following show the result:
 ```
 ### 2. Keyword Query
 
-***Return the `create_at` and `id` values of the 5 latest tweets that contain the keyword `hurricane`***
+***Return the `create_at` and `id` values of the 5 latest tweets that contain the keyword `hurricane`.***
 
 ```json
 {
@@ -322,7 +322,7 @@ The following are the results:
 
 ### 3. Aggregation Query
 
-***Return per-state and per-day count of tweets that contain keywords `hurricane` and `florence` in 2018***
+***Return per-state and per-day count of tweets that contain keywords `hurricane` and `florence` in 2018.***
 ```json
 {
   "dataset": "twitter.ds_tweet",
@@ -373,7 +373,7 @@ curl -X POST -H "Content-Type: application/json" -d @count-groupby-state-day.jso
 ```
 **(Note: Press `[ctrl] + c` to exit the query result mode)**
 
-The expected result should be the count of tweets per state and day on the specified keywords
+The result is the following:
 
 ```json
 [  
@@ -397,7 +397,7 @@ The expected result should be the count of tweets per state and day on the speci
 ```
 ### 4. Enable Query Slicing (DRUM)
 - ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
-- ***(Return the results progressively every 300 milliseconds)***
+- ***Optionally return the results progressively with an interval of 300ms.***
 
 ```json
 {
@@ -453,14 +453,15 @@ curl -X POST -H "Content-Type: application/json" -d @drum-query.json http://loca
 ```
 **(Note: Press `[ctrl] + c` to exit the query result mode)**
 
-The expected result should be returned in two batches
+The result should be returned in two batches.
 
-#### 4.5 Switch between `Accumulate` mode and `Delta` mode
- - By default, Cloudberry will return the accumulated results progressively, meaning, every time the results returned are the entire aggregation numbers computed so far.
- - If you want the progressive results to be returned in a disjoint delta manner, you can just add another entry into the `options` element: `returnDelta: true`.
+#### 4.5 Switch between `Accumulate` mode and `Delta` mode:
+
+ - By default, Cloudberry returns the accumulated results progressively, i.e., the results returned in each batch are the entire aggregation numbers computed so far.
+ - If you want the progressive results to be returned just for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
 
 - ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
-- ***(Return the results progressively every 300 milliseconds only in `delta` mode)***
+- ***Optionally return the results progressively with an interval of 300ms in the `delta` mode.***
 
 ```json
 {
@@ -512,6 +513,6 @@ The expected result should be returned in two batches
 ```
  - Send the query again to see the difference.
 
-## Congratulations! You've finished this tutorial! 
+## You've finished this tutorial!  Congratulations! 
 
-### For further information about how to use Cloudberry and even contribute to Cloudberry, please refer to the Documentations in our Github Wiki.
+### For further information about how to use Cloudberry and contribute to the project, please refer to the Documentations in our Github Wiki.
