@@ -240,8 +240,8 @@ ssh cloudberry@[your aws ip]
 cd ~/queries
 ```
 
-### 1. Simple Query
-***Return the latest one tweet***
+### 1. Select Query
+***Return the latest tweet***
 
 ```json
 {
@@ -261,7 +261,7 @@ curl -X POST -H "Content-Type: application/json" -d @simple-latest-tweet.json ht
 ```
 **(Note: Press `[ctrl] + c` to exit query result mode)**
 
-The expected result should be the latest tweet as below
+The following show the result:
 ```json
 {  
    "place.bounding_box":[[-71.625705,42.310982],[-71.475702,42.380659]],
@@ -285,7 +285,7 @@ The expected result should be the latest tweet as below
 ```
 ### 2. Keyword Query
 
-***Return the latest 5 tweets' (`create_at` and `id`) that contain keyword `hurricane`***
+***Return the `create_at` and `id` values of the 5 latest tweets that contain the keyword `hurricane`***
 
 ```json
 {
@@ -309,7 +309,7 @@ curl -X POST -H "Content-Type: application/json" -d @keyword-latest-5tweets.json
 ```
 **(Note: Press `[ctrl] + c` to exit query result mode)**
 
-The expected result should be the latest 5 tweets including only the specified fields
+The following are the results:
 ```json
 [  
    {"create_at":"2019-05-07T00:47:46.000Z","id":1125562834056896512},
