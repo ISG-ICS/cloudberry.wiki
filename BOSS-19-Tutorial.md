@@ -61,8 +61,12 @@ Run "sudo yum update" to apply all updates.
 * 16GB memory
 * 4 vCPUs
 * OS: Amazon Linux
-* Java 8 SDK 
-* sbt 0.13 (scala building tool)
+* Installed Software:
+  * Java 8 SDK 
+  * sbt 0.13 (scala building tool)
+  * AsterixDB
+* Data:
+  * Sample Tweets (1M): 2018-01-01 ~ 2019-08-24
 
 ## IV) Start Cloudberry and Twittermap
 
