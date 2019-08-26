@@ -103,7 +103,7 @@ Wait until you see the following messages:
 
 #### 2.1 Open a new terminal connecting to your AWS machine
 ```bash
-ssh cloudberry@[your aws ip]
+ssh boss@[your aws ip]
 ```
 
 #### 2.2 Go to `~/cloudberry/examples/twittermap` directory
@@ -141,7 +141,7 @@ The first time you open the page, it could take up to several minutes to show th
 
 ### Schema
 
-The below json object describes the schema used in the TwitterMap application, which was already registered in Cloudberry:
+The below json object describes the schema used in the TwitterMap application, which is already registered in Cloudberry:
 ```json
 {
   "dataset":"twitter.ds_tweet",
@@ -166,103 +166,54 @@ The below json object describes the schema used in the TwitterMap application, w
 }
 ```
 
+*Before querying Cloudberry, check the current registered datasets in Asterixdb's console at [your aws ip]:19001*
+
+```sql
+select * from Metadata.`Dataset` where `DataverseName` like '%twitter%';
+```
+
+**(Note how there is only one dataset. After querying, you would notice more datasets are created as they represent views)**
+
 ### Send requests to Cloudberry
 
-You can send requests to Cloudberry using its RESTful API and providing a query as a json object.
+You can send requests to Cloudberry using its RESTful API by providing a query as a json object.
 
-#### 1.1 Open a new terminal connecting to your AWS machine
-```bash
-ssh cloudberry@[your aws ip]
-```
+The below requests can be done by using a Curl command to query cloudberry or use the console at [your aws ip]:9000
 
-#### 1.2 Go to `~/queries` directory
-```bash
-cd ~/queries
-```
+### 1. Select Query based on a filter condition
+***Return the tweet where the user ID equals a specific value***
 
-### 1. Select Query
-***Return the latest tweet***
+**Use Case in Twittermap** 
 
-```json
-{
-  "dataset": "twitter.ds_tweet",
-  "select" : {
-    "order" : ["-create_at"],
-    "limit": 1,
-    "offset": 0,
-    "field": ["*"]
-  }
-}
-```
-
-#### 1.1 Send the query to Cloudberry
-```bash
-curl -X POST -H "Content-Type: application/json" -d @simple-latest-tweet.json http://localhost:9000/berry
-```
-**(Note: Press `[ctrl] + c` to exit the query result mode)**
-
-The following show the result:
-```json
-{  
-   "place.bounding_box":[[-71.625705,42.310982],[-71.475702,42.380659]],
-   "favorite_count":0,
-   "geo_tag.countyID":25017,
-   "user.id":111986159,
-   "geo_tag.cityID":2538715,
-   "is_retweet":false,
-   "text":"Brewing with the back to be or tomorrow at the best to offer they are @ Deep County, CA [Portland Familes, San Maraporonic Makers -",
-   "retweet_count":0,
-   "in_reply_to_user":-1,
-   "id":1129340818383343622,
-   "coordinate":[-71.50138889,42.36916667],
-   "in_reply_to_status":-1,
-   "geo_tag.stateID":25,
-   "create_at":"2019-05-17T11:00:07.000Z",
-   "lang":"en",
-   "user.profile_image_url":"http://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png",
-   "user.name":"Hazel Dashawn"
-}
-```
-### 2. Keyword Query
-
-***Return the `create_at` and `id` values of the 5 latest tweets that contain the keyword `hurricane`.***
+Clickin/Hovering over a point on pinmap
+![Pinmap hover](https://docs.google.com/drawings/d/e/2PACX-1vScHA9b9wamaPmVnB1DJTrme9zv-UUHoNRYKWeCZDkWcekl64pYad2AbqTC9hmZN0cYZLOdFHX_NMPE/pub?w=955&h=606)
 
 ```json
 {
   "dataset": "twitter.ds_tweet",
   "filter": [{
-    "field": "text",
-    "relation": "contains",
-    "values": ["hurricane"]
+    "field": "id",
+    "relation": "=",
+    "values": "962131679438688257"
   }],
   "select" : {
     "order" : ["-create_at"],
     "limit": 5,
     "offset" : 0,
-    "field": ["create_at", "id"]
+    "field": ["*"]
   }
 }
 ```
-#### 2.1 Send the query to Cloudberry
-```bash
-curl -X POST -H "Content-Type: application/json" -d @keyword-latest-5tweets.json http://localhost:9000/berry
-```
-**(Note: Press `[ctrl] + c` to exit the query result mode)**
 
-The following are the results:
-```json
-[  
-   {"create_at":"2019-05-07T00:47:46.000Z","id":1125562834056896512},
-   {"create_at":"2019-05-06T14:07:23.000Z","id":1125401678339960832},
-   {"create_at":"2019-04-27T16:57:40.000Z","id":1122183041231667205},
-   {"create_at":"2019-04-25T00:57:01.000Z","id":1121216507822788608},
-   {"create_at":"2019-04-12T15:28:52.000Z","id":1116724875949957121}
-]
-```
-
-### 3. Aggregation Query
+### 2. Aggregation Query
 
 ***Return per-state and per-day count of tweets that contain keywords `hurricane` and `florence` in 2018.***
+
+**Use Case in Twittermap** 
+
+Countmap
+![Countmap](https://docs.google.com/drawings/d/e/2PACX-1vQex1ds337LvsGRh4haztDUHWvFoPb-86s48i_z4Y7W0Fsbc9GGV61-cP7KFKsdbLCj8GduWev7Aaqp/pub?w=959&h=469)
+
 ```json
 {
   "dataset": "twitter.ds_tweet",
@@ -307,40 +258,17 @@ The following are the results:
   }
 }
 ```
-#### 3.1 Send the query to Cloudberry
-```bash
-curl -X POST -H "Content-Type: application/json" -d @count-groupby-state-day.json http://localhost:9000/berry
-```
-**(Note: Press `[ctrl] + c` to exit the query result mode)**
 
-The result is the following:
-
-```json
-[  
-   {  
-      "state":12,
-      "day":"2018-05-17T00:00:00.000Z",
-      "count":1
-   },
-   {  
-      "state":12,
-      "day":"2018-09-13T00:00:00.000Z",
-      "count":1
-   },
-   ...
-   {  
-      "state":72,
-      "day":"2018-04-07T00:00:00.000Z",
-      "count":1
-   }
-]
-```
-### 4. Enable Query Slicing (DRUM)
+### 3. Enable Query Slicing (DRUM)
 
 [Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.
 
 - ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
 - ***Optionally return the results progressively with an interval of 300ms.***
+
+**Use Case in Twittermap** 
+
+Show results progressively in Twittermap
 
 ```json
 {
@@ -390,21 +318,19 @@ The result is the following:
 }
 ```
 
-#### 4.1 Send the query to Cloudberry
-```bash
-curl -X POST -H "Content-Type: application/json" -d @drum-query.json http://localhost:9000/berry
-```
-**(Note: Press `[ctrl] + c` to exit the query result mode)**
+**(Notice how the results are returned in batches. Also notice that the data in every batch includes the previous results. Finally, notice the last batch result includes the keyword "DONE" to indicate the full result returned. The rhythm can be tuned in the SliceMillis option )**
 
-The result should be returned in two batches.
-
-#### 4.5 Switch between `Accumulate` mode and `Delta` mode:
+#### Switch between `Accumulate` mode and `Delta` mode:
 
  - By default, Cloudberry returns the accumulated results progressively, i.e., the results returned in each batch are the entire aggregation numbers computed so far.
  - If you want the progressive results to be returned just for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
 
 - ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
 - ***Optionally return the results progressively with an interval of 300ms in the `delta` mode.***
+
+**Use Case in Twittermap** 
+
+Show the delta difference in every batch as the case in pinmap zoom in and out
 
 ```json
 {
