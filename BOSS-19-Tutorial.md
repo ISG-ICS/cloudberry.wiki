@@ -6,10 +6,12 @@ Welcome to Cloudberry tutorial at [BOSS 2019](http://boss.dima.tu-berlin.de/) co
 In this tutorial, you'll do the following steps:
  - **Get your machine**
    - We provide each of you an AWS EC2 machine. You'll register your name to obtain one machine and keep the IP address of that machine for use.
- - **Deploy Twittermap, Cloudberry, and AsterixDB**
-   - Deploy your own stack of AsterixDB database, Cloudberry middleware, and Twittermap application on an Amazon AWS EC2 machine that we provide. 
- - **Learn to use Cloudberry RESTFul API**
+ - **Start Cloudberry and Twittermap**
+   - Start your own Cloudberry middleware, and Twittermap application on an Amazon AWS EC2 machine that we provide. 
+   - Play with the Twittermap Application to enjoin the power of data visualization.
+ - **Try examples querying Cloudberry through RESTFul API**
    - Run real queries against Cloudberry to learn how to use it to accelerate your application queries through Cloudberry's RESTFul API.
+   - Enjoin the power of Cloudberry to improve user experience.
 
 **The following diagram illustrates Twittermap architecture**
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQ6S8p9fBMepAAEOKIVzlnVEdDlCbFkpTuopSQ4M076nEy2w21omOOTTheKwWg7NArExIrBYhrUvX3I/pub?w=729&amp;h=359">
@@ -36,10 +38,10 @@ Open a terminal on your own laptop.
 
 Run the following command:
 ```bash
-ssh cloudberry@[your aws ip]
+ssh boss@[your aws ip]
 ```
 
-Type password: `cloudberry`
+Type password: `boss`
 
 If you see the following message, you're in! ^^
 ```bash
@@ -52,66 +54,25 @@ Last login: Wed Aug 21 17:31:55 2019 from dhcp-v097-215.mobile.uci.edu
 https://aws.amazon.com/amazon-linux-2/
 4 package(s) needed for security, out of 12 available
 Run "sudo yum update" to apply all updates.
-[cloudberry@ip-172-31-29-92 ~]$ 
+[boss@ip-172-31-29-92 ~]$ 
 ```
 
 ## III) System settings
-* 8GB memory
-* 2 vCPUs
+* 16GB memory
+* 4 vCPUs
 * OS: Amazon Linux
 * Java 8 SDK 
-* sbt 0.13
+* sbt 0.13 (scala building tool)
 
-## IV) Deploy Twittermap, Cloudberry and AsterixDB
+## IV) Start Cloudberry and Twittermap
 
-### 1. Start AsterixDB
+> **Note**
+> Backend database (AsterixDB) is already installed and started for you.
+> Web Console of AsterixDB is `http://[your aws ip]:19001`
 
-#### 1.1 Open a new terminal connecting to your AWS machine
-```bash
-ssh cloudberry@[your aws ip]
-```
+### 1. Start Cloudberry
 
-#### 1.2 Go to `apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin` directory
-```bash
-cd ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
-```
-
-#### 1.3 Start AsterixDB
-```bash
-./start-sample-cluster.sh 
-```
-
-Wait until you see the following messages:
-```bash
-CLUSTERDIR=/home/cloudberry/apache-asterixdb-0.9.5-SNAPSHOT/opt/local
-INSTALLDIR=/home/cloudberry/apache-asterixdb-0.9.5-SNAPSHOT
-LOGSDIR=/home/cloudberry/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/logs
-
-INFO: Starting sample cluster...
-INFO: Waiting up to 30 seconds for cluster 127.0.0.1:19002 to be available.
-INFO: Cluster started and is ACTIVE.
-```
-
-#### 1.4 Verify AsterixDB is up
-
-Open your Internet Browser and go this link `http://[your aws ip]:19001`.
-
-Copy the following query to the left input box.
-
-```sql
-select * from Metadata.`Dataverse`;
-````
-
-If you see the following result shown on the right, the AsterixDB is running well!
-```bash
-{ "Dataverse": { "DataverseName": "Default", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Fri Aug 23 17:36:55 UTC 2019", "PendingOp": 0 } }
-{ "Dataverse": { "DataverseName": "Metadata", "DataFormat": "org.apache.asterix.runtime.formats.NonTaggedDataFormat", "Timestamp": "Fri Aug 23 17:36:55 UTC 2019", "PendingOp": 0 } }
-```
-
-
-### 2. Start Cloudberry
-
-#### 2.1 Go to `~/cloudberry/cloudberry` directory
+#### 1.1 Go to `~/cloudberry/cloudberry` directory
 ```bash
 cd ~/cloudberry/cloudberry
 ```
@@ -134,44 +95,19 @@ Wait until you see the following messages:
 (Server started, use Ctrl+D to stop and go back to the console...)
 ```
 
-### 3. Ingest synthetic sample tweets (about 100K) data into AsterixDB
+### 2. Start TwitterMap
 
-#### 3.1 Open a new terminal connecting to your AWS machine
+#### 2.1 Open a new terminal connecting to your AWS machine
 ```bash
 ssh cloudberry@[your aws ip]
 ```
 
-#### 3.2 Go to `~/cloudberry/examples/twittermap` directory
+#### 2.2 Go to `~/cloudberry/examples/twittermap` directory
 ```bash
-cd ~/cloudberry/examples/twittermap/
+cd ~/cloudberry/examples/twittermap
 ```
 
-#### 3.3 Ingest the data into AsterixDB
-```bash
-./script/ingestAllTwitterToLocalCluster.sh
-```
-
-This step would take a while.  When it finishes，you should see the following messages:
-```bash
->>> An ingestion process is done.
-[success] Total time: 1 s, completed Aug 23, 2019 6:03:02 PM
-Ingested drugmap dataset.
-{
-	"requestID": "50f6261c-ef4e-42d8-9280-2db902aa8de6",
-	"plans":{},
-	"status": "success",
-	"metrics": {
-		...
-	}
-}
-Data ingestion completed!
-```
-
-### 4. Start TwitterMap
-
-#### 4.1 Start Twittermap
-In the same terminal of ingestion, run the following:
-
+#### 2.3 Start Twittermap
 ```bash
 sbt "project web" "run 9001"
 ```
@@ -185,7 +121,7 @@ Wait until the shell prints the following messages:
 (Server started, use Ctrl+D to stop and go back to the console...)
 ```
 
-#### 4.2 Visualizing tweets on TwitterMap
+### 3 Visualizing tweets on TwitterMap
 
 Open your Internet Browser and go this link `http://[your aws ip]:9001`.
 
