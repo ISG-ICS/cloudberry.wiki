@@ -133,7 +133,7 @@ The first time you open the page, it could take up to several minutes to show th
 
 (Note: Firefox users have to go to `about:config` and change `privacy.trackingprotection.enabled` to `false` and restart Firefox)
 
-![twittermap-screen](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/quick-start-guide-screenshot-1024x564.png)
+![twittermap-screen](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-screen-shot.png)
 
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
