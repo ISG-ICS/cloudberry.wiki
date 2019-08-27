@@ -133,18 +133,22 @@ The first time you open the page, it could take up to several minutes to show th
 
 (Note: Firefox users have to go to `about:config` and change `privacy.trackingprotection.enabled` to `false` and restart Firefox)
 
-![twittermap-screen](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-screen-shot.png)
+![twittermap-screenshot](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-screen-shot.png)
 
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
 ## V) Under-the-hood of Cloudberry
 
-### Schema
+### Check Schema Metadata in Cloudberry
+
+Access `http://[your aws ip]:9000` to check the schema of datasets in Cloudberry.
+
+![schema](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-schema.png)
 
 The below json object describes the schema used in the TwitterMap application, which is already registered in Cloudberry:
 ```json
 {
-  "dataset":"twitter.ds_tweet",
+  "name":"twitter.ds_tweet",
   "schema":{
     ...
     "dimension":[
@@ -160,33 +164,67 @@ The below json object describes the schema used in the TwitterMap application, w
     "measurement":[
       {"name":"text","isOptional":false,"datatype":"Text"}
     ],
-    "primaryKey":["id"],
-    "timeField":"create_at"
-  }
+    ...
+  },
+  ...
 }
 ```
 
-*Before querying Cloudberry, check the current registered datasets in Asterixdb's console at [your aws ip]:19001*
+### Check datasets in AsterixDB
+
+Access `http://[your aws ip]:19001` to check the datasets created by Cloudberry inside AsterixDB.
+
+Copy the following query to the `Query` box, and click `Run` button.
 
 ```sql
-select * from Metadata.`Dataset` where `DataverseName` like '%twitter%';
+select `DatasetName` from Metadata.`Dataset` where `DataverseName` = 'twitter';
+```
+The result should only include the **raw tables** (no materialized views), as following.
+
+```json
+{ "DatasetName": "dsCityPopulation" }
+{ "DatasetName": "dsCountyPopulation" }
+{ "DatasetName": "dsStatePopulation" }
+{ "DatasetName": "ds_tweet" }
+...
 ```
 
-**(Note how there is only one dataset. After querying, you would notice more datasets are created as they represent views)**
+**Note: as we send queries as following, you should see more datasets (ds_tweet_[hash value]) are created as they represent materialized views**
 
 ### Send requests to Cloudberry
 
 You can send requests to Cloudberry using its RESTful API by providing a query as a json object.
 
-The below requests can be done by using a Curl command to query cloudberry or use the console at [your aws ip]:9000
+You can use either `curl` command or the `web console` to send requests to Cloudberry.
+
+#### Using `curl` command
+
+Go to `~/queries` directory.
+
+```bash
+curl -X POST -H "Content-Type: application/json" -d @[query filename] http://localhost:9000/berry
+```
+**(Note: type `Ctrl+C` to stop query result mode from `curl`)**
+
+#### Using `web console`
+
+Access `http://[your aws ip]:9000` -> `query` tab, copy json request to the `Query` box and click `Submit` button.
+
+### 
 
 ### 1. Select Query based on a filter condition
-***Return the tweet where the user ID equals a specific value***
 
-**Use Case in Twittermap** 
+***Return the tweet where the tweet ID equals a specific value***
 
-Clickin/Hovering over a point on pinmap
-![Pinmap hover](https://docs.google.com/drawings/d/e/2PACX-1vScHA9b9wamaPmVnB1DJTrme9zv-UUHoNRYKWeCZDkWcekl64pYad2AbqTC9hmZN0cYZLOdFHX_NMPE/pub?w=955&h=606)
+ - **Use Case in Twittermap** 
+
+Hover over any point on pinmap
+
+![pinmap-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-pinmap-query.png)
+
+ - **Copy the `id` value from the hyperlink and paste to the `values` entry in the following query**
+
+![pinmap-query-id](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-pinmap-query-id.png)
 
 ```json
 {
@@ -194,39 +232,35 @@ Clickin/Hovering over a point on pinmap
   "filter": [{
     "field": "id",
     "relation": "=",
-    "values": "962131679438688257"
+    "values": "962724417301184512"
   }],
   "select" : {
-    "order" : ["-create_at"],
-    "limit": 5,
+    "order" : [],
+    "limit": 1,
     "offset" : 0,
     "field": ["*"]
   }
 }
 ```
 
-### 2. Aggregation Query
+### 2. Group-By Categorical Attribute
 
-***Return per-state and per-day count of tweets that contain keywords `hurricane` and `florence` in 2018.***
+***Return per-state count of tweets that contain keywords `earthquake`***
 
 **Use Case in Twittermap** 
 
 Countmap
-![Countmap](https://docs.google.com/drawings/d/e/2PACX-1vQex1ds337LvsGRh4haztDUHWvFoPb-86s48i_z4Y7W0Fsbc9GGV61-cP7KFKsdbLCj8GduWev7Aaqp/pub?w=959&h=469)
+
+![countmap-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-countmap-query.png)
 
 ```json
 {
   "dataset": "twitter.ds_tweet",
   "filter": [
     {
-      "field": "create_at",
-      "relation": "inRange",
-      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T23:59:59.000Z"]
-    },
-    {
       "field": "text",
       "relation": "contains",
-      "values": ["hurricane", "florence"]
+      "values": ["earthquake"]
     }
   ],
   "group": {
@@ -234,7 +268,43 @@ Countmap
         {
           "field": "geo_tag.stateID",
           "as": "state"
+        }
+      ],
+    "aggregate": [
+      {
+        "field": "*",
+        "apply": {
+          "name": "count"
         },
+        "as": "count"
+      }
+      ]
+  }
+}
+```
+
+### 3. Group-By Numerical Attribute
+
+***Return per-day count of tweets that contain keywords `earthquake`***
+
+**Use Case in Twittermap** 
+
+Timebar
+
+![timebar-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-timebar-query.png)
+
+```json
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [
+    {
+      "field": "text",
+      "relation": "contains",
+      "values": ["earthquake"]
+    }
+  ],
+  "group": {
+    "by": [
         {
           "field": "create_at",
           "apply": {
@@ -259,26 +329,14 @@ Countmap
 }
 ```
 
-### 3. Enable Query Slicing (DRUM)
+### 4. Expensive Query without Slicing
 
-[Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.
-
-- ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
-- ***Optionally return the results progressively with an interval of 300ms.***
-
-**Use Case in Twittermap** 
-
-Show results progressively in Twittermap
+- ***Return per-state count of tweets that contain keywords `job`.*** 
 
 ```json
 {
   "dataset": "twitter.ds_tweet",
   "filter": [
-    {
-      "field": "create_at",
-      "relation": "inRange",
-      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T23:59:59.000Z"]
-    },
     {
       "field": "text",
       "relation": "contains",
@@ -290,16 +348,6 @@ Show results progressively in Twittermap
         {
           "field": "geo_tag.stateID",
           "as": "state"
-        },
-        {
-          "field": "create_at",
-          "apply": {
-            "name": "interval",
-            "args": {
-              "unit": "day"
-            }
-          },
-          "as": "day"
         }
       ],
     "aggregate": [
@@ -310,37 +358,72 @@ Show results progressively in Twittermap
         },
         "as": "count"
       }
-      ]
-  },
-  "option":{
-   "sliceMillis": 300
+    ]
   }
 }
 ```
 
-**(Notice how the results are returned in batches. Also notice that the data in every batch includes the previous results. Finally, notice the last batch result includes the keyword "DONE" to indicate the full result returned. The rhythm can be tuned in the SliceMillis option )**
+If no materialized view available for a popular keyword, the first time the query could take a long time, 10~15 seconds. Without `Query Slicing`, the user experience is intolerable.
+
+### 5. Expensive Query with Slicing (DRUM)
+
+[Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.
+
+- ***Return per-state count of tweets that contain keywords `job`.*** 
+- ***Optionally return the results progressively with an interval of 500ms.***
+
+```json
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [
+    {
+      "field": "text",
+      "relation": "contains",
+      "values": ["job"]
+    }
+  ],
+  "group": {
+    "by": [
+        {
+          "field": "geo_tag.stateID",
+          "as": "state"
+        }
+      ],
+    "aggregate": [
+      {
+        "field": "*",
+        "apply": {
+          "name": "count"
+        },
+        "as": "count"
+      }
+    ]
+  },
+  "select" : {
+    "order" : ["-count"],
+    "limit": 100,
+    "offset" : 0
+  },
+  "option":{
+   "sliceMillis": 500
+  }
+}
+```
+
+**(Notice how the results are returned in batches. Also notice that the data in every batch includes the previous results. Finally, notice the last batch result includes the keyword "DONE" to indicate the full result returned. The rhythm can be tuned in the SliceMillis option)**
 
 #### Switch between `Accumulate` mode and `Delta` mode:
 
  - By default, Cloudberry returns the accumulated results progressively, i.e., the results returned in each batch are the entire aggregation numbers computed so far.
  - If you want the progressive results to be returned just for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
 
-- ***Return per-state and per-day count of tweets that contain keywords `job` in 2018.*** 
-- ***Optionally return the results progressively with an interval of 300ms in the `delta` mode.***
-
-**Use Case in Twittermap** 
-
-Show the delta difference in every batch as the case in pinmap zoom in and out
+- ***Return per-state count of tweets that contain keywords `job`*** 
+- ***Optionally return the results progressively with an interval of 500ms in the `delta` mode.***
 
 ```json
 {
   "dataset": "twitter.ds_tweet",
   "filter": [
-    {
-      "field": "create_at",
-      "relation": "inRange",
-      "values": ["2018-01-01T00:00:00.000Z", "2018-12-31T23:59:59.000Z"]
-    },
     {
       "field": "text",
       "relation": "contains",
@@ -352,16 +435,6 @@ Show the delta difference in every batch as the case in pinmap zoom in and out
         {
           "field": "geo_tag.stateID",
           "as": "state"
-        },
-        {
-          "field": "create_at",
-          "apply": {
-            "name": "interval",
-            "args": {
-              "unit": "day"
-            }
-          },
-          "as": "day"
         }
       ],
     "aggregate": [
@@ -372,10 +445,15 @@ Show the delta difference in every batch as the case in pinmap zoom in and out
         },
         "as": "count"
       }
-      ]
+    ]
+  },
+  "select" : {
+    "order" : ["-count"],
+    "limit": 100,
+    "offset" : 0
   },
   "option":{
-   "sliceMillis": 300,
+   "sliceMillis": 500,
    "returnDelta": true
   }
 }
