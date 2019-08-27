@@ -139,7 +139,7 @@ The first time you open the page, it could take up to several minutes to show th
 
 ## V) Under-the-hood of Cloudberry
 
-### Check Schema Metadata in Cloudberry
+### 1. Check Schema Metadata in Cloudberry
 
 Access `http://[your aws ip]:9000` to check the schema of datasets in Cloudberry.
 
@@ -170,7 +170,7 @@ The below json object describes the schema used in the TwitterMap application, w
 }
 ```
 
-### Check datasets in AsterixDB
+### 2. Check datasets in AsterixDB
 
 Access `http://[your aws ip]:19001` to check the datasets created by Cloudberry inside AsterixDB.
 
@@ -191,7 +191,7 @@ The result should only include the **raw tables** (no materialized views), as fo
 
 **Note: as we send queries as following, you should see more datasets (ds_tweet_[hash value]) are created as they represent materialized views**
 
-### Send requests to Cloudberry
+### 3. Send requests to Cloudberry
 
 You can send requests to Cloudberry using its RESTful API by providing a query as a json object.
 
@@ -212,7 +212,7 @@ Access `http://[your aws ip]:9000` -> `query` tab, copy json request to the `Que
 
 ### 
 
-### 1. Select Query based on a filter condition
+### 3.1. Select Query based on a filter condition [select-id.json]
 
 ***Return the tweet where the tweet ID equals a specific value***
 
@@ -243,7 +243,10 @@ Hover over any point on pinmap
 }
 ```
 
-### 2. Group-By Categorical Attribute
+(Notice the query time when there is no view.
+ Now repeat Step 2. and see the newly added View. Repeat Step 3.1 and note how the time reduced exploiting the view)
+
+### 3.2. Group-By Categorical Attribute [count-per-state.json]
 
 ***Return per-state count of tweets that contain keywords `earthquake`***
 
@@ -283,7 +286,7 @@ Countmap
 }
 ```
 
-### 3. Group-By Numerical Attribute
+### 3.3. Group-By Numerical Attribute [count-per-day.json]
 
 ***Return per-day count of tweets that contain keywords `earthquake`***
 
@@ -329,7 +332,7 @@ Timebar
 }
 ```
 
-### 4. Expensive Query without Slicing
+### 3.4. Expensive Query without Slicing [expensive-count.json]
 
 - ***Return per-state count of tweets that contain keywords `job`.*** 
 
@@ -365,7 +368,7 @@ Timebar
 
 If no materialized view available for a popular keyword, the first time the query could take a long time, 10~15 seconds. Without `Query Slicing`, the user experience is intolerable.
 
-### 5. Expensive Query with Slicing (DRUM)
+### 3.5. Expensive Query with Slicing (DRUM) [drum.json]
 
 [Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.
 
@@ -412,7 +415,7 @@ If no materialized view available for a popular keyword, the first time the quer
 
 **(Notice how the results are returned in batches. Also notice that the data in every batch includes the previous results. Finally, notice the last batch result includes the keyword "DONE" to indicate the full result returned. The rhythm can be tuned in the SliceMillis option)**
 
-#### Switch between `Accumulate` mode and `Delta` mode:
+#### 3.6. Switch between `Accumulate` mode and `Delta` mode [delta.json]
 
  - By default, Cloudberry returns the accumulated results progressively, i.e., the results returned in each batch are the entire aggregation numbers computed so far.
  - If you want the progressive results to be returned just for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
