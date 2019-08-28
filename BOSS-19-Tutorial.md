@@ -170,22 +170,19 @@ The below json object describes the schema used in the TwitterMap application, w
 }
 ```
 
-### 2. Check datasets in AsterixDB
+### 2. Check views in Cloudberry metadata
 
-Access `http://[your aws ip]:19001` to check the datasets created by Cloudberry inside AsterixDB.
+Access `http://[your aws ip]:19001` to check the metadata table used by Cloudberry inside AsterixDB.
 
 Copy the following query to the `Query` box, and click `Run` button.
 
 ```sql
-select `DatasetName` from Metadata.`Dataset` where `DataverseName` = 'twitter';
+select name as `viewName`, createQuery.`filter`[0] as `filter` from berry.meta where createQuery is not unknown;
 ```
-The result should only include the **raw tables** (no materialized views), as following.
+The result should include all the **materialized views** and their filter conditions, as following.
 
 ```json
-{ "DatasetName": "dsCityPopulation" }
-{ "DatasetName": "dsCountyPopulation" }
-{ "DatasetName": "dsStatePopulation" }
-{ "DatasetName": "ds_tweet" }
+{ "viewName": "twitter.ds_tweet_c5285abd05d46a954151ddf9b8128114", "filter": { "field": "text", "relation": "contains", "values": [ "hurricane" ] } }
 ...
 ```
 
