@@ -58,7 +58,7 @@ Run "sudo yum update" to apply all updates.
 ```
 
 ## III) System settings
-* 16GB memory
+* 8GB memory
 * 4 vCPUs
 * OS: Amazon Linux
 * Installed Software:
@@ -66,7 +66,7 @@ Run "sudo yum update" to apply all updates.
   * sbt 0.13 (scala building tool)
   * AsterixDB
 * Data:
-  * Sample Tweets (1M): 2018-01-01 ~ 2019-08-24
+  * Sample Tweets (1M): 2018-01-01 ~ 2019-08-28
 
 ## IV) Start Cloudberry and Twittermap
 
@@ -238,9 +238,6 @@ Hover over any point on pinmap
 }
 ```
 
-(Notice the query time when there is no view.
- Now repeat Step 2. and see the newly added View. Repeat Step 3.1 and note how the time reduced exploiting the view)
-
 ### 3.2. Group-By Categorical Attribute [count-per-state.json]
 
 ***Return per-state count of tweets that contain keywords `earthquake`***
@@ -280,6 +277,9 @@ Countmap
   }
 }
 ```
+
+(Notice the query time when there is no view.
+ Now repeat Step 2. and see the newly added View. Repeat Step 3.2 and note how the time reduced exploiting the view)
 
 ### 3.3. Group-By Numerical Attribute [count-per-day.json]
 
