@@ -194,6 +194,10 @@ You can send requests to Cloudberry using its RESTful API by providing a query a
 
 You can use either the `web console` or `curl` command to send requests to Cloudberry.
 
+#### Using `web console` (Recommended)
+
+Access `http://[your aws ip]:9000` -> `query` tab, copy json request to the `Query` box and click `Submit` button.
+
 #### Using `curl` command
 
 Go to `~/queries` directory.
@@ -202,12 +206,6 @@ Go to `~/queries` directory.
 curl -X POST -H "Content-Type: application/json" -d @[query filename] http://localhost:9000/berry
 ```
 **(Note: type `Ctrl+C` to stop query result mode from `curl`)**
-
-#### Using `web console`
-
-Access `http://[your aws ip]:9000` -> `query` tab, copy json request to the `Query` box and click `Submit` button.
-
-### 
 
 ### 3.1. Select Query based on a filter condition [select-id.json]
 
