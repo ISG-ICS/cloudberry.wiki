@@ -192,7 +192,7 @@ The result should include all the **materialized views** and their filter condit
 
 You can send requests to Cloudberry using its RESTful API by providing a query as a json object.
 
-You can use either `curl` command or the `web console` to send requests to Cloudberry.
+You can use either the `web console` or `curl` command to send requests to Cloudberry.
 
 #### Using `curl` command
 
