@@ -444,4 +444,4 @@ If no materialized view is available for a popular keyword, the query could take
 
 ## Congratulations!  You've successfully finished this tutorial!  
 
-### For further information about how to use Cloudberry, please refer to the Documentations page.
+For further information about how to use Cloudberry, please refer to the "Documentation" pages.
