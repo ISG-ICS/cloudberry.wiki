@@ -173,37 +173,34 @@ Copy the following query to the `Query` box, and click the `Run` button.
 ```sql
 select name as `viewName`, createQuery.`filter`[0] as `filter` from berry.meta where createQuery is not unknown;
 ```
-The result should include all the **materialized views** and their filter conditions, as following.
+The result should include all the **materialized views** and their filtering conditions as follows.
 
 ```json
 { "viewName": "twitter.ds_tweet_c5285abd05d46a954151ddf9b8128114", "filter": { "field": "text", "relation": "contains", "values": [ "hurricane" ] } }
 ...
 ```
 
-**Note: as we send queries as following, you should see more datasets (ds_tweet_[hash value]) are created as they represent materialized views**
+**Note: as we send more queries, more datasets (ds_tweet_[hash value]) are created as materialized views.**
 
 ### 3. Send requests to Cloudberry
 
-You can send requests to Cloudberry using its RESTful API by providing a query as a json object.
+A request to the Cloudberry RESTful API is represented as json object.  You can use either the Web console or `curl` command to send such requests.
 
-You can use either the `web console` or `curl` command to send requests to Cloudberry.
+#### Using the Web console (Recommended)
 
-#### Using `web console` (Recommended)
-
-Access `http://[your aws ip]:9000` -> `query` tab, copy json request to the `Query` box and click `Submit` button.
+Access `http://[your aws ip]:9000` -> `query` tab, copy a json request to the `Query` box, and click the `Submit` button.
 
 #### Using `curl` command
 
-Go to `~/queries` directory.
-
 ```bash
+cd ~/queries
 curl -X POST -H "Content-Type: application/json" -d @[query filename] http://localhost:9000/berry
 ```
-**(Note: type `Ctrl+C` to stop query result mode from `curl`)**
+**Note: type `Ctrl+C` to stop the query result mode from `curl`.**
 
-### 3.1. Select Query based on a filter condition [select-id.json]
+### 3.1. Select query based on a filtering condition [select-id.json]
 
-***Return the tweet where the tweet ID equals a specific value***
+***Return the tweet where the tweet ID is equal to a specific value***
 
  - **Use Case in Twittermap** 
 
