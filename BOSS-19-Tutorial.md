@@ -57,16 +57,16 @@ Run "sudo yum update" to apply all updates.
 * OS: Amazon Linux
 * Installed Software:
   * Java 8 SDK 
-  * sbt 0.13 (scala building tool)
+  * sbt 0.13 (Scala building tool)
   * AsterixDB
 * Data:
-  * Sample Tweets (1M): 2018-01-01 ~ 2019-08-24
+  * Sample tweets (1M): 2018-01-01 ~ 2019-08-24
 
 ## IV) Start Cloudberry and Twittermap
 
 > **Note**
-> Backend database (AsterixDB) is already installed and started for you.
-> Web Console of AsterixDB is `http://[your aws ip]:19001`
+> Backend database (AsterixDB) is already installed and started.
+> Web console of AsterixDB is at `http://[your aws ip]:19001`
 
 ### 1. Start Cloudberry
 
@@ -95,12 +95,12 @@ Wait until you see the following messages:
 
 ### 2. Start TwitterMap
 
-#### 2.1 Open a new terminal connecting to your AWS machine
+#### 2.1 Open a new terminal shell connecting to your AWS machine
 ```bash
 ssh boss@[your aws ip]
 ```
 
-#### 2.2 Go to `~/cloudberry/examples/twittermap` directory
+#### 2.2 Go to the following directory
 ```bash
 cd ~/cloudberry/examples/twittermap
 ```
@@ -119,13 +119,13 @@ Wait until the shell prints the following messages:
 (Server started, use Ctrl+D to stop and go back to the console...)
 ```
 
-### 3 Visualizing tweets on TwitterMap
+### 3 Visualizing tweets
 
-Open your Internet Browser and go this link `http://[your aws ip]:9001`.
+Use your Web browser to open the link `http://[your aws ip]:9001`.
 
-The first time you open the page, it could take up to several minutes to show the following Web page:
+The first time you open the page, it could take up to several minutes to show the following Web page.
 
-(Note: Firefox users have to go to `about:config` and change `privacy.trackingprotection.enabled` to `false` and restart Firefox)
+(Note: Firefox users need to go to `about:config` and change `privacy.trackingprotection.enabled` to `false` and restart Firefox.)
 
 ![twittermap-screenshot](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-screen-shot.png)
 
@@ -133,9 +133,9 @@ The first time you open the page, it could take up to several minutes to show th
 
 ## V) Under-the-hood of Cloudberry
 
-### 1. Check Schema Metadata in Cloudberry
+### 1. Check schema metadata in Cloudberry
 
-Access `http://[your aws ip]:9000` to check the schema of datasets in Cloudberry.
+Access `http://[your aws ip]:9000` to check the schema of the datasets in Cloudberry.
 
 ![schema](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-schema.png)
 
@@ -164,11 +164,11 @@ The below json object describes the schema used in the TwitterMap application, w
 }
 ```
 
-### 2. Check views in Cloudberry metadata
+### 2. Check views in the Cloudberry metadata
 
 Access `http://[your aws ip]:19001` to check the metadata table used by Cloudberry inside AsterixDB.
 
-Copy the following query to the `Query` box, and click `Run` button.
+Copy the following query to the `Query` box, and click the `Run` button.
 
 ```sql
 select name as `viewName`, createQuery.`filter`[0] as `filter` from berry.meta where createQuery is not unknown;
