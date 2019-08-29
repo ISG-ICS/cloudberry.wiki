@@ -58,7 +58,6 @@ select * from Metadata.`Dataverse`;
 ```
 ## 2. Setup Cloudberry and TwitterMap:
 #### Step 2.1: Clone the Cloudberry Github repository.
-Open a new terminal:
 ```bash
 cd ~/quick-start
 git clone https://github.com/ISG-ICS/cloudberry.git
@@ -121,7 +120,6 @@ Socket 127.0.0.1:10005 - # of total ingested records: 268497
 Ingested city population dataset.
 ```
 #### Step 2.4: Start the TwitterMap Web server (in port 9001):
-Open a new terminal:
 ```bash
 cd ~/quick-start/cloudberry/examples/twittermap/
 sbt "project web" "run 9001"
