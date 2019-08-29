@@ -59,7 +59,7 @@ Run "sudo yum update" to apply all updates.
 
 ## III) System settings
 * 8GB memory
-* 4 vCPUs
+* 2 vCPUs
 * OS: Amazon Linux
 * Installed Software:
   * Java 8 SDK 
@@ -403,7 +403,7 @@ If no materialized view available for a popular keyword, the first time the quer
     "offset" : 0
   },
   "option":{
-   "sliceMillis": 500
+   "sliceMillis": 2000
   }
 }
 ```
@@ -451,7 +451,7 @@ If no materialized view available for a popular keyword, the first time the quer
     "offset" : 0
   },
   "option":{
-   "sliceMillis": 500,
+   "sliceMillis": 2000,
    "returnDelta": true
   }
 }
