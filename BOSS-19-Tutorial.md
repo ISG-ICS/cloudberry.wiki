@@ -1,6 +1,6 @@
 # BOSS 2019 Tutorial for Cloudberry
 
-Welcome to Cloudberry tutorial at [BOSS 2019](http://boss.dima.tu-berlin.de/) co-located with [VLDB 2019](http://vldb.org/2019/)!
+Welcome to the Cloudberry tutorial at [BOSS 2019](http://boss.dima.tu-berlin.de/) co-located with [VLDB 2019](http://vldb.org/2019/)!
 
 ## I) Introduction
 In this tutorial, you'll do the following steps:
