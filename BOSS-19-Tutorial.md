@@ -5,7 +5,7 @@ Welcome to the Cloudberry tutorial at [BOSS 2019](http://boss.dima.tu-berlin.de/
 ## I) Introduction
 In this tutorial, you'll do the following steps:
  - **Get your machine**
-   - We provide each of you an AWS EC2 machine. You'll register your name to obtain one machine and keep the IP address of that machine for use.
+   - We provide each of you an AWS EC2 machine. You'll register your name to access one machine and keep its IP address for use.
  - **Start Cloudberry and Twittermap**
    - Start your own Cloudberry middleware, and Twittermap application on an Amazon AWS EC2 machine that we provide. 
    - Play with the Twittermap Application to enjoin the power of data visualization.
@@ -21,7 +21,7 @@ In this tutorial, you'll do the following steps:
 ### Open the following Google Spreadsheet
 [Cloudberry BOSS 2019 AWS EC2 IPs](https://docs.google.com/spreadsheets/d/190-AR99zUsWQ70CYAknJD-ww2I6VJp6VrT7nE1XowX4/edit?usp=sharing)
 
-### Register your name after an idle IP address to obtain it
+### Register your name after an IP address
 
 **Important!**
 
@@ -31,7 +31,7 @@ Suppose the IP address you registered is
 
 let's call it `[your aws ip]`, 
 
-in the following tutorial, we'll use `[your aws ip]` to indicate the IP address you registered here.
+in the following tutorial, we'll use `[your aws ip]` to indicate the IP address you registered.
 
 ### To Open a terminal connecting to your AWS machine
 Open a terminal on your own laptop.
