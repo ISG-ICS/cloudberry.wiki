@@ -313,7 +313,7 @@ Pay attention to the query time when there is no view.  Now repeat Step 2, and s
 
 ### 3.4. Expensive Query without Slicing [expensive-count.json]
 
-- ***Return per-state count of tweets that contain keywords `job`.*** 
+- ***Return per-state count of tweets containing the keyword `job`.*** 
 
 ```json
 {
@@ -345,13 +345,13 @@ Pay attention to the query time when there is no view.  Now repeat Step 2, and s
 }
 ```
 
-If no materialized view available for a popular keyword, the first time the query could take a long time, 10~15 seconds. Without `Query Slicing`, the user experience is intolerable.
+If no materialized view is available for a popular keyword, the query could take a long time (10~15 seconds). We will next show how to address this long-latency issue.
 
-### 3.5. Expensive Query with Slicing (DRUM) [drum.json]
+### 3.5. Using the Drum technique to do slicing of expensive queries [drum.json]
 
-[Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.
+[Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.  The following is an example query:
 
-- ***Return per-state count of tweets that contain keywords `job`.*** 
+- ***Return per-state count of tweets containing the keyword `job`.*** 
 - ***Optionally return the results progressively with an interval of 500ms.***
 
 ```json
@@ -392,15 +392,15 @@ If no materialized view available for a popular keyword, the first time the quer
 }
 ```
 
-**(Notice how the results are returned in batches. Also notice that the data in every batch includes the previous results. Finally, notice the last batch result includes the keyword "DONE" to indicate the full result returned. The rhythm can be tuned in the SliceMillis option)**
+**Notice how the results are returned in batches. Also notice the results of the last batch include the keyword "DONE" to indicate the full result returned. The response-time interval (called "rhythm") can be tuned in the `SliceMillis` option)**
 
-#### 3.6. Switch between `Accumulate` mode and `Delta` mode [delta.json]
+#### 3.6. Switch between the `Accumulate` mode and the `Delta` mode [delta.json]
 
  - By default, Cloudberry returns the accumulated results progressively, i.e., the results returned in each batch are the entire aggregation numbers computed so far.
- - If you want the progressive results to be returned just for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
+ - If you want the progressive results to only include those for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
 
-- ***Return per-state count of tweets that contain keywords `job`*** 
-- ***Optionally return the results progressively with an interval of 500ms in the `delta` mode.***
+- ***Return per-state count of tweets containing the keyword `job`*** 
+- ***Optionally return the results progressively with a time interval of 500ms in the `delta` mode.***
 
 ```json
 {
@@ -440,8 +440,8 @@ If no materialized view available for a popular keyword, the first time the quer
   }
 }
 ```
- - Send the query again to see the difference.
+ - Send the query again to see how the results are returned.
 
-## You've finished this tutorial!  Congratulations! 
+## Congratulations!  You've successfully finished this tutorial!  
 
-### For further information about how to use Cloudberry and contribute to the project, please refer to the Documentations in our Github Wiki.
+### For further information about how to use Cloudberry, please refer to the Documentations page.
