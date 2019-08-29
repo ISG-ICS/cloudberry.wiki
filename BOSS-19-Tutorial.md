@@ -70,7 +70,7 @@ Run "sudo yum update" to apply all updates.
 
 ### 1. Start Cloudberry
 
-#### 1.1 Go to `~/cloudberry/cloudberry` directory
+#### 1.1 Go to a directory
 ```bash
 cd ~/cloudberry/cloudberry
 ```
@@ -95,7 +95,7 @@ Wait until you see the following messages:
 
 ### 2. Start TwitterMap
 
-#### 2.1 Open a new terminal shell connecting to your AWS machine
+#### 2.1 Open a new terminal shell to connect to the AWS machine
 ```bash
 ssh boss@[your aws ip]
 ```
@@ -121,9 +121,7 @@ Wait until the shell prints the following messages:
 
 ### 3 Visualizing tweets
 
-Use your Web browser to open the link `http://[your aws ip]:9001`.
-
-The first time you open the page, it could take up to several minutes to show the following Web page.
+Use your Web browser to open the link `http://[your aws ip]:9001`. The first time you open the page, it could take up to several minutes to show the following Web page.
 
 (Note: Firefox users need to go to `about:config` and change `privacy.trackingprotection.enabled` to `false` and restart Firefox.)
 
@@ -166,9 +164,7 @@ The below json object describes the schema used in the TwitterMap application, w
 
 ### 2. Check views in the Cloudberry metadata
 
-Access `http://[your aws ip]:19001` to check the metadata table used by Cloudberry inside AsterixDB.
-
-Copy the following query to the `Query` box, and click the `Run` button.
+Access `http://[your aws ip]:19001` to check the metadata table used by Cloudberry inside AsterixDB.  Copy the following query to the `Query` box, and click the `Run` button.
 
 ```sql
 select name as `viewName`, createQuery.`filter`[0] as `filter` from berry.meta where createQuery is not unknown;
@@ -184,7 +180,7 @@ The result should include all the **materialized views** and their filtering con
 
 ### 3. Send requests to Cloudberry
 
-A request to the Cloudberry RESTful API is represented as json object.  You can use either the Web console or `curl` command to send such requests.
+A request to the Cloudberry RESTful API is represented as a json object.  You can use either the Web console or `curl` command to send such requests.
 
 #### Using the Web console (Recommended)
 
@@ -196,15 +192,15 @@ Access `http://[your aws ip]:9000` -> `query` tab, copy a json request to the `Q
 cd ~/queries
 curl -X POST -H "Content-Type: application/json" -d @[query filename] http://localhost:9000/berry
 ```
-**Note: type `Ctrl+C` to stop the query result mode from `curl`.**
+**Type `Ctrl+C` to stop the query result mode from `curl`.**
 
-### 3.1. Select query based on a filtering condition [select-id.json]
+### 3.1. Select a query based on a filtering condition [select-id.json]
 
 ***Return the tweet where the tweet ID is equal to a specific value***
 
- - **Use Case in Twittermap** 
+ - **Use case in Twittermap** 
 
-Hover over any point on pinmap
+Hover over a tweet point on the scatterplot map:
 
 ![pinmap-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-pinmap-query.png)
 
@@ -229,13 +225,12 @@ Hover over any point on pinmap
 }
 ```
 
-### 3.2. Group-By Categorical Attribute [count-per-state.json]
+### 3.2. Group-By on a categorical attribute [count-per-state.json]
 
-***Return per-state count of tweets that contain keywords `earthquake`***
+***Return per-state count of tweets containing the keyword `earthquake`***
 
-**Use Case in Twittermap** 
+**Use Case in Twittermap: choropleth map** 
 
-Countmap
 
 ![countmap-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-countmap-query.png)
 
@@ -269,16 +264,14 @@ Countmap
 }
 ```
 
-(Notice the query time when there is no view.
- Now repeat Step 2. and see the newly added View. Repeat Step 3.2 and note how the time reduced exploiting the view)
+Pay attention to the query time when there is no view.  Now repeat Step 2, and see the newly added View. Repeat Step 3.2 and you will see the time is reduced due to the view.
 
-### 3.3. Group-By Numerical Attribute [count-per-day.json]
+### 3.3. Group-By on a numerical attribute [count-per-day.json]
 
-***Return per-day count of tweets that contain keywords `earthquake`***
+***Return per-day count of tweets containing the keyword `earthquake`***
 
-**Use Case in Twittermap** 
+**Use case in Twittermap: Timebar ** 
 
-Timebar
 
 ![timebar-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-timebar-query.png)
 
