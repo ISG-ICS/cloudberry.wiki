@@ -7,16 +7,14 @@ In this tutorial, you'll do the following steps:
  - **Get your machine**
    - We provide each of you an AWS EC2 machine. You'll register your name to access one machine and keep its IP address for use.
  - **Start Cloudberry and Twittermap**
-   - Start your own Cloudberry middleware, and Twittermap application on an Amazon AWS EC2 machine that we provide. 
-   - Play with the Twittermap Application to enjoin the power of data visualization.
- - **Try examples querying Cloudberry through RESTFul API**
-   - Run real queries against Cloudberry to learn how to use it to accelerate your application queries through Cloudberry's RESTFul API.
-   - Enjoin the power of Cloudberry to improve user experience.
+   - Start your own Cloudberry middleware and Twittermap application on an AWS instance we provide. 
+   - Test the Twittermap application to do visualization.
+ - **Send example queries to Cloudberry RESTFul API**
 
-**The following diagram illustrates Twittermap architecture**
+**The following diagram illustrates the Twittermap architecture**
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQ6S8p9fBMepAAEOKIVzlnVEdDlCbFkpTuopSQ4M076nEy2w21omOOTTheKwWg7NArExIrBYhrUvX3I/pub?w=729&amp;h=359">
 
-## II) Get your AWS EC2 machine's IP address
+## II) Get your AWS instance's IP address
 
 ### Open the following Google Spreadsheet
 [Cloudberry BOSS 2019 AWS EC2 IPs](https://docs.google.com/spreadsheets/d/190-AR99zUsWQ70CYAknJD-ww2I6VJp6VrT7nE1XowX4/edit?usp=sharing)
@@ -29,14 +27,10 @@ Suppose the IP address you registered is
 
 `ec2-35-163-10-157.us-west-2.compute.amazonaws.com`, 
 
-let's call it `[your aws ip]`, 
+let's call it `[your aws ip]`.
 
-in the following tutorial, we'll use `[your aws ip]` to indicate the IP address you registered.
+### Open a terminal shell to connect to your AWS machine:
 
-### To Open a terminal connecting to your AWS machine
-Open a terminal on your own laptop.
-
-Run the following command:
 ```bash
 ssh boss@[your aws ip]
 ```
