@@ -121,7 +121,6 @@ Ingested city population dataset.
 ```
 #### Step 2.4: Start the TwitterMap Web server (in port 9001):
 ```bash
-cd ~/quick-start/cloudberry/examples/twittermap/
 sbt "project web" "run 9001"
 ```
 Wait until the shell prints the messages shown as following:
