@@ -66,7 +66,7 @@ Run "sudo yum update" to apply all updates.
   * sbt 0.13 (scala building tool)
   * AsterixDB
 * Data:
-  * Sample Tweets (1M): 2018-01-01 ~ 2019-08-28
+  * Sample Tweets (1M): 2018-01-01 ~ 2019-08-24
 
 ## IV) Start Cloudberry and Twittermap
 
