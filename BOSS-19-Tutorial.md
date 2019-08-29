@@ -345,7 +345,7 @@ Pay attention to the query time when there is no view.  Now repeat Step 2, and s
 }
 ```
 
-If no materialized view is available for a popular keyword, the query could take a long time (10~15 seconds). We will next show how to address this long-latency issue.
+If no materialized view is available for a popular keyword, the query could take a long time (6~8 seconds). We will next show how to address this long-latency issue.
 
 ### 3.5. Using the Drum technique to do slicing of expensive queries [drum.json]
 
@@ -400,7 +400,7 @@ If no materialized view is available for a popular keyword, the query could take
  - If you want the progressive results to only include those for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
 
 - ***Return per-state count of tweets containing the keyword `job`*** 
-- ***Optionally return the results progressively with a time interval of 500ms in the `delta` mode.***
+- ***Optionally return the results progressively with a time interval of 2 seconds in the `delta` mode.***
 
 ```json
 {
