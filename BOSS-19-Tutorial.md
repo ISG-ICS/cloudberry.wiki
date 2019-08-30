@@ -352,7 +352,7 @@ Query the same keyword and adding one more condition
 
 ### 3.5. Expensive Query without Slicing
 
-- ***Return per-state count of tweets containing the keyword `job`.*** 
+- ***Return per-state count of tweets containing the keyword `love`.*** 
 
 ```json
 {
@@ -361,7 +361,7 @@ Query the same keyword and adding one more condition
     {
       "field": "text",
       "relation": "contains",
-      "values": ["job"]
+      "values": ["love"]
     }
   ],
   "group": {
@@ -384,14 +384,14 @@ Query the same keyword and adding one more condition
 }
 ```
 
-If no materialized view is available for a popular keyword, the query could take a long time (6~8 seconds). We will next show how to address this long-latency issue.
+If no materialized view is available for a popular keyword, the query could take a long time. We will next show how to address this long-latency issue.
 
-### 3.6. Using the Drum technique to do slicing of expensive queries [drum.json]
+### 3.6. Using the Drum technique to do slicing of expensive queries
 
 [Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.  The following is an example query:
 
 - ***Return per-state count of tweets containing the keyword `job`.*** 
-- ***Optionally return the results progressively with an interval of 500ms.***
+- ***Optionally return the results progressively with an interval of 2s.***
 
 ```json
 {
