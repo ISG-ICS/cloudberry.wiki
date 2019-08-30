@@ -488,7 +488,7 @@ For further information about how to use Cloudberry, please refer to the [wiki](
 
 ### (Note: To restart Asterixdb)
 ```bash
-cd ~/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin
+cd ~/data/apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin
 ./stop-sample-cluster.sh
 ```
 
