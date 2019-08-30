@@ -433,7 +433,7 @@ If no materialized view is available for a popular keyword, the query could take
 
 **Notice how the results are returned in batches. Also notice the results of the last batch include the keyword "DONE" to indicate the full result returned. The response-time interval (called "rhythm") can be tuned in the `SliceMillis` option)**
 
-#### 3.7. Switch between the `Accumulate` mode and the `Delta` mode [delta.json]
+#### 3.7. Switch between the `Accumulate` mode and the `Delta` mode
 
  - By default, Cloudberry returns the accumulated results progressively, i.e., the results returned in each batch are the entire aggregation numbers computed so far.
  - If you want the progressive results to only include those for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
