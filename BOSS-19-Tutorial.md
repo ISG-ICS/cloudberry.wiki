@@ -119,7 +119,7 @@ Wait until the shell prints the following messages:
 (Server started, use Ctrl+D to stop and go back to the console...)
 ```
 
-### 3 Visualizing tweets
+### 3. Visualizing tweets
 
 Use your Web browser to open the link `http://[your aws ip]:9001`. The first time you open the page, it could take up to several minutes to show the following Web page.
 
@@ -131,9 +131,9 @@ Use your Web browser to open the link `http://[your aws ip]:9001`. The first tim
 
 > **ATTENTION!** To see the power of Cloudberry, don't issue new queries or different keywords during the workshop  to later see how DRUM works
 
-### 4 Test Twittermap
+### 4. Test Twittermap
 
-Type the keyword **hurricane** in the input box and press enter. Test the zoom in zoom out and Normalize features.
+Type the keyword **hurricane** in the input box and press enter.
 
 Explore all the three maps from the upper left corner.
 
@@ -197,9 +197,6 @@ You can use the Web console by accessing `http://[your aws ip]:9000` -> `query` 
 ***Return per-state count of tweets containing the keyword `happy`***
 
 **Use Case in Twittermap: choropleth map** 
-
-
-![countmap-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-countmap-query.png)
 
 ```json
 {
@@ -413,11 +410,11 @@ If no materialized view is available for a popular keyword, the query could take
 
 Hover over a tweet point on the scatterplot map:
 
-![pinmap-query](https://docs.google.com/drawings/d/e/2PACX-1vScHA9b9wamaPmVnB1DJTrme9zv-UUHoNRYKWeCZDkWcekl64pYad2AbqTC9hmZN0cYZLOdFHX_NMPE/pub?w=955&h=606)
+![pinmap-query](http://cloudberry.ics.uci.edu/img/pinmap-tweet.png)
 
  - **Copy the `id` value from the hyperlink and paste to the `values` entry in the following query**
 
-![pinmap-query-id](https://docs.google.com/drawings/d/e/2PACX-1vQ0hW4stAuhxDxXN5eKTndJRFSgaWKyxfn5Ac0eWy3K0gNUyLmG73GkOSzl4Xmq50m9hS96-BqrMb40/pub?w=158&h=100)
+![pinmap-query-id](http://cloudberry.ics.uci.edu/img/tweet-id.png)
 
 ```json
 {
