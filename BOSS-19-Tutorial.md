@@ -129,7 +129,7 @@ Use your Web browser to open the link `http://[your aws ip]:9001`. The first tim
 
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
-> **ATTENTION!** To see the power of Cloudberry, don't issue new queries or different keywords during the workshop  to see the power of DRUM and Views
+> **ATTENTION!** To see the power of Cloudberry, don't issue new queries or different keywords during the workshop  to later see how DRUM works
 
 ### 4 Test Twittermap
 
@@ -192,38 +192,7 @@ A request to the Cloudberry RESTful API is represented as a json object.
 
 You can use the Web console by accessing `http://[your aws ip]:9000` -> `query` tab, copy a json request to the `Query` box, and click the `Submit` button.
 
-### 3.1. Select a query based on a filtering condition
-
-***Return the tweet where the tweet's ID is equal to a specific value***
-
- - **Use case in Twittermap** 
-
-Hover over a tweet point on the scatterplot map:
-
-![pinmap-query](https://docs.google.com/drawings/d/e/2PACX-1vScHA9b9wamaPmVnB1DJTrme9zv-UUHoNRYKWeCZDkWcekl64pYad2AbqTC9hmZN0cYZLOdFHX_NMPE/pub?w=955&h=606)
-
- - **Copy the `id` value from the hyperlink and paste to the `values` entry in the following query**
-
-![pinmap-query-id](https://docs.google.com/drawings/d/e/2PACX-1vQ0hW4stAuhxDxXN5eKTndJRFSgaWKyxfn5Ac0eWy3K0gNUyLmG73GkOSzl4Xmq50m9hS96-BqrMb40/pub?w=158&h=100)
-
-```json
-{
-  "dataset": "twitter.ds_tweet",
-  "filter": [{
-    "field": "id",
-    "relation": "=",
-    "values": "971158684087668736"
-  }],
-  "select" : {
-    "order" : [],
-    "limit": 1,
-    "offset" : 0,
-    "field": ["*"]
-  }
-}
-```
-
-### 3.2. Group-By on a categorical attribute
+### 3.1. Group-By on a categorical attribute
 
 ***Return per-state count of tweets containing the keyword `happy`***
 
@@ -264,11 +233,11 @@ Hover over a tweet point on the scatterplot map:
 
 > Pay attention to the query time when there is no view on **happy** keyword. 
 
-### 3.3. Exploit the materialized views
+### 3.2. Exploit the materialized views
 
 Repeat step 2 and see the newly added view on **happy**
 
-Query the same keyword and adding one more condition
+Query the same keyword and add one more condition
 ```json
 {
   "dataset": "twitter.ds_tweet",
@@ -305,52 +274,7 @@ Query the same keyword and adding one more condition
 ```
 > Notice how the second query is much faster due to using the view.
 
-### 3.4. Group-By on a numerical attribute
-
-***Return per-day count of tweets containing the keyword `happy`***
-
-**Use case in Twittermap: Timebar ** 
-
-
-![timebar-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-timebar-query.png)
-
-```json
-{
-  "dataset": "twitter.ds_tweet",
-  "filter": [
-    {
-      "field": "text",
-      "relation": "contains",
-      "values": ["happy"]
-    }
-  ],
-  "group": {
-    "by": [
-        {
-          "field": "create_at",
-          "apply": {
-            "name": "interval",
-            "args": {
-              "unit": "day"
-            }
-          },
-          "as": "day"
-        }
-      ],
-    "aggregate": [
-      {
-        "field": "*",
-        "apply": {
-          "name": "count"
-        },
-        "as": "count"
-      }
-      ]
-  }
-}
-```
-
-### 3.5. Expensive Query without Slicing
+### 3.3. Expensive Query without Slicing
 
 - ***Return per-state count of tweets containing the keyword `love`.*** 
 
@@ -386,7 +310,7 @@ Query the same keyword and adding one more condition
 
 If no materialized view is available for a popular keyword, the query could take a long time. We will next show how to address this long-latency issue.
 
-### 3.6. Using the Drum technique to do slicing of expensive queries
+### 3.4. Using the Drum technique to do slicing of expensive queries
 
 [Drum](http://cloudberry.ics.uci.edu/wp-content/uploads/2018/04/cloudberry-drum-query-slicing-camera-ready.pdf) is a technique to support progressive results in batches.  The following is an example query:
 
@@ -433,7 +357,7 @@ If no materialized view is available for a popular keyword, the query could take
 
 **Notice how the results are returned in batches. Also notice the results of the last batch include the keyword "DONE" to indicate the full result returned. The response-time interval (called "rhythm") can be tuned in the `SliceMillis` option)**
 
-#### 3.7. Switch between the `Accumulate` mode and the `Delta` mode
+#### 3.5. Switch between the `Accumulate` mode and the `Delta` mode
 
  - By default, Cloudberry returns the accumulated results progressively, i.e., the results returned in each batch are the entire aggregation numbers computed so far.
  - If you want the progressive results to only include those for each new batch, you can just add another entry into the `options` element: `returnDelta: true`.
@@ -481,6 +405,81 @@ If no materialized view is available for a popular keyword, the query could take
 ```
  - Send the query again to see how the results are returned.
 
+### 3.6. Select a query based on a filtering condition
+
+***Return a tweet where the tweet's ID is equal to a specific value***
+
+ - **Use case in Twittermap** 
+
+Hover over a tweet point on the scatterplot map:
+
+![pinmap-query](https://docs.google.com/drawings/d/e/2PACX-1vScHA9b9wamaPmVnB1DJTrme9zv-UUHoNRYKWeCZDkWcekl64pYad2AbqTC9hmZN0cYZLOdFHX_NMPE/pub?w=955&h=606)
+
+ - **Copy the `id` value from the hyperlink and paste to the `values` entry in the following query**
+
+![pinmap-query-id](https://docs.google.com/drawings/d/e/2PACX-1vQ0hW4stAuhxDxXN5eKTndJRFSgaWKyxfn5Ac0eWy3K0gNUyLmG73GkOSzl4Xmq50m9hS96-BqrMb40/pub?w=158&h=100)
+
+```json
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [{
+    "field": "id",
+    "relation": "=",
+    "values": "971158684087668736"
+  }],
+  "select" : {
+    "order" : [],
+    "limit": 1,
+    "offset" : 0,
+    "field": ["*"]
+  }
+}
+```
+
+### 3.7. Group-By on a numerical attribute
+
+***Return per-day count of tweets containing the keyword `happy`***
+
+**Use case in Twittermap: Timebar ** 
+
+
+![timebar-query](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/boss-tutorial-timebar-query.png)
+
+```json
+{
+  "dataset": "twitter.ds_tweet",
+  "filter": [
+    {
+      "field": "text",
+      "relation": "contains",
+      "values": ["happy"]
+    }
+  ],
+  "group": {
+    "by": [
+        {
+          "field": "create_at",
+          "apply": {
+            "name": "interval",
+            "args": {
+              "unit": "day"
+            }
+          },
+          "as": "day"
+        }
+      ],
+    "aggregate": [
+      {
+        "field": "*",
+        "apply": {
+          "name": "count"
+        },
+        "as": "count"
+      }
+      ]
+  }
+}
+```
 ## Congratulations!  You've successfully finished this tutorial!  
 
 For further information about how to use Cloudberry, please refer to the [wiki](https://github.com/ISG-ICS/cloudberry/wiki) pages.
