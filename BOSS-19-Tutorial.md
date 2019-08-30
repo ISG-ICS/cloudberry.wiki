@@ -52,8 +52,8 @@ Run "sudo yum update" to apply all updates.
 ```
 
 ## III) System settings
-* 8GB memory
-* 2 vCPUs
+* 16GB memory
+* 4 vCPUs
 * OS: Amazon Linux
 * Installed Software:
   * Java 8 SDK 
