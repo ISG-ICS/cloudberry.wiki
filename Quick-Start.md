@@ -6,11 +6,11 @@ Welcome to the Cloudberry tutorial!
 In this tutorial, you'll do the following steps:
  - **Setup your machine**
    - We provide two ways of instructions to setup the entire pipeline of Twittermap application:
-      - You can either setup an instance on your local machine following steps at II 
+      - **Option#1**: You can either setup an instance on your local machine following steps at **II** 
       
         OR 
 
-      - Create an ec2 instance from an image we provide following the instructions in III
+      - **Option#2**: Create an ec2 instance from an image we provide following the instructions in **III**
  - **Start AsterixDB, Cloudberry and Twittermap**
  - **Test Twittermap Application and visualize Tweets**
  - **Send example queries to Cloudberry RESTFul API**
