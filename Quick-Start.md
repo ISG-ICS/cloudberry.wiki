@@ -5,8 +5,14 @@ Welcome to the Cloudberry tutorial!
 ## I) Introduction
 In this tutorial, you'll do the following steps:
  - **Setup your machine**
-   - We provide two ways of instructions to setup the entire pipeline of Twittermap application. You can either setup an instance on your local machine following steps at II or create an ec2 instance from an image we provide following the instructions in III
+   - We provide two ways of instructions to setup the entire pipeline of Twittermap application:
+      - You can either setup an instance on your local machine following steps at II 
+      
+        OR 
+
+      - Create an ec2 instance from an image we provide following the instructions in III
  - **Start AsterixDB, Cloudberry and Twittermap**
+ - **Test Twittermap Application and visualize Tweets**
  - **Send example queries to Cloudberry RESTFul API**
 
 **The following diagram illustrates the Twittermap architecture**
@@ -183,12 +189,13 @@ let's call it `[your aws ip]`.
   * AsterixDB
 
 ### 1. Start AsterixDB
+#### 1.1 Open a new terminal shell to connect to the AWS machine and go to the following directory
 ```bash
 cd apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
 ./start-stample-cluster.sh
 ```
 
-2. Start Cloudberry
+### 2. Start Cloudberry
 
 #### 2.1 Go to a directory
 ```bash
@@ -220,7 +227,7 @@ Wait until you see the following messages:
 cd ~/cloudberry/examples/twittermap
 ```
 
-#### 2.2 Start Twittermap
+#### 3.2 Start Twittermap
 ```bash
 sbt "project web" "run 9001"
 ```
@@ -234,7 +241,7 @@ Wait until the shell prints the following messages:
 (Server started, use Ctrl+D to stop and go back to the console...)
 ```
 
-### 3. Visualizing tweets
+## IV) Visualizing tweets
 
 Use your Web browser to open the link `http://[your aws ip]:9001`. The first time you open the page, it could take up to several minutes to show the following Web page.
 
@@ -246,7 +253,7 @@ Use your Web browser to open the link `http://[your aws ip]:9001`. The first tim
 
 > **ATTENTION!** To see the power of Cloudberry, don't issue new queries or different keywords during the workshop  to later see how DRUM works
 
-### 4. Test Twittermap
+### 1. Test Twittermap
 
 Type the keyword **hurricane** in the input box and press enter.
 
