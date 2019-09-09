@@ -171,15 +171,7 @@ Wait until the shell prints the messages shown as following:
 #### From AWS console, on the left tab select AMI and search for public images for `Cloudberry-Image`
 then follow the steps to launch an instance from the image.
 
-**Important!**
-
-Suppose the IP address is 
-
-`ec2-35-163-10-157.us-west-2.compute.amazonaws.com`, 
-
-let's call it `[your aws ip]`.
-
-### System requirements:
+### Instance settings:
 * 8GB memory
 * 2 vCPUs
 * OS: Amazon Linux
