@@ -186,7 +186,7 @@ then follow the steps to launch an instance from the image.
 #### 1.1 Open a new terminal shell to connect to the AWS machine and go to the following directory
 ```bash
 cd apache-asterixdb-0.9.5-SNAPSHOT/opt/local/bin/
-./start-stample-cluster.sh
+./start-sample-cluster.sh
 ```
 
 ### 2. Start Cloudberry
