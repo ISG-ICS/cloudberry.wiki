@@ -170,7 +170,8 @@ Wait until the shell prints the messages shown as following:
 
 #### From AWS console, on the left tab select AMI and search for public images for `Cloudberry-Image`
 then follow the steps to launch an instance from the image.
-**! Note**: please username `ec2-user` to connect to the instance.
+
+**! Note**: please use `ec2-user` as the username to connect to the instance.
 
 ### Instance settings:
 * 8GB memory
