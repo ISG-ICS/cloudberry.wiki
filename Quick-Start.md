@@ -538,7 +538,7 @@ Hover over a tweet point on the scatterplot map:
   "filter": [{
     "field": "id",
     "relation": "=",
-    "values": "1040792008304914432"
+    "values": "1043629999599771648"
   }],
   "select" : {
     "order" : [],
