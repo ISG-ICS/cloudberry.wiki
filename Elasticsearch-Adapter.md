@@ -2,31 +2,38 @@
 
 This page includes instructions on how to use Elasticsearch and Cloudberry to setup a small instance of TwitterMap on a local machine.
 
-## System requirements: 
+## Requirements: 
 
-* Linux or MacOS
+* System: Linux or MacOS
 
-## Step 1: Download elasticsearch 6.7.* (in this example 6.7.2)
+* Python 3.0+ (**Please configure to run python scripts with the command: `python3`**)
 
-#### Step 1.1: Move to your home directory
+* Java 8 SDK and sbt
 
-`cd ~`
+* At least 2GB memory
 
-#### Step 1.2: Download elasticsearch
+## 1. Setup Elasticsearch
+
+### Step 1.1:  Create a directory named `quick-start` under your home directory and enter `quick-start` directory:
+
+```
+mkdir ~/quick-start
+cd ~/quick-start
+```
+
+### Step 1.2: Download elasticsearch
 
 `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-6.7.2.tar.gz`
 
-#### Step 1.3: Uncompress this file
+### Step 1.3: Uncompress this file
 
 `tar -xzf elasticsearch-6.7.2.tar.gz`
 
-#### Step 1.4: Move to `elasticsearch-6.7.2/` directory
+### Step 1.4: Enter `elasticsearch-6.7.2/` directory
 
 `cd elasticsearch-6.7.2/`
 
-## Step 2: Start elasticsearch
-
-#### Step 2.1: Run elasticsearch
+### Step 1.5: Run elasticsearch
 
 * `./bin/elasticsearch`
 
@@ -36,212 +43,68 @@ This page includes instructions on how to use Elasticsearch and Cloudberry to se
         
         `pkill -F pid`
 
-## Step 3: Create Index
+* Wait until you see the following messages:
 
-There are 1 index and 1 index template to create:
-
-#### Step 3.1: Create twitter.ds_tweet
-
-```bash
-curl -X PUT "localhost:9200/twitter.ds_tweet" -H 'Content-Type: application/json' -d'
-{
-    "mappings" : {
-        "_doc" : {
-            "properties" : {    
-                "create_at" : {"type": "date", "format": "strict_date_time"},
-                "text": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
-                "id": {"type" : "long"},
-                "hashtags": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
-                "in_reply_to_status": {"type" : "object", "enabled": false},
-                "in_reply_to_user": {"type" : "object", "enabled": false},
-                "favorite_count": {"type" : "object", "enabled": false},
-                "lang": {"type" : "object", "enabled": false},
-                "is_retweet": {"type" : "object", "enabled": false},
-                "coordinate": {"type" : "object", "enabled": false},
-                "user_mentions": {"type" : "object", "enabled": false},
-                "user.id": {"type" : "object", "enabled": false},
-                "user.name": {"type" : "object", "enabled": false},
-                "user.screen_name": {"type" : "object", "enabled": false},
-                "user.lang": {"type" : "object", "enabled": false},
-                "user.location": {"type" : "object", "enabled": false},
-                "user.profile_image_url": {"type" : "object", "enabled": false},
-                "user.create_at" : {"type": "date", "format": "strict_date_time"},
-                "user.description": {"type" : "object", "enabled": false},
-                "user.followers_count": {"type": "object", "enabled": false},
-                "user.friends_count": {"type": "object", "enabled": false},
-                "user.statues_count": {"type": "object", "enabled": false},
-                "place.country": {"type": "object", "enabled": false},
-                "place.country_code": {"type": "object", "enabled": false},
-                "place.bounding_box": {"type" : "object", "enabled": false},
-                "place.full_name": {"type": "object", "enabled": false},
-                "place.id": {"type": "object", "enabled": false},
-                "place.name": {"type": "object", "enabled": false},
-                "place.place_type": {"type": "object", "enabled": false},
-                "geo_tag.stateName": {"type" : "object", "enabled": false},
-                "geo_tag.countyName": {"type" : "object", "enabled": false},
-                "geo_tag.cityName": {"type" : "object", "enabled": false},
-                "geo_tag.stateID": {"type": "long"},
-                "geo_tag.countyID": {"type": "long"},
-                "geo_tag.cityID": {"type": "long"}
-            }
-        }
-    },
-    "settings": {
-        "index": {
-	        "max_result_window": 2147483647,
-	        "number_of_replicas": 0,
-	        "number_of_shards": 4,
-	        "sort.field": "create_at",
-	        "sort.order": "desc"
-        }
-    }
-}
-'
+```
+[INFO ][o.e.n.Node               ] [7Z9-8gl] initialized
+[INFO ][o.e.n.Node               ] [7Z9-8gl] starting ...
+[INFO ][o.e.t.TransportService   ] [7Z9-8gl] publish_address {127.0.0.1:9300}, bound_addresses {[::1]:9300}, {127.0.0.1:9300}INFO ][o.e.c.s.MasterService    ] [7Z9-8gl] zen-disco-elected-as-master ([0] nodes joined), reason: new_master {7Z9-8gl}{7Z9-8glaTTi6WWF-OFP1hw}{manJsZAtS1aj7RnQjM550Q}{127.0.0.1}{127.0.0.1:9300}{ml.machine_memory=8589934592, xpack.installed=true, ml.max_open_jobs=20, ml.enabled=true}
+[INFO ][o.e.c.s.ClusterApplierService] [7Z9-8gl] new_master {7Z9-8gl}{7Z9-8glaTTi6WWF-OFP1hw}{manJsZAtS1aj7RnQjM550Q}{127.0.0.1}{127.0.0.1:9300}{ml.machine_memory=8589934592, xpack.installed=true, ml.max_open_jobs=20, ml.enabled=true}, reason: apply cluster state (from master [master {7Z9-8gl}{7Z9-8glaTTi6WWF-OFP1hw}{manJsZAtS1aj7RnQjM550Q}{127.0.0.1}{127.0.0.1:9300}{ml.machine_memory=8589934592, xpack.installed=true, ml.max_open_jobs=20, ml.enabled=true} committed version [1] source [zen-disco-elected-as-master ([0] nodes joined)]])
+[INFO ][o.e.h.n.Netty4HttpServerTransport] [7Z9-8gl] publish_address {127.0.0.1:9200}, bound_addresses {[::1]:9200}, {127.0.0.1:9200}
+[INFO ][o.e.n.Node               ] [7Z9-8gl] started
 ```
 
-#### Step 3.2: Create template for view table
+### Step 1.6: Check the health status of your elasticsearch cluster
+
+**Open a new terminal window**
+
+* `curl -X GET "localhost:9200/_cluster/health?wait_for_status=yellow&timeout=50s&pretty"`
+
+	**The cluster health status has to be `green` or `yellow`.** If your cluster's status is `red`, it indicates that the specific shard is not allocated in the cluster. 
+
+## 2. Install Cloudberry & TwitterMap
+
+* Clone the Cloudberry Github repository
 
 ```bash
-curl -X PUT "localhost:9200/_template/twitter" -H 'Content-Type: application/json' -d'
-{
-    "index_patterns": ["twitter.ds_tweet_*"],
-    "mappings" : {
-        "_doc" : {
-            "properties" : {    
-                "create_at" : {"type": "date", "format": "strict_date_time"},
-                "text": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
-                "id": {"type" : "long"},
-                "hashtags": {"type": "text", "fields": {"keyword": {"type": "keyword","ignore_above": 256}}},
-                "in_reply_to_status": {"type" : "object", "enabled": false},
-                "in_reply_to_user": {"type" : "object", "enabled": false},
-                "favorite_count": {"type" : "object", "enabled": false},
-                "lang": {"type" : "object", "enabled": false},
-                "is_retweet": {"type" : "object", "enabled": false},
-                "coordinate": {"type" : "object", "enabled": false},
-                "user_mentions": {"type" : "object", "enabled": false},
-                "user.id": {"type" : "object", "enabled": false},
-                "user.name": {"type" : "object", "enabled": false},
-                "user.screen_name": {"type" : "object", "enabled": false},
-                "user.lang": {"type" : "object", "enabled": false},
-                "user.location": {"type" : "object", "enabled": false},
-                "user.profile_image_url": {"type" : "object", "enabled": false},
-                "user.create_at" : {"type": "date", "format": "strict_date_time"},
-                "user.description": {"type" : "object", "enabled": false},
-                "user.followers_count": {"type": "object", "enabled": false},
-                "user.friends_count": {"type": "object", "enabled": false},
-                "user.statues_count": {"type": "object", "enabled": false},
-                "place.country": {"type": "object", "enabled": false},
-                "place.country_code": {"type": "object", "enabled": false},
-                "place.bounding_box": {"type" : "object", "enabled": false},
-                "place.full_name": {"type": "object", "enabled": false},
-                "place.id": {"type": "object", "enabled": false},
-                "place.name": {"type": "object", "enabled": false},
-                "place.place_type": {"type": "object", "enabled": false},
-                "geo_tag.stateName": {"type" : "object", "enabled": false},
-                "geo_tag.countyName": {"type" : "object", "enabled": false},
-                "geo_tag.cityName": {"type" : "object", "enabled": false},
-                "geo_tag.stateID": {"type": "long"},
-                "geo_tag.countyID": {"type": "long"},
-                "geo_tag.cityID": {"type": "long"}
-            }
-        }
-    },
-    "settings": {
-        "index": {
-	        "max_result_window": 2147483647,
-	        "number_of_replicas": 0,
-	        "number_of_shards": 4,
-	        "refresh_interval": "10s"
-        }
-    }
-}
-'
+cd ~/quick-start
+git clone https://github.com/ISG-ICS/cloudberry.git
 ```
 
-## Step 4: Insert data
+## 3. Download and ingest sample tweets into Elasticsearch
 
-#### Step 4.1: Prepare data
- * Download the synthetic sample tweets (about 100K) data into `cloudberry/examples/twittermap/script/` path:
+### Step 3.1: Download sample tweets data file
 
-**(Note: this file is `sample.json.zip`, different from the `sample.adm.gz` file in Quick Start tutorial)**
-```bash
+```
+cd ~/quick-start/cloudberry/examples/twittermap/script/
+
 wget http://cloudberry.ics.uci.edu/img/sample.json.zip
 ```
 
- * Unzip `sample.json.zip` under `cloudberry/examples/twittermap/script/`
-```bash
-unzip sample.json.zip
-```
+***Note:*** This file is `sample.json.zip`, different from the `sample.adm.gz` file in Quick Start tutorial
 
- * Create `prepareDataForElastic.py` file
 
- * copy the following content into it
-```python
-from collections import OrderedDict
-import json
 
-i = 0
-count = 0
-with open("sample.json", "r") as f:
-        buffer = []
-        for line in f:
-                count += 1
-                data = json.loads(line, object_pairs_hook=OrderedDict)
-                buffer.append("{\"index\":{\"_id\":\"" + str(data["id"]) + "\"}}\n")
-                data["create_at"] = ("T").join((data["create_at"][:-1] + "-0800").split())
-                data["user"]["create_at"] = data["user"]["create_at"] + "T00:00:00.000-0800"
-                buffer.append(json.dumps(data) + "\n")
-                if count == 40000:
-                        with open("twitter-" + str(i) + ".json", "w") as g:
-                                file = ("".join(buffer)).encode("utf-8")
-                                g.write(file)
-                        buffer = []
-                        count = 0
-                        i += 1
-        if count > 0:
-                with open("twitter-" + str(i) + ".json", "w") as g:
-                        file = ("".join(buffer)).encode("utf-8")
-                        g.write(file)
-```
- * Save `prepareDataForElastic.py` file
-
- * Convert the `sample.json` file into `twitter-i.json` files by running `prepareDataForElastic.py`
-```bash
-python prepareDataForElastic.py
-```
-
-#### Step 4.2: Ingest data into ElasticSearch
-
-After `Step 4.1`, there will be 3 files (`twitter-0.json`, `twitter-1.json` and `twitter-2.json`) under `twittermap/script` path, run the following 3 commands to ingest them into ElasticSearch.
-
-```bash
-curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter-0.json"
-
-curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter-1.json"
-
-curl -o /dev/null -H "Content-Type: application/json" -XPOST "localhost:9200/twitter.ds_tweet/_doc/_bulk?pretty&refresh" --data-binary "@twitter-2.json"
-```
-
-## Step 5: Configure Cloudberry
+## 4. Configure Cloudberry & Twittermap
 
 Edit file: `cloudberry/cloudberry/neo/conf/application.conf`
 
-##### Step 5.1: Comment line 89 and 96, which are the asterixDB configurations
+##### Step 4.1: Comment line 89 and 96, which are the asterixDB configurations
 
 * line 89: `asterixdb.url = "http://localhost:19002/query/service"`
 
 * line 96: `asterixdb.lang = SQLPP`
 
-##### Step 5.2: Uncomment line 93 and 101, which are the elasticsearch configurations
+##### Step 4.2: Uncomment line 93 and 101, which are the elasticsearch configurations
 
 * line 93: `#elasticsearch.url = "http://localhost:9200"`
 
 * line 101: `#asterixdb.lang = elasticsearch`
 
-##### Step 5.3: Update line 86 and line 87, tune `DRUM` parameters to be more friendly to ElasticSearch
+##### Step 4.3: Update line 86 and line 87, tune `DRUM` parameters to be more friendly to ElasticSearch
 
 * line 86: `berry.firstquery.gap = "60 days"`
 
 * line 87: `berry.query.gap = "180 days"`
 
-***Now you can start Cloudberry and Twittermap as normal!***
+## 5. Now you can compile and run applications as normal!
