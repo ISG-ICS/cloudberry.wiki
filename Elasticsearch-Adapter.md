@@ -68,6 +68,7 @@ cd ~/quick-start
 
 ```bash
 cd ~/quick-start
+
 git clone https://github.com/ISG-ICS/cloudberry.git
 ```
 
@@ -89,6 +90,15 @@ wget http://cloudberry.ics.uci.edu/img/sample.json.zip
 cd ~/quick-start/cloudberry/examples/twittermap/
 
 ./script/ingestTweetToElasticCluster.sh
+```
+
+When the script completes, you should see something similar to the following messages:
+
+```
+health status index            uuid                   pri rep docs.count docs.deleted store.size pri.store.size
+green  open   twitter.ds_tweet Gz7FQaxlQ5SNnwTUwpbkvA   4   0      99943            0     92.7mb         92.7mb
+
+Finish ingesting data!
 ```
 
 ## 4. Configure Cloudberry & Twittermap
