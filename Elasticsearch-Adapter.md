@@ -58,7 +58,7 @@ cd ~/quick-start
 
 **Open a new terminal window**
 
-* `curl -X GET "localhost:9200/_cluster/health?wait_for_status=yellow&timeout=50s&pretty"`
+* `curl -X GET "localhost:9200/_cluster/health?pretty"`
 
 	**The cluster health status has to be `green` or `yellow`.** If your cluster's status is `red`, it indicates that the specific shard is not allocated in the cluster. 
 
