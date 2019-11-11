@@ -105,19 +105,19 @@ Finish ingesting data!
 
 Edit file: `cloudberry/cloudberry/neo/conf/application.conf`
 
-##### Step 4.1: Comment line 89 and 96, which are the asterixDB configurations
+### Step 4.1: Comment line 89 and 96, which are the asterixDB configurations
 
 * line 89: `asterixdb.url = "http://localhost:19002/query/service"`
 
 * line 96: `asterixdb.lang = SQLPP`
 
-##### Step 4.2: Uncomment line 93 and 101, which are the elasticsearch configurations
+### Step 4.2: Uncomment line 93 and 101, which are the elasticsearch configurations
 
 * line 93: `#elasticsearch.url = "http://localhost:9200"`
 
 * line 101: `#asterixdb.lang = elasticsearch`
 
-##### Step 4.3: Update line 86 and line 87, tune `DRUM` parameters to be more friendly to ElasticSearch
+### Step 4.3: Update line 86 and line 87, tune `DRUM` parameters to be more friendly to ElasticSearch
 
 * line 86: `berry.firstquery.gap = "60 days"`
 
