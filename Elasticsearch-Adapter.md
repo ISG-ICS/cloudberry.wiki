@@ -73,7 +73,7 @@ git clone https://github.com/ISG-ICS/cloudberry.git
 
 ## 3. Download and ingest sample tweets into Elasticsearch
 
-### Step 3.1: Download sample tweets data file
+### Step 3.1: Download sample tweets (about 100K) data file
 
 ```
 cd ~/quick-start/cloudberry/examples/twittermap/script/
@@ -83,7 +83,13 @@ wget http://cloudberry.ics.uci.edu/img/sample.json.zip
 
 ***Note:*** This file is `sample.json.zip`, different from the `sample.adm.gz` file in Quick Start tutorial
 
+### Step 3.2: Ingest sample tweets into elasticsearch cluster
 
+```
+cd ~/quick-start/cloudberry/examples/twittermap/
+
+./script/ingestTweetToElasticCluster.sh
+```
 
 ## 4. Configure Cloudberry & Twittermap
 
