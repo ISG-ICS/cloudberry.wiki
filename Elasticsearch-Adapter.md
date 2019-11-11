@@ -95,32 +95,43 @@ cd ~/quick-start/cloudberry/examples/twittermap/
 When the script completes, you should see something similar to the following messages:
 
 ```
-health status index            uuid                   pri rep docs.count docs.deleted store.size pri.store.size
-green  open   twitter.ds_tweet Gz7FQaxlQ5SNnwTUwpbkvA   4   0      73348            0     92.7mb         92.7mb
+[info] Showing high-level information about indices in Elasticsearch cluster AFTER ingesting data...
 
-Finish ingesting data!
+health status index            uuid                   pri rep docs.count docs.deleted store.size pri.store.size
+green  open   twitter.ds_tweet fQiZx9wBQNKkqRB9fMw9Xw   4   0      73348            0       58mb           58mb
+
+
+[success] Finish ingesting tweets
 ```
 
 ## 4. Configure Cloudberry & Twittermap
 
-Edit file: `cloudberry/cloudberry/neo/conf/application.conf`
+Edit file: `~/quick-start/cloudberry/cloudberry/neo/conf/application.conf`
 
-### Step 4.1: Comment line 89 and 96, which are the asterixDB configurations
+### Step 4.1: Comment line 89 and 96, which are the AsterixDB configurations.
 
 * line 89: `asterixdb.url = "http://localhost:19002/query/service"`
 
 * line 96: `asterixdb.lang = SQLPP`
 
-### Step 4.2: Uncomment line 93 and 101, which are the elasticsearch configurations
+### Step 4.2: Uncomment line 93 and 101, which are the Elasticsearch configurations.
 
 * line 93: `#elasticsearch.url = "http://localhost:9200"`
 
 * line 101: `#asterixdb.lang = elasticsearch`
 
-### Step 4.3: Update line 86 and line 87, tune `DRUM` parameters to be more friendly to ElasticSearch
+### Step 4.3: Update line 86 and line 87. Tune `DRUM` parameters to be more friendly to ElasticSearch.
 
 * line 86: `berry.firstquery.gap = "60 days"`
 
 * line 87: `berry.query.gap = "180 days"`
+
+Edit file: `~/quick-start/cloudberry/examples/twittermap/web/conf/application.conf`
+
+### Step 4.4: Update line 94 and line 96. Configure the start date and end date of temporal queries.
+
+* line 94: `startDate = "2019-01-04T00:00:00.000"`
+
+* line 96: `endDate = "2019-11-10T00:00:00.000"`
 
 ## 5. Now you can compile and run applications as normal!
