@@ -74,7 +74,7 @@ git clone https://github.com/ISG-ICS/cloudberry.git
 
 ## 3. Download and ingest sample tweets into Elasticsearch
 
-### Step 3.1: Download sample tweets (about 100K) data file
+### Step 3.1: Download sample tweets data file
 
 ```
 cd ~/quick-start/cloudberry/examples/twittermap/script/
@@ -96,7 +96,7 @@ When the script completes, you should see something similar to the following mes
 
 ```
 health status index            uuid                   pri rep docs.count docs.deleted store.size pri.store.size
-green  open   twitter.ds_tweet Gz7FQaxlQ5SNnwTUwpbkvA   4   0      99943            0     92.7mb         92.7mb
+green  open   twitter.ds_tweet Gz7FQaxlQ5SNnwTUwpbkvA   4   0      73348            0     92.7mb         92.7mb
 
 Finish ingesting data!
 ```
