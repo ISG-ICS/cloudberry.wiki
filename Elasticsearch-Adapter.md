@@ -130,8 +130,8 @@ Edit file: `~/quick-start/cloudberry/examples/twittermap/web/conf/application.co
 
 ### Step 4.4: Update line 94 and line 96. Configure the start date and end date of temporal queries.
 
-* line 94: `startDate = "2019-01-04T00:00:00.000"`
+* line 94: `startDate = "2019-01-04T18:29:23.000"`
 
-* line 96: `endDate = "2019-11-10T00:00:00.000"`
+* line 96: `endDate = "2019-11-10T09:00:23.000"`
 
 ## 5. Now you can compile and run applications as normal!
