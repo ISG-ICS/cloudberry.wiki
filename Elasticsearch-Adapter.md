@@ -79,10 +79,10 @@ git clone https://github.com/ISG-ICS/cloudberry.git
 ```
 cd ~/quick-start/cloudberry/examples/twittermap/script/
 
-wget http://cloudberry.ics.uci.edu/img/sample.json.zip
+wget http://cloudberry.ics.uci.edu/img/sample.json.gz
 ```
 
-***Note:*** This file is `sample.json.zip`, different from the `sample.adm.gz` file in Quick Start tutorial
+***Note:*** This file is `sample.json.gz`, different from the `sample.adm.gz` file in Quick Start tutorial
 
 ### Step 3.2: Ingest sample tweets into elasticsearch cluster
 
