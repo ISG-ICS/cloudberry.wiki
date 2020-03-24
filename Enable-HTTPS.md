@@ -51,8 +51,10 @@ Please enter the following 'extra' attributes to be sent with your certificate r
     SSLProxyEngine on
     SSLProtocol TLSv1 TLSv1.1 TLSv1.2 SSLv3
     SSLCipherSuite ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4
-    SSLCertificateFile cert/server.crt # change to public key file path
-    SSLCertificateKeyFile cert/server.key # change to private key file path
+    # change to public key file path
+    SSLCertificateFile cert/server.crt
+    # change to private key file path
+    SSLCertificateKeyFile cert/server.key
     ErrorLog "/etc/httpd/logs/error.log"
     CustomLog "/etc/httpd/logs/access.log" combined
 </VirtualHost>
