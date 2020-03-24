@@ -1,10 +1,40 @@
 ### Prepare Key Files and KeyStores. 
-1. Obtain certificate file (i.e, `server.crt`) and key file (i.e, `server.key`), the key should have a `KeyPassword` set by you.
-2. Optionally, put all certs-related files in a directory (i.e, `/etc/httpd/cert`, or other customized directories).
-3. Generate keystore with PKCS#12 (Public Key Cryptography Standard #12) encryption.
+1. Generate Certificate Signing Request (CSR) file (i.e, `server.csr`) and KEY file (i.e, `server.key`), the key should have a `KeyPassword` set by you.
+
+* Generate key file:
+
+    `openssl genrsa -des3 -out server.key 2048`
+
+* Generate CSR file:
+
+    `openssl req -new -key server.key -out server.csr`
+
+
+***
+Here's the information that you'll need to create the CSR.
+* Country Name (2 letter code) [XX]:US
+* State or Province Name (full name) []:California
+* Locality Name (eg, city) [Default City]:Irvine
+* Organization Name (eg, company) [Default Company Ltd]:University of California, Irvine
+* Organizational Unit Name (eg, section) []:Donald Bren School of Information and Computer Sciences
+* Common Name (eg, your name or your server's hostname) []: <DomainName>
+* Email Address []:helpdesk@ics.uci.edu
+
+Please enter the following 'extra' attributes to be sent with your certificate request
+* A challenge password []:     <=== LEAVE BLANK
+* An optional company name []:
+***
+
+2. Send CSR file to CA (Certificate Authority), such as [UCI HelpDesk](helpdesk@ics.uci.edu). They will generate you a signed certificate file. There are multiple format for that certificate file, please use PEM format, and here we name it `server.crt`
+
+3. Optionally, put all certs-related files in a directory (i.e, `/etc/httpd/cert`, or other customized directories).
+
+**ATTENTION: So far there are three files: `server.key`, `server.csr`, `server.crt`. Please note for the difference. You only need `server.csr` to obtain `server.crt`, and no longer needed it for following steps. For all following steps, you should be using `server.crt`**
+
+4. Generate keystore with PKCS#12 (Public Key Cryptography Standard #12) encryption.
 `openssl pkcs12 -export -in server.crt -inkey server.key -out keystore.p12`
 
-4. Generate keystore with JKS (Java KeyStore) format.
+5. Generate keystore with JKS (Java KeyStore) format.
 `keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore keystore.jks -deststoretype JKS`
 
    _You will be prompt for `KeyPassword `, and also create a new **`JKSpassword`** for `keystore.jks`. You will need it for starting servers._
