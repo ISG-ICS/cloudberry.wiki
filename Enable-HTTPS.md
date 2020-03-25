@@ -119,11 +119,11 @@ You will be prompted for the `KeyPassword`
 
 
 ### Setup Cloudberry to handle HTTPS
-When starting Cloudberry, use command line variables to disable http and enable https, with specifying the keystore (JKS) location and password.
+When starting Cloudberry, use command line variables to enable http and https on different ports, with specifying the keystore (JKS) location and password.
 For example:
 ```
 -Dhttps.port=9000 \
--Dhttp.port=disabled \
+-Dhttp.port=9002 \
 -Dhttps.keyStore=<JKS path> \
 -Dhttps.keyStorePassword=<JKSpassword>
 ```
@@ -132,9 +132,9 @@ For example:
 1. Edit `application.conf` to communicate with Cloudberry on port 9000.
 
 ```
-cloudberry.register = "https://coronavirustwittermap.ics.uci.edu:9000/admin/register"
+cloudberry.register = "http://localhost:9000/admin/register" # talks to cloudberry's HTTP port, not going through Apache
 cloudberry.host = "coronavirustwittermap.ics.uci.edu" 
-cloudberry.port = "9000"
+cloudberry.port = "9002" # talks to cloudberry's HTTPS port
 cloudberry.ws = "wss://"
 ```
 _**Hosts cannot be localhost.**_
