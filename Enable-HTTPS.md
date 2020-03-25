@@ -37,6 +37,10 @@ Please enter the following 'extra' attributes to be sent with your certificate r
 5. Generate keystore with JKS (Java KeyStore) format.
 `keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore keystore.jks -deststoretype JKS`
 
+Also save to default java keystore named `cacerts`, password `changeit` by default.
+
+`keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.242.b08-0.amzn2.0.1.x86_64/jre/lib/security/cacerts -deststoretype JKS`
+
    _You will be prompt for `KeyPassword `, and also create a new **`JKSpassword`** for `keystore.jks`. You will need it for starting servers._
 
 
