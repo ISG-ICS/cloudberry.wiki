@@ -110,6 +110,7 @@ https://github.com/blog/1943-how-to-write-the-perfect-pull-request
 # Misc
 * Install the [`Codecoverage Chrome Plugins`](https://chrome.google.com/webstore/detail/codecov-extension/keefkhehidemnokodkdkejapdgfjmijf?hl=en-US) to identify which lines haven't been tested.
 * ## Some good reference:
+    * [**Debug Scala in IntelliJ**](https://sebastiancarroll.github.io/2017/02/13/debugging-sbt-tasks-in-intellij.html)
     * **Learn Scala**
         * A good online book: [Programming in Scala](http://www.artima.com/pins1ed/index.html#TOC)
         * [Effective Scala](https://twitter.github.io/effectivescala/)
