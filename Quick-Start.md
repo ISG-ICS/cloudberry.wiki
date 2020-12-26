@@ -25,11 +25,34 @@ In this tutorial, you'll do the following steps:
 * At least 4GB memory
 * (if using Virtual Machine) At least 2 CPUs
 
-### 0. Install Java 8 SDK and sbt
+### 0. Install Java 8 SDK and sbt-0.13
 Follow these [instructions](https://www.scala-sbt.org/0.13/docs/Setup.html) to install `Java 8` and `sbt-0.13`.
 
 * ***Please make sure `Java version is 8` and `sbt version is 0.13`***
 * ***In case the `stb-0.13` download link is broken, try this [link](https://www.scala-sbt.org/download.html)***
+
+> *Example `sbt-0.13` installation steps for Mac OSX*
+>  - Download and uncompress
+> ```bash
+> # Download sbt-0.13 universal installation package to /opt folder, and uncompress it
+> sudo su
+> cd /opt
+> wget https://github.com/sbt/sbt/releases/download/v0.13.18/sbt-0.13.18.tgz
+> tar -zxf sbt-0.13.18.tgz
+> exit
+> ```
+>  - Add to `PATH`
+> ```bash
+> # Add the following lines to ~/.zprofile (zsh) or ~./bash_profile (bash)
+> export SBT_HOME=/opt/sbt
+> export PATH=$PATH:$SBT_HOME/bin
+> ```
+>  - Verify
+> ```bash
+> which sbt
+> # Expect the following output
+> /opt/sbt/bin/sbt
+> ```
 
 ## 1. Setup AsterixDB
 #### Step 1.1: Create a folder **quick-start** under your `home` directory and go into `quick-start` directory:
