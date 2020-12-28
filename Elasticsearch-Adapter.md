@@ -136,4 +136,6 @@ Edit file: `~/quick-start/cloudberry/examples/twittermap/web/conf/application.co
 
 * line 96: `endDate = "2019-11-10T09:00:23.000"`
 
-## 6. Now you can compile and run Cloudberry & Twittermap as before in Quick-Start Guide!
+## 6. Now you can start Cloudberry & Twittermap as in Quick Start!
+*To start Cloudberry & Twittermap*
+*See `Step 2.2` and `Step 2.4` in [Quick Start](https://github.com/ISG-ICS/cloudberry/wiki/quick-start).*
