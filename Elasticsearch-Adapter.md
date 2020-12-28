@@ -104,7 +104,7 @@ green  open   twitter.ds_tweet fQiZx9wBQNKkqRB9fMw9Xw   4   0      73348        
 [success] Finish ingesting tweets
 ```
 
-## 4. Configure Cloudberry & Twittermap
+## 4. Configure Cloudberry
 
 Edit file: `~/quick-start/cloudberry/cloudberry/neo/conf/application.conf`
 
@@ -126,12 +126,14 @@ Edit file: `~/quick-start/cloudberry/cloudberry/neo/conf/application.conf`
 
 * line 87: `berry.query.gap = "180 days"`
 
+## 5. Configure Twittermap
+
 Edit file: `~/quick-start/cloudberry/examples/twittermap/web/conf/application.conf`
 
-### Step 4.4: Update line 94 and line 96. Configure the start date and end date of temporal queries.
+### Step 5.1: Update line 94 and line 96. Configure the start date and end date of temporal queries.
 
 * line 94: `startDate = "2019-01-04T18:29:23.000"`
 
 * line 96: `endDate = "2019-11-10T09:00:23.000"`
 
-## 5. Now you can compile and run applications as normal!
+## 6. Now you can compile and run Cloudberry & Twittermap as before in Quick-Start Guide!
