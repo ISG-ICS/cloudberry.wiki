@@ -45,7 +45,7 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
 
 
 ### Setup HTTPS on Apache
-1. Add HTTPS Virtual Host. (use `/etc/httpd/site-enabled/000-default.conf` or `/etc/httpd/conf.d/http.conf`)
+1. Add HTTPS Virtual Host. (use `/etc/httpd/site-enabled/000-default.conf` or `/etc/apche2/sites-enabled/ssl-default.conf`)
 ```
 <VirtualHost *:443>
     DocumentRoot /var/www/html
