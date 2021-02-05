@@ -27,7 +27,7 @@ Please enter the following 'extra' attributes to be sent with your certificate r
 
 2. Send CSR file to CA (Certificate Authority), such as UCI HelpDesk(helpdesk@ics.uci.edu). They will generate you a signed certificate file. There are multiple formats for that certificate file, please use PEM format, and here we name it `server.crt`
 
-3. Optionally, put all certs-related files in a directory (i.e, `/etc/httpd/cert`, or other customized directories).
+3. Optionally, put all certs-related files in a directory (i.e, `/etc/httpd/cert`, or `/etc/apache2/cert`, etc.).
 
 **ATTENTION: So far there are three files: `server.key`, `server.csr`, `server.crt`. Please note for the difference. You only need `server.csr` to obtain `server.crt`, and no longer needed it for following steps. For all following steps, you should be using `server.crt`**
 
