@@ -1,4 +1,4 @@
-### Prepare Key Files and KeyStores. 
+## Prepare Key Files and KeyStores. 
 1. Generate a Certificate Signing Request (CSR) file (i.e, `server.csr`) and a key file (i.e, `server.key`), the key should have a `KeyPassword` set by you.
 
 * Generate key file:
@@ -44,7 +44,7 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
    _You will be prompt for `KeyPassword `, and also create a new **`JKSpassword`** for `keystore.jks`. You will need it for starting servers._
 
 
-### Setup HTTPS on Apache
+## Setup HTTPS on Apache
 1. Add HTTPS Virtual Host. (use `/etc/httpd/site-enabled/000-default.conf` or `/etc/apche2/sites-enabled/ssl-default.conf`)
 ```
 <VirtualHost *:443>
@@ -102,7 +102,7 @@ sudo systemctl restart httpd
 You will be prompted for the `KeyPassword`
 
 
-### Setup Cloudberry to handle HTTPS
+## Setup Cloudberry to handle HTTPS
 When starting Cloudberry, use command line variables to enable http and https on different ports, with specifying the keystore (JKS) location and password.
 For example:
 ```
@@ -112,7 +112,7 @@ For example:
 -Dhttps.keyStorePassword=<JKSpassword>
 ```
 
-### Setup TwitterMap to handle HTTPS
+## Setup TwitterMap to handle HTTPS
 1. Edit `application.conf` to communicate with Cloudberry on port 9000.
 
 ```
