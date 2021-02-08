@@ -71,33 +71,17 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
     ProxyPassReverse / https://coronavirustwittermap.ics.uci.edu:9001/
 
     # Production setting -Begin-
-    <Location "/assets">
-      ProxyPass "https://coronavirustwittermap.ics.uci.edu:9001/assets/"
-    </Location>
-    <Location "/apps/assets">
-      ProxyPass "https://coronavirustwittermap.ics.uci.edu:9001/assets/"
-    </Location>
-    <Location "/apps/city">
-      ProxyPass "https://coronavirustwittermap.ics.uci.edu:9001/city"
-    </Location>
-    <Location "/apps/cityPopulation">
-      ProxyPass "https://coronavirustwittermap.ics.uci.edu:9001/cityPopulation"
-    </Location>
-    <Location "/berry">
-      ProxyPass "https://coronavirustwittermap.ics.uci.edu:9000/berry"
-    </Location>
-    <Location "/ws">
-      ProxyPass "wss://coronavirustwittermap.ics.uci.edu:9001/ws" disablereuse=On
-    </Location>
-    <Location "/checkQuerySolvableByView">
-      ProxyPass "wss://coronavirustwittermap.ics.uci.edu:9001/checkQuerySolvableByView"
-    </Location>
-    <Location "/liveTweets">
-      ProxyPass "wss://coronavirustwittermap.ics.uci.edu:9001/liveTweets"
-    </Location>
-    <Location "/autoComplete">
-      ProxyPass "wss://coronavirustwittermap.ics.uci.edu:9001/autoComplete"
-    </Location>
+    ProxyPass /ws/ wss://cloudberry.ics.uci.edu:9001/ws/
+    ProxyPassReverse /ws/ wss://cloudberry.ics.uci.edu:9001/ws/
+
+    ProxyPass /apps/twittermap https://cloudberry.ics.uci.edu:9001/
+    ProxyPassReverse /apps/twittermap https://cloudberry.ics.uci.edu:9001/
+
+    ProxyPass /assets/ https://cloudberry.ics.uci.edu:9001/assets/
+    ProxyPassReverse /assets/ https://cloudberry.ics.uci.edu:9001/assets/
+
+    ProxyPass /apps/assets/ https://cloudberry.ics.uci.edu:9001/assets/
+    ProxyPassReverse /apps/assets/ https://cloudberry.ics.uci.edu:9001/assets/
     # Production setting -End-
 
 ```
