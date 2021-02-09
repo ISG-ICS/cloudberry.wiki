@@ -74,6 +74,9 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
     ProxyPass /ws/ wss://cloudberry.ics.uci.edu:9001/ws/
     ProxyPassReverse /ws/ wss://cloudberry.ics.uci.edu:9001/ws/
 
+    ProxyPass /apps/twittermap/ https://cloudberry.ics.uci.edu:9001/
+    ProxyPassReverse /apps/twittermap/ https://cloudberry.ics.uci.edu:9001/
+
     ProxyPass /apps/twittermap https://cloudberry.ics.uci.edu:9001/
     ProxyPassReverse /apps/twittermap https://cloudberry.ics.uci.edu:9001/
 
