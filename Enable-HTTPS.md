@@ -67,8 +67,6 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
 2. Use Proxy to redirect all 443(HTTPS) traffic to port 9001, so as `wss` traffic to port 9000. 
 
 ```
-    ProxyPass / https://coronavirustwittermap.ics.uci.edu:9001/
-    ProxyPassReverse / https://coronavirustwittermap.ics.uci.edu:9001/
 
     # Production setting -Begin-
     ProxyPass /ws/ wss://cloudberry.ics.uci.edu:9001/ws/
@@ -79,6 +77,12 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
 
     ProxyPass /apps/twittermap https://cloudberry.ics.uci.edu:9001/
     ProxyPassReverse /apps/twittermap https://cloudberry.ics.uci.edu:9001/
+
+    ProxyPass /apps/city/ https://cloudberry.ics.uci.edu:9001/city/
+    ProxyPassReverse /apps/city/ https://cloudberry.ics.uci.edu:9001/city/
+
+    ProxyPass /apps/cityPopulation/ https://cloudberry.ics.uci.edu:9001/cityPopulation/
+    ProxyPassReverse /apps/cityPopulation/ https://cloudberry.ics.uci.edu:9001/cityPopulation/
 
     ProxyPass /assets/ https://cloudberry.ics.uci.edu:9001/assets/
     ProxyPassReverse /assets/ https://cloudberry.ics.uci.edu:9001/assets/
