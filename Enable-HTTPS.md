@@ -17,12 +17,12 @@ Here's the information that you'll need to create the CSR.
 * Locality Name (eg, city) [Default City]:Irvine
 * Organization Name (eg, company) [Default Company Ltd]:University of California, Irvine
 * Organizational Unit Name (eg, section) []:Donald Bren School of Information and Computer Sciences
-* Common Name (eg, your name or your server's hostname) []: <DomainName>
+* Common Name (eg, your name or your server's hostname) []: <=== ENTER THE DOMAIN NAME OF THE SERVER (e.g., cloudberry.ics.uci.edu)
 * Email Address []:helpdesk@ics.uci.edu
 
 Please enter the following 'extra' attributes to be sent with your certificate request
 * A challenge password []:     <=== LEAVE BLANK
-* An optional company name []:
+* An optional company name []: <=== LEAVE BLANK
 ***
 
 2. Send CSR file to CA (Certificate Authority), such as UCI HelpDesk(helpdesk@ics.uci.edu). They will generate you a signed certificate file. There are multiple formats for that certificate file, please use PEM format, and here we name it `server.crt`
