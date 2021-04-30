@@ -75,43 +75,61 @@ Enter source keystore password:  [password for keystore.p12 setup in step 4]
 
 
 ## Setup HTTPS on Apache
-0. Install `mod_ssl` module for Apache (if not installed yet).
+0. Add SSL support to Apache
+Install `mod_ssl` module for Apache (if not installed yet).
 ```bash
 sudo yum install mod_ssl openssl
 ```
 
-1. Add HTTPS Virtual Host. (use `/etc/httpd/site-enabled/000-default.conf` or `/etc/apche2/sites-enabled/ssl-default.conf`)
+Create `ssl-default.conf` file and symbolic link if it does not exist under `/etc/httpd/sites-available/` or `/etc/apache2/sites-available/`.
+```bash
+sudo echo "" > /etc/httpd/sites-available/ssl-default.conf
+sudo ln -s /etc/httpd/sites-available/ssl-default.conf /etc/httpd/sites-enabled/ssl-default.conf
+```
+
+1. Add HTTPS Virtual Host. (use `/etc/httpd/sites-enabled/ssl-default.conf` or `/etc/apache2/sites-enabled/000-default-le-ssl.conf`)
 ```bash
 <IfModule mod_ssl.c>
 <VirtualHost *:443>
     DocumentRoot /var/www/html
-    ServerName coronavirustwittermap.ics.uci.edu
+    ServerName ochca.ics.uci.edu
 
     SSLEngine on
     SSLProxyEngine on
-    SSLProtocol TLSv1 TLSv1.1 TLSv1.2 SSLv3
-    SSLCipherSuite ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4
-    # change to public key file path
-    SSLCertificateFile "/etc/httpd/cert/server.crt"
-    # change to private key file path
-    SSLCertificateKeyFile "/etc/httpd/cert/server.key"
+
+    # -- Proxy settings go here --
+    
     ErrorLog "/etc/httpd/logs/error.log"
     CustomLog "/etc/httpd/logs/access.log" combined
+
+    SSLCertificateFile /etc/httpd/cert/server.crt
+    SSLCertificateKeyFile /etc/httpd/cert/server.key
+    #SSLCertificateChainFile /etc/apache2/cert/server-chain.crt
 </VirtualHost>
 </IfModule>
 ```
 
-2. Use Proxy to redirect all 443(HTTPS) traffic to port 9001, so as `wss` traffic to port 9000. 
+2. Setup Proxy to redirect all 443(HTTPS) traffic to port 9001. (Copy the following to the `# -- Proxy settings go here --` place within conf file `/etc/httpd/sites-enabled/ssl-default.conf` or `/etc/apache2/sites-enabled/000-default-le-ssl.conf`)
 
 ```bash
 
     # Production setting -Begin-
+
+    # The following settings are for PROD server, 
+    # where the TwitterMap application URL is https://cloudberry.ics.uci.edu/apps/twittermap
+    # If you are configuring a standalone server with root domain pointing to the application directly,
+    # like the case in https://ochca.ics.uci.edu, then:
+    #   (1) remove [Option-1] and [Option-2] proxies
+    #   (2) uncomment [Option-3]. (The position of [Option-3] must be at the end because the ProxyPass matches requests in the order of the file. We need subdirectories' proxies are before the root proxy.)
+    
     ProxyPass /ws/ wss://cloudberry.ics.uci.edu:9001/ws/
     ProxyPassReverse /ws/ wss://cloudberry.ics.uci.edu:9001/ws/
 
+    # [Option-1] proxy URL /apps/twittermap to 9001 application port
     ProxyPass /apps/twittermap/ https://cloudberry.ics.uci.edu:9001/
     ProxyPassReverse /apps/twittermap/ https://cloudberry.ics.uci.edu:9001/
 
+    # [Option-2] proxy URL /apps/twittermap to 9001 application port
     ProxyPass /apps/twittermap https://cloudberry.ics.uci.edu:9001/
     ProxyPassReverse /apps/twittermap https://cloudberry.ics.uci.edu:9001/
 
@@ -126,6 +144,11 @@ sudo yum install mod_ssl openssl
 
     ProxyPass /apps/assets/ https://cloudberry.ics.uci.edu:9001/assets/
     ProxyPassReverse /apps/assets/ https://cloudberry.ics.uci.edu:9001/assets/
+
+    # [Option-3] proxy URL https://ochca.ics.uci.edu to https://ochca.ics.uci.edu:9001
+    # ProxyPass / https://ochca.ics.uci.edu:9001/
+    # ProxyPassReverse / https://ochca.ics.uci.edu:9001/
+
     # Production setting -End-
 
 ```
