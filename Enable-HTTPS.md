@@ -139,7 +139,7 @@ Enter SSL pass phrase for ochca.ics.uci.edu:443 (RSA) :  [password for keystore.
 ```
 
 
-## Setup Cloudberry to handle HTTPS
+## Setup Cloudberry to handle HTTPS (Currently ignored because Cloudberry is not user-facing interface)
 When starting Cloudberry, use command line variables to enable http and https on different ports, with specifying the keystore (JKS) location and password.
 For example:
 ```bash
