@@ -44,6 +44,11 @@ Enter Export Password: [new password for keystore.p12]
 Verifying - Enter Export Password:
 ```
 
+Put keystore.p12 to `/etc/httpd/cert/` or `/etc/apache2/cert/`.
+```bash
+sudo cp keystore.p12 /etc/httpd/cert/
+```
+
 5. Generate keystore with JKS (Java KeyStore) format.
 ```bash
 keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore keystore.jks -deststoretype JKS
@@ -54,16 +59,19 @@ Re-enter new password:
 Enter source keystore password:  [password for keystore.p12 setup in step 4]
 ```
 
+Put keystore.jks to `/etc/httpd/cert/` or `/etc/apache2/cert/`.
+```bash
+sudo cp keystore.jks /etc/httpd/cert/
+```
+
 6. Save to default java keystore named `cacerts`.
 
 ```bash
-sudo keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore <JKS Path> -deststoretype JKS
+sudo keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore /usr/lib/jvm/java-1.8.0-openjdk/jre/lib/security/cacerts -deststoretype JKS
 
 Enter destination keystore password:  changeit (by default)
 Enter source keystore password:  [password for keystore.p12 setup in step 4]
 ```
-
-   ***Note: `<JKS Path>` is the path for Java to store the keystore, it will be used later. Here for our example, we use `/usr/lib/jvm/java-1.8.0-openjdk/jre/lib/security/cacerts`.***
 
 
 ## Setup HTTPS on Apache
@@ -155,18 +163,19 @@ For example:
 
 ```bash
 cloudberry.register = "http://localhost:9000/admin/register" # talks to cloudberry's HTTP port, not going through Apache
-cloudberry.host = "coronavirustwittermap.ics.uci.edu" 
-cloudberry.port = "9002" # talks to cloudberry's HTTPS port
-cloudberry.ws = "wss://"
+cloudberry.host = "localhost" 
+cloudberry.port = "9000" # talks to cloudberry's HTTP port
+cloudberry.ws = "ws://"
+app.ws = "wss://"
 ```
-_**Hosts cannot be localhost.**_
+_**Note: host cannot be localhost, when using HTTPS talks to cloudberry**_
 
 2. When starting TwitterMap, use command line variables to disable http and enable https, with specifying the keystore (JKS) location and password.
 For example:
 ```bash
 -Dhttps.port=9001 \
 -Dhttp.port=disabled \
--Dhttps.keyStore=<JKS path> \
--Dhttps.keyStorePassword=<JKSpassword>
+-Dhttps.keyStore=[/etc/httpd/cert/keystore.jks or /etc/apache2/cert/keystore.jks] \
+-Dhttps.keyStorePassword=[password for keystore.jks setup in step 5]
 ```
 
