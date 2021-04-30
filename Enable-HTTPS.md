@@ -138,16 +138,17 @@ sudo systemctl restart httpd
 Enter SSL pass phrase for ochca.ics.uci.edu:443 (RSA) :  [password for keystore.jks setup 5]
 ```
 
-
-## Setup Cloudberry to handle HTTPS (Currently ignored because Cloudberry is not user-facing interface)
+<!--- Currently ignored, and TwitterMap talks to Cloudberry using HTTP and ws.
+## Setup Cloudberry to handle HTTPS
 When starting Cloudberry, use command line variables to enable http and https on different ports, with specifying the keystore (JKS) location and password.
 For example:
 ```bash
 -Dhttps.port=9000 \
--Dhttp.port=9002 \
+-Dhttp.port=disable \
 -Dhttps.keyStore=<JKS path> \
 -Dhttps.keyStorePassword=<JKSpassword>
 ```
+-->
 
 ## Setup TwitterMap to handle HTTPS
 1. Edit `application.conf` to communicate with Cloudberry on port 9000.
