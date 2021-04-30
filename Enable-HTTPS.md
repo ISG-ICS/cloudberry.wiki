@@ -1,5 +1,6 @@
-## Prepare Key Files and KeyStores. 
-1. Generate a Certificate Signing Request (CSR) file (i.e, `server.csr`) and a key file (i.e, `server.key`), the key should have a `KeyPassword` set by you.
+## 1 Prepare Key Files and KeyStores.
+### 1.1 Generate a key file (`server.key`) and a Certificate Signing Request (CSR) file (`server.csr`).
+***Note: the key file should have a `KeyPassword` set by you.***
 
 * Generate key file:
 
@@ -29,17 +30,18 @@ Please enter the following 'extra' attributes to be sent with your certificate r
 * An optional company name []: <=== LEAVE BLANK
 ***
 
-2. Send CSR file to CA (Certificate Authority), such as UCI HelpDesk(helpdesk@ics.uci.edu). They will generate you a signed certificate file. There are multiple formats for that certificate file, please use PEM format, and here we name it `server.crt`
+### 1.2 Get a signed certificate from a CA (Certificate Authority).
+Send `server.csr` and `server.key` to UCI HelpDesk(helpdesk@ics.uci.edu). They will generate a signed certificate file. There are multiple formats for that certificate file, please use PEM format (if multiple files are available, use the first link in the download email for the following example), and here we name it `server.crt`.
 
-3. Optionally, put all certs-related files in a directory (i.e, `/etc/httpd/cert`, or `/etc/apache2/cert`, etc.).
+### 1.3 Put all certs-related files under apache. (i.e, `/etc/httpd/cert` or `/etc/apache2/cert`).
 
-**ATTENTION: So far there are three files: `server.key`, `server.csr`, `server.crt`. Please note for the difference. You only need `server.csr` to obtain `server.crt`, and no longer needed it for following steps. For all following steps, you should be using `server.crt`**
+***Note: So far there are three files: `server.key`, `server.csr`, `server.crt`. Please note for the difference. You only need `server.csr` to obtain `server.crt`, and no longer needed it for following steps. For all following steps, you should be using `server.crt`***
 
-4. Generate keystore with PKCS#12 (Public Key Cryptography Standard #12) encryption.
+### 1.4 Generate keystore with PKCS#12 (Public Key Cryptography Standard #12) encryption.
 ```bash
 openssl pkcs12 -export -in server.crt -inkey server.key -out keystore.p12
 
-Enter pass phrase for server.key: [password setup in step 1]
+Enter pass phrase for server.key: [password setup in step 1.1]
 Enter Export Password: [new password for keystore.p12]
 Verifying - Enter Export Password:
 ```
@@ -49,14 +51,14 @@ Put keystore.p12 to `/etc/httpd/cert/` or `/etc/apache2/cert/`.
 sudo cp keystore.p12 /etc/httpd/cert/
 ```
 
-5. Generate keystore with JKS (Java KeyStore) format.
+### 1.5 Generate keystore with JKS (Java KeyStore) format.
 ```bash
 keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore keystore.jks -deststoretype JKS
 
 Importing keystore keystore.p12 to keystore.jks...
 Enter destination keystore password:  [new password for keystore.jks]
 Re-enter new password: 
-Enter source keystore password:  [password for keystore.p12 setup in step 4]
+Enter source keystore password:  [password for keystore.p12 setup in step 1.4]
 ```
 
 Put keystore.jks to `/etc/httpd/cert/` or `/etc/apache2/cert/`.
@@ -64,30 +66,34 @@ Put keystore.jks to `/etc/httpd/cert/` or `/etc/apache2/cert/`.
 sudo cp keystore.jks /etc/httpd/cert/
 ```
 
-6. Save to default java keystore named `cacerts`.
+### 1.6 Save to default java keystore named `cacerts`.
 
 ```bash
 sudo keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore /usr/lib/jvm/java-1.8.0-openjdk/jre/lib/security/cacerts -deststoretype JKS
 
 Enter destination keystore password:  changeit (by default)
-Enter source keystore password:  [password for keystore.p12 setup in step 4]
+Enter source keystore password:  [password for keystore.p12 setup in step 1.4]
 ```
 
 
-## Setup HTTPS on Apache
-0. Add SSL support to Apache
-Install `mod_ssl` module for Apache (if not installed yet).
+## 2 Setup HTTPS on Apache.
+
+### 2.1 Add SSL support to Apache.
+If `000-default-le-ssl.conf` already exists under `/etc/httpd/sites-available/` or `/etc/apache2/sites-available/`, ignore this step.
+
+(1) Install `mod_ssl` module for Apache (if not installed yet).
 ```bash
 sudo yum install mod_ssl openssl
 ```
 
-Create `ssl-default.conf` file and symbolic link if it does not exist under `/etc/httpd/sites-available/` or `/etc/apache2/sites-available/`.
+(2) Create `000-default-le-ssl.conf` file and symbolic link if it does not exist under `/etc/httpd/sites-available/` or `/etc/apache2/sites-available/`.
 ```bash
-sudo echo "" > /etc/httpd/sites-available/ssl-default.conf
-sudo ln -s /etc/httpd/sites-available/ssl-default.conf /etc/httpd/sites-enabled/ssl-default.conf
+sudo echo "" > /etc/httpd/sites-available/000-default-le-ssl.conf
+sudo ln -s /etc/httpd/sites-available/000-default-le-ssl.conf /etc/httpd/sites-enabled/000-default-le-ssl.conf
 ```
 
-1. Add HTTPS Virtual Host. (use `/etc/httpd/sites-enabled/ssl-default.conf` or `/etc/apache2/sites-enabled/000-default-le-ssl.conf`)
+### 2.2 Add HTTPS Virtual Host.
+Edit `/etc/httpd/sites-enabled/000-default-le-ssl.conf` or `/etc/apache2/sites-enabled/000-default-le-ssl.conf`
 ```bash
 <IfModule mod_ssl.c>
 <VirtualHost *:443>
@@ -109,10 +115,10 @@ sudo ln -s /etc/httpd/sites-available/ssl-default.conf /etc/httpd/sites-enabled/
 </IfModule>
 ```
 
-2. Setup Proxy to redirect all 443(HTTPS) traffic to port 9001. (Copy the following to the `# -- Proxy settings go here --` place within conf file `/etc/httpd/sites-enabled/ssl-default.conf` or `/etc/apache2/sites-enabled/000-default-le-ssl.conf`)
+### 2.3 Setup Proxy to redirect all 443 (HTTPS) traffic to port 9001. 
+Copy the following to the `# -- Proxy settings go here --` place within conf file `/etc/httpd/sites-enabled/000-default-le-ssl.conf` or `/etc/apache2/sites-enabled/000-default-le-ssl.conf`
 
 ```bash
-
     # Production setting -Begin-
 
     # The following settings are for PROD server, 
@@ -150,23 +156,23 @@ sudo ln -s /etc/httpd/sites-available/ssl-default.conf /etc/httpd/sites-enabled/
     # ProxyPassReverse / https://ochca.ics.uci.edu:9001/
 
     # Production setting -End-
-
 ```
 
-3. Force port 80 (HTTP) traffic to be redirected to 443 (HTTPS)
-in <VirtualHost *:80>, add the following:
+### 2.4 Force port 80 (HTTP) traffic to be redirected to 443 (HTTPS).
+Edit `/etc/httpd/sites-enabled/000-default.conf` or `/etc/apache2/sites-enabled/000-default.conf`, in `<VirtualHost *:80>`, add the following:
+
 ```bash
-  # Force HTTPS
-  RewriteEngine On
-  RewriteCond %{HTTPS} off
-  RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+    # Force HTTPS
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 ```
 
-4. Restart Apache
+### 2.5 Restart Apache.
 ```bash
 sudo systemctl restart httpd
 
-Enter SSL pass phrase for ochca.ics.uci.edu:443 (RSA) :  [password for keystore.jks setup 5]
+Enter SSL pass phrase for ochca.ics.uci.edu:443 (RSA) :  [password for keystore.jks setup in step 1.5]
 ```
 
 <!--- Currently ignored, and TwitterMap talks to Cloudberry using HTTP and ws.
@@ -181,8 +187,10 @@ For example:
 ```
 -->
 
-## Setup TwitterMap to handle HTTPS
-1. Edit `application.conf` to communicate with Cloudberry on port 9000.
+
+## 3 Setup TwitterMap to handle HTTPS.
+### 3.1 Configure TwitterMap.
+Edit `twittermap.conf` (default name `application.conf`).
 
 ```bash
 cloudberry.register = "http://localhost:9000/admin/register" # talks to cloudberry's HTTP port, not going through Apache
@@ -191,13 +199,16 @@ cloudberry.port = "9000" # talks to cloudberry's HTTP port
 cloudberry.ws = "ws://"
 app.ws = "wss://"
 ```
-_**Note: host cannot be localhost, when using HTTPS talks to cloudberry**_
+***Note: `cloudberry.host` cannot be localhost, when using HTTPS talks to cloudberry***
 
-2. When starting TwitterMap, use command line variables to disable http and enable https, with specifying the keystore (JKS) location and password.
-For example:
+### 3.2 Configure TwitterMap `start.sh` to support HTTPS.
+When starting TwitterMap, use command line variables to disable HTTP and enable HTTPS, with specifying the keystore (JKS) location and password.
+
 ```bash
--Dhttps.port=9001 \
+nohup ./web-1.0-SNAPSHOT/bin/web -Dapplication.secret='changeit' \
+-Dconfig.file=./twittermap.conf \
 -Dhttp.port=disabled \
+-Dhttps.port=9001 \
 -Dhttps.keyStore=[/etc/httpd/cert/keystore.jks or /etc/apache2/cert/keystore.jks] \
 -Dhttps.keyStorePassword=[password for keystore.jks setup in step 5]
 ```
