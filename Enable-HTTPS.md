@@ -45,8 +45,14 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
 
 
 ## Setup HTTPS on Apache
-1. Add HTTPS Virtual Host. (use `/etc/httpd/site-enabled/000-default.conf` or `/etc/apche2/sites-enabled/ssl-default.conf`)
+0. Install `mod_ssl` module for Apache (if not installed yet).
+```bash
+sudo yum install mod_ssl openssl
 ```
+
+1. Add HTTPS Virtual Host. (use `/etc/httpd/site-enabled/000-default.conf` or `/etc/apche2/sites-enabled/ssl-default.conf`)
+```bash
+<IfModule mod_ssl.c>
 <VirtualHost *:443>
     DocumentRoot /var/www/html
     ServerName coronavirustwittermap.ics.uci.edu
@@ -56,17 +62,18 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
     SSLProtocol TLSv1 TLSv1.1 TLSv1.2 SSLv3
     SSLCipherSuite ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4
     # change to public key file path
-    SSLCertificateFile cert/server.crt
+    SSLCertificateFile "/etc/httpd/cert/server.crt"
     # change to private key file path
-    SSLCertificateKeyFile cert/server.key
+    SSLCertificateKeyFile "/etc/httpd/cert/server.key"
     ErrorLog "/etc/httpd/logs/error.log"
     CustomLog "/etc/httpd/logs/access.log" combined
 </VirtualHost>
+</IfModule>
 ```
 
 2. Use Proxy to redirect all 443(HTTPS) traffic to port 9001, so as `wss` traffic to port 9000. 
 
-```
+```bash
 
     # Production setting -Begin-
     ProxyPass /ws/ wss://cloudberry.ics.uci.edu:9001/ws/
@@ -95,7 +102,7 @@ Also save to default java keystore named `cacerts`, password `changeit` by defau
 
 3. Force port 80 (HTTP) traffic to be redirected to 443 (HTTPS)
 in <VirtualHost *:80>, add the following:
-```
+```bash
   # Force HTTPS
   RewriteEngine on
   RewriteCond %{SERVER_NAME} =coronavirustwittermap.ics.uci.edu
@@ -103,7 +110,7 @@ in <VirtualHost *:80>, add the following:
 ```
 
 4. Restart Apache
-```
+```bash
 sudo systemctl restart httpd
 ```
 You will be prompted for the `KeyPassword`
@@ -112,7 +119,7 @@ You will be prompted for the `KeyPassword`
 ## Setup Cloudberry to handle HTTPS
 When starting Cloudberry, use command line variables to enable http and https on different ports, with specifying the keystore (JKS) location and password.
 For example:
-```
+```bash
 -Dhttps.port=9000 \
 -Dhttp.port=9002 \
 -Dhttps.keyStore=<JKS path> \
@@ -122,7 +129,7 @@ For example:
 ## Setup TwitterMap to handle HTTPS
 1. Edit `application.conf` to communicate with Cloudberry on port 9000.
 
-```
+```bash
 cloudberry.register = "http://localhost:9000/admin/register" # talks to cloudberry's HTTP port, not going through Apache
 cloudberry.host = "coronavirustwittermap.ics.uci.edu" 
 cloudberry.port = "9002" # talks to cloudberry's HTTPS port
@@ -132,7 +139,7 @@ _**Hosts cannot be localhost.**_
 
 2. When starting TwitterMap, use command line variables to disable http and enable https, with specifying the keystore (JKS) location and password.
 For example:
-```
+```bash
 -Dhttps.port=9001 \
 -Dhttp.port=disabled \
 -Dhttps.keyStore=<JKS path> \
