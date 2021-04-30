@@ -157,9 +157,9 @@ sudo ln -s /etc/httpd/sites-available/ssl-default.conf /etc/httpd/sites-enabled/
 in <VirtualHost *:80>, add the following:
 ```bash
   # Force HTTPS
-  RewriteEngine on
-  RewriteCond %{SERVER_NAME} =coronavirustwittermap.ics.uci.edu
-  RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 ```
 
 4. Restart Apache
