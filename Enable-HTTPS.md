@@ -3,11 +3,15 @@
 
 * Generate key file:
 
-    `openssl genrsa -des3 -out server.key 2048`
+```bash
+openssl genrsa -des3 -out server.key 2048
+```
 
 * Generate CSR file:
 
-    `openssl req -new -key server.key -out server.csr`
+```bash
+openssl req -new -key server.key -out server.csr
+```
 
 
 ***
@@ -32,16 +36,34 @@ Please enter the following 'extra' attributes to be sent with your certificate r
 **ATTENTION: So far there are three files: `server.key`, `server.csr`, `server.crt`. Please note for the difference. You only need `server.csr` to obtain `server.crt`, and no longer needed it for following steps. For all following steps, you should be using `server.crt`**
 
 4. Generate keystore with PKCS#12 (Public Key Cryptography Standard #12) encryption.
-`openssl pkcs12 -export -in server.crt -inkey server.key -out keystore.p12`
+```bash
+openssl pkcs12 -export -in server.crt -inkey server.key -out keystore.p12
+
+Enter pass phrase for server.key: [password setup in step 1]
+Enter Export Password: [new password for keystore.p12]
+Verifying - Enter Export Password:
+```
 
 5. Generate keystore with JKS (Java KeyStore) format.
-`keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore keystore.jks -deststoretype JKS`
+```bash
+keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore keystore.jks -deststoretype JKS
 
-Also save to default java keystore named `cacerts`, password `changeit` by default.
+Importing keystore keystore.p12 to keystore.jks...
+Enter destination keystore password:  [new password for keystore.jks]
+Re-enter new password: 
+Enter source keystore password:  [password for keystore.p12 setup in step 4]
+```
 
-`keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.242.b08-0.amzn2.0.1.x86_64/jre/lib/security/cacerts -deststoretype JKS`
+6. Save to default java keystore named `cacerts`.
 
-   _You will be prompt for `KeyPassword `, and also create a new **`JKSpassword`** for `keystore.jks`. You will need it for starting servers._
+```bash
+sudo keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore <JKS Path> -deststoretype JKS
+
+Enter destination keystore password:  changeit (by default)
+Enter source keystore password:  [password for keystore.p12 setup in step 4]
+```
+
+   ***Note: `<JKS Path>` is the path for Java to store the keystore, it will be used later. Here for our example, we use `/usr/lib/jvm/java-1.8.0-openjdk/jre/lib/security/cacerts`.***
 
 
 ## Setup HTTPS on Apache
@@ -112,8 +134,9 @@ in <VirtualHost *:80>, add the following:
 4. Restart Apache
 ```bash
 sudo systemctl restart httpd
+
+Enter SSL pass phrase for ochca.ics.uci.edu:443 (RSA) :  [password for keystore.jks setup 5]
 ```
-You will be prompted for the `KeyPassword`
 
 
 ## Setup Cloudberry to handle HTTPS
