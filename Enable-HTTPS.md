@@ -31,7 +31,7 @@ Please enter the following 'extra' attributes to be sent with your certificate r
 ***
 
 ### 1.2 Get a signed certificate from a CA (Certificate Authority).
-Send `server.csr` and `server.key` to UCI HelpDesk(helpdesk@ics.uci.edu). They will generate a signed certificate file. There are multiple formats for that certificate file, please use PEM format (if multiple files are available, use the first link in the download email for the following example), and here we name it `server.crt`.
+Send `server.csr` to UCI HelpDesk(helpdesk@ics.uci.edu), `server.key` is not needed to be sent. They will generate a signed certificate file. There are multiple formats for that certificate file, please use PEM format (if multiple files are available, use the first link in the download email for the following example), and here we name it `server.crt`.
 
 ### 1.3 Put all certs-related files under apache. (i.e, `/etc/httpd/cert` or `/etc/apache2/cert`).
 
