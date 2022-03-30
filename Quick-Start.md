@@ -157,7 +157,7 @@ Wait until the shell prints the messages shown as following:
 
 (Note: Firefox users have to go to `about:config` and change `privacy.trackingprotection.enabled` to `false`)
 
-![twittermap-screen](http://cloudberry.ics.uci.edu/wp-content/uploads/2019/08/quick-start-guide-screenshot-1024x564.png)
+![Twittermap Screenshot](https://github.com/ISG-ICS/cloudberry/blob/master/docs/quick-start-guide-screenshot-1024x564.png)
 
 **Congratulations!** You have successfully set up TwitterMap using Cloudberry and AsterixDB!
 
