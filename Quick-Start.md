@@ -39,7 +39,7 @@ cd ~/quick-start
 ```
 #### Step 1.2: Download `asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip`:
 ```bash
-wget http://cloudberry.ics.uci.edu/img/asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip
+wget --no-check-certificate http://cloudberry.ics.uci.edu/img/asterix-server-0.9.5-SNAPSHOT-binary-assembly.zip
 ```
 #### Step 1.3: Uncompress the file:
 ```bash
@@ -123,7 +123,7 @@ Wait until the shell prints the messages shown as following:
 (1) Download the synthetic sample tweets (about 100K) data:
 ```bash
 cd ~/quick-start/cloudberry/examples/twittermap/script/
-wget http://cloudberry.ics.uci.edu/img/sample.adm.gz
+wget --no-check-certificate http://cloudberry.ics.uci.edu/img/sample.adm.gz
 ```
 (2) Ingest the data into AsterixDB.
 ```bash
